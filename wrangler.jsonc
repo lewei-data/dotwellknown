@@ -2,7 +2,9 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "dotwellknown",
   "main": "src/index.ts",
-  "compatibility_date": "2026-12-09",
+  // 必须留在此前至少一天：Cloudflare 构建机跑在 UTC，若日期比构建机"今天"新，
+  // wrangler deploy 会判定为未来日期并直接拒绝部署（纯 assets 模式不校验，加 main 后才会）。
+  "compatibility_date": "2026-12-07",
 
   // 静态资源照旧由 VitePress 产物提供，src/index.ts 只接管两条动态路由：
   //   POST /a2a               A2A JSON-RPC 端点（x402 付费墙）
