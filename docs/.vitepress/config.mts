@@ -187,6 +187,7 @@ const PAGE_ALT: Record<string, Record<string, string>> = {
   'writing/a2a-vs-mcp': { 'zh-CN': '/writing/a2a-vs-mcp', en: '/en/writing/a2a-vs-mcp' },
   'agent-card': { 'zh-CN': '/agent-card', en: '/en/agent-card' },
   about: { 'zh-CN': '/about', en: '/en/about' },
+  'a2a-channel': { 'zh-CN': '/a2a-channel', en: '/en/a2a-channel' },
   'video/': { 'zh-CN': '/video/', en: '/en/video/' }
 }
 
@@ -268,6 +269,7 @@ export default defineConfig({
         [
           { text: '文章', link: '/writing/', activeMatch: '/writing/' },
           { text: '视频', link: '/video/', activeMatch: '/video/' },
+          { text: 'A2A 通道', link: '/a2a-channel' },
           { text: 'Agent Card', link: '/agent-card' },
           { text: '关于', link: '/about', activeMatch: '/about' }
         ],
@@ -313,6 +315,7 @@ export default defineConfig({
         [
           { text: 'Articles', link: '/en/writing/', activeMatch: '/en/writing/' },
           { text: 'Videos', link: '/en/video/', activeMatch: '/en/video/' },
+          { text: 'A2A channel', link: '/en/a2a-channel' },
           { text: 'Agent Card', link: '/en/agent-card' },
           { text: 'About', link: '/en/about', activeMatch: '/en/about' }
         ],
