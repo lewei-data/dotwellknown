@@ -26,6 +26,16 @@ const labels: Record<string, LocaleLabels> = {
     theme: '主题',
     edit: '在 GitHub 上编辑此页'
   },
+  'zh-tw': {
+    outline: '本頁目錄',
+    prev: '上一篇',
+    next: '下一篇',
+    lastUpdated: '最後更新',
+    returnToTop: '回到頂部',
+    menu: '目錄',
+    theme: '主題',
+    edit: '在 GitHub 上編輯此頁'
+  },
   en: {
     outline: 'On this page',
     prev: 'Previous',
@@ -119,7 +129,8 @@ const labels: Record<string, LocaleLabels> = {
 }
 
 const footers: Record<string, { message: string; copyright: string }> = {
-  root: { message: '让每一个 Agent 都知道你。', copyright: '© 2026 DotWellKnown · 北京乐微科技' },
+  root: { message: '让每一个 Agent 都知道你。', copyright: '© 2026 DotWellKnown' },
+  'zh-tw': { message: '讓每一個 Agent 都認識你。', copyright: '© 2026 DotWellKnown' },
   en: { message: 'Make every agent know you.', copyright: '© 2026 DotWellKnown' },
   ja: { message: 'すべてのエージェントに、あなたを知らせる。', copyright: '© 2026 DotWellKnown' },
   ko: { message: '모든 에이전트가 당신을 알도록.', copyright: '© 2026 DotWellKnown' },
@@ -159,6 +170,7 @@ function themeFor(key: string, nav: any[], sidebar?: any) {
 const PAGE_ALT: Record<string, Record<string, string>> = {
   home: {
     'zh-CN': '/',
+    'zh-TW': '/zh-tw/',
     en: '/en/',
     ja: '/ja/',
     ko: '/ko/',
@@ -178,9 +190,9 @@ const PAGE_ALT: Record<string, Record<string, string>> = {
   'video/': { 'zh-CN': '/video/', en: '/en/video/' }
 }
 
-/** 由源文件相对路径推出页面 key：去掉两字母语种前缀，index.md 归一为 home */
+/** 由源文件相对路径推出页面 key：去掉两字母或 zh-TW 形式的语种前缀，index.md 归一为 home */
 function pageKey(relative: string): string {
-  const m = relative.match(/^[a-z]{2}\/(.+)$/)
+  const m = relative.match(/^[a-z]{2}(?:-[a-z]{2})?\/(.+)$/i)
   const rest = m ? m[1] : relative
   if (rest === 'index.md') return 'home'
   return rest.replace(/index\.md$/, '').replace(/\.md$/, '')
@@ -216,8 +228,10 @@ export default defineConfig({
     const path = relative.replace(/index\.md$/, '').replace(/\.md$/, '')
     const url = `${SITE}/${path}`
 
-    const langMatch = relative.match(/^([a-z]{2})\//)
-    const pageLang = langMatch ? langMatch[1] : 'zh-CN'
+    const langMatch = relative.match(/^([a-z]{2}(?:-[a-z]{2})?)\//i)
+    const pageLang = langMatch
+      ? langMatch[1].replace(/-([a-z]{2})$/i, (_, p) => '-' + p.toUpperCase())
+      : 'zh-CN'
 
     const head: any[] = [
       ['link', { rel: 'canonical', href: url }],
@@ -271,6 +285,20 @@ export default defineConfig({
           ]
         }
       )
+    },
+
+    'zh-tw': {
+      label: '繁體中文',
+      lang: 'zh-TW',
+      link: '/zh-tw/',
+      title: BRAND,
+      description:
+        'Agent 可發現性稽核與 Agent Card 託管。讓每一個 Agent 都認識你。',
+      themeConfig: themeFor('zh-tw', [
+        { text: '首頁', link: '/zh-tw/' },
+        { text: '文章（簡體）', link: '/writing/' },
+        { text: 'Agent Card', link: '/en/agent-card' }
+      ])
     },
 
     en: {
@@ -422,7 +450,7 @@ export default defineConfig({
     siteTitle: BRAND,
     footer: {
       message: '让每一个 Agent 都知道你。',
-      copyright: '© 2026 DotWellKnown · 北京乐微科技'
+      copyright: '© 2026 DotWellKnown'
     }
   }
 })

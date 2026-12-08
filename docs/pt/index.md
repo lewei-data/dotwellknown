@@ -53,7 +53,7 @@ curl -s https://dotwellknown.io/.well-known/agent-card.json
 
 ## Idiomas
 
-Este site é publicado em dez idiomas. Os artigos longos existem em **chinês simplificado** e **inglês**; os outros oito idiomas oferecem uma página inicial localizada que direciona aos artigos em inglês.
+Este site é publicado em onze idiomas. Os artigos longos existem em **chinês simplificado** e **inglês**; os outros nove idiomas oferecem uma página inicial localizada que direciona aos artigos em inglês.
 
-- [简体中文](/) ｜ [English](/en/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
+- [简体中文](/) ｜ [繁體中文](/zh-tw/) ｜ [English](/en/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
 - [Français](/fr/) ｜ [Español](/es/) ｜ [Português](/pt/) ｜ [Русский](/ru/) ｜ [العربية](/ar/)

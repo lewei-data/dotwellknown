@@ -27,9 +27,7 @@ What this site tries to do is modest: explain the thing clearly, then build one 
 
 ## Who runs it
 
-Boraydata (Beijing Lewei Technology).
-
-The person behind it has thirty years in low-level engineering — distributed systems, database kernels, hardware protocols. The reason for moving into this space is straightforward: **this layer sits exactly at the seam between software and hardware**, and seams are usually where information asymmetry is greatest, and therefore where opportunity is.
+One person, with thirty years in low-level engineering — distributed systems, database kernels, hardware protocols. The reason for moving into this space is straightforward: **this layer sits exactly at the seam between software and hardware**, and seams are usually where information asymmetry is greatest, and therefore where opportunity is.
 
 ## Stack
 
@@ -47,11 +45,11 @@ No database, no backend service, no runtime dependencies. This is not a capabili
 
 ## Languages
 
-The site publishes in ten locales:
+The site publishes in eleven locales:
 
-简体中文 · English · 日本語 · 한국어 · Deutsch · Français · Español · Português · Русский · العربية
+简体中文 · 繁體中文 · English · 日本語 · 한국어 · Deutsch · Français · Español · Português · Русский · العربية
 
-Full long-form articles exist in Chinese and English. The other locales provide a localised landing page that routes to the English articles.
+Full long-form articles exist in Simplified Chinese and English. 繁體中文 links to the Simplified Chinese articles; the remaining locales provide a localised landing page that routes to the English articles.
 
 ## Contact
 

@@ -53,11 +53,12 @@ curl -s https://dotwellknown.io/.well-known/agent-card.json
 
 ## Languages
 
-This site is published in ten languages. Full articles are available in **简体中文** and **English**; the other eight locales provide a localised landing page that points to the English long-form content.
+This site is published in eleven languages. Full articles are available in **简体中文** and **English**. 繁體中文 has a fully localised landing page that links to the Simplified Chinese articles; the other seven locales provide a localised landing page that routes to the English long-form content.
 
 | Locale | Entry |
 | --- | --- |
 | 简体中文 | [/](/) |
+| 繁體中文 | [/zh-tw/](/zh-tw/) |
 | English | [/en/](/en/) |
 | 日本語 | [/ja/](/ja/) |
 | 한국어 | [/ko/](/ko/) |
