@@ -1,0 +1,18 @@
+{
+  "name": "DotWellKnown",
+  "description": "Agent 可发现性审计与 Agent Card 托管。检查站点是否被 AI 检索管线正确读取，并为企业的 Agent 能力提供符合 A2A 规范的服务契约入口。",
+  "url": "https://dotwellknown.io",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "DotWellKnown",
+    "url": "https://dotwellknown.io"
+  },
+  "documentationUrl": "https://dotwellknown.io/about",
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["application/json"],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "skills": []
+}

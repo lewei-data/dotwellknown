@@ -1,0 +1,72 @@
+# DotWellKnown — robots.txt
+# 本站的目标读者包含 AI 检索与训练爬虫，默认全部放行。
+# 如果将来某个路径需要排除，请在这里显式声明，不要用 User-agent: *
+# 全站 Disallow——那会同时挡住搜索引擎和 AI 爬虫。
+
+User-agent: *
+Allow: /
+
+# ---- OpenAI ----
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# ---- Anthropic ----
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# ---- Perplexity ----
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# ---- Google ----
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# ---- Microsoft ----
+User-agent: Bingbot
+Allow: /
+
+# ---- 其他常见 AI 与检索爬虫 ----
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+Sitemap: https://dotwellknown.io/sitemap.xml
