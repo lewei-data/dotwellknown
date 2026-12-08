@@ -102,3 +102,42 @@
   font-size: 13px;
   letter-spacing: 0.02em;
 }
+
+/* ---------------------------------------------------------------
+   阿拉伯语：基础 RTL 支持
+   VitePress 会固定输出 dir="ltr"，这里用 CSS direction 覆盖，
+   并修正若干使用物理属性定位的关键区域。
+   --------------------------------------------------------------- */
+html[lang='ar'] {
+  direction: rtl;
+}
+
+html[lang='ar'] .VPHero .main,
+html[lang='ar'] .VPFeature,
+html[lang='ar'] .VPDoc .main,
+html[lang='ar'] .VPDoc .content-container,
+html[lang='ar'] .VPFooter {
+  text-align: right;
+}
+
+html[lang='ar'] .VPDoc h1,
+html[lang='ar'] .VPDoc h2,
+html[lang='ar'] .VPDoc h3,
+html[lang='ar'] .VPDoc p {
+  text-align: right;
+}
+
+/* 列表缩进镜像到右侧 */
+html[lang='ar'] .VPDoc ul,
+html[lang='ar'] .VPDoc ol {
+  padding-right: 1.6em;
+  padding-left: 0;
+}
+
+/* 代码块保持从左到右，否则命令和 JSON 会乱序 */
+html[lang='ar'] .VPDoc pre,
+html[lang='ar'] .VPDoc code,
+html[lang='ar'] .VPDoc pre code {
+  direction: ltr;
+  text-align: left;
+}
