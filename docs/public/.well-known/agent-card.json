@@ -1,7 +1,7 @@
 {
   "name": "DotWellKnown",
   "description": "Agent 可发现性审计与 Agent Card 托管。检查站点是否被 AI 检索管线正确读取，并为企业的 Agent 能力提供符合 A2A 规范的服务契约入口。",
-  "url": "https://dotwellknown.io",
+  "url": "https://dotwellknown.io/a2a",
   "version": "1.0.0",
   "provider": {
     "organization": "DotWellKnown",
@@ -12,7 +12,27 @@
   "defaultOutputModes": ["application/json"],
   "capabilities": {
     "streaming": false,
-    "pushNotifications": false
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://github.com/google-agentic-commerce/a2a-x402",
+        "description": "x402 payments extension. Calls to this endpoint are metered at 0.001 USDC on Base Sepolia (testnet, no real value, not redeemable).",
+        "required": false
+      }
+    ]
   },
-  "skills": []
+  "skills": [
+    {
+      "id": "geo_readiness_check",
+      "name": "GEO readiness check",
+      "description": "Returns a six-point checklist for making a site legible to AI retrieval pipelines — robots.txt, llms.txt, server-side rendering, agent card, JSON-LD, sitemap — plus the echoed request text. Billed per call in testnet USDC.",
+      "tags": ["geo", "agent-discoverability", "audit", "a2a"],
+      "examples": [
+        "Check whether example.com is discoverable by AI agents",
+        "Give me a GEO readiness checklist"
+      ],
+      "inputModes": ["text/plain"],
+      "outputModes": ["application/json"]
+    }
+  ]
 }

@@ -27,5 +27,8 @@ Thumbs.db
 .env.local
 .env.*.local
 
+# secrets — 测试钱包私钥等，永不入库
+.secrets/
+
 # cloudflare
 .wrangler/
