@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "dotwellknown",
+  "compatibility_date": "2026-12-09",
+
+  // 纯静态资源部署：构建产物直接作为 Worker 的 assets，无运行时逻辑。
+  // html_handling 保持 auto-trailing-slash，与 cleanUrls 生成的目录结构一致：
+  //   /foo      -> foo.html 或 foo/index.html
+  //   /foo.html -> 307 到 /foo
+  "assets": {
+    "directory": "./docs/.vitepress/dist",
+    "html_handling": "auto-trailing-slash",
+
+    // 关键项：没有它，请求不存在的路径会返回空 404，
+    // 站点自带的 404.html 永远不会被用上。
+    "not_found_handling": "404-page"
+  }
+}
