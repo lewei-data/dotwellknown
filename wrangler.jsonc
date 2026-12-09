@@ -6,9 +6,12 @@
   // wrangler deploy 会判定为未来日期并直接拒绝部署（纯 assets 模式不校验，加 main 后才会）。
   "compatibility_date": "2026-12-07",
 
-  // 静态资源照旧由 VitePress 产物提供，src/index.ts 只接管两条动态路由：
-  //   POST /a2a               A2A JSON-RPC 端点（x402 付费墙）
-  //   GET  /.well-known/x402  x402 支付要求发现
+  // 静态资源照旧由 VitePress 产物提供，src/index.ts 只接管动态路由：
+  //   POST /a2a                A2A JSON-RPC 端点（x402 付费墙）
+  //   GET  /.well-known/x402   x402 支付要求发现
+  //   GET  /api/diagnose       一次性就绪度诊断
+  //   POST /api/subscribe      定期报告登记（写 D1）
+  //   GET  /api/unsubscribe     退订令牌链接
   // 其余请求仍然走 ASSETS，行为与之前完全一致。
   "assets": {
     "directory": "./docs/.vitepress/dist",
@@ -19,6 +22,15 @@
     // 站点自带的 404.html 永远不会被用上。
     "not_found_handling": "404-page"
   },
+
+  // 订阅登记表：诊断页留下的邮箱/域名都落在这里，后台扫描任务按 status 取队列。
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dotwellknown-leads",
+      "database_id": "000e7a9a-4dce-455c-ba21-a9df91dfb377"
+    }
+  ],
 
   // x402 测试网配置。
   // base-sepolia 上的 USDC 由水龙头免费发放，无真实价值、不可兑换，不存在法律上的价款问题。
