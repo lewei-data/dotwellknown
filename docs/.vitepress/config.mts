@@ -403,6 +403,25 @@ export default defineConfig({
     return head
   },
 
+  /**
+   * 站外入口按本页语言补参数。
+   *
+   * 为什么要补：跨域跳转时 Referer 只带域名，不带 `/zh/` 这类路径，目标服务
+   * 无法从来源判断页面语言，只能退化成浏览器语言。这里在构建时读本页的
+   * `<html lang>`，给 ai.boraydata.com/agent 统一加上 `?lang=`，导航栏一份
+   * 配置就能在 11 个语种下各自正确，不用在每个 locale 里手写一遍。
+   */
+  transformHtml(code) {
+    const lang = (code.match(/<html[^>]*\slang="([^"]+)"/)?.[1] ?? 'en').toLowerCase()
+    const serviceLang =
+      lang === 'en' ? 'en' : lang.startsWith('zh-tw') ? 'zh-TW' : lang.startsWith('zh') ? 'zh-CN' : lang
+
+    return code.replace(
+      /(https:\/\/ai\.boraydata\.com\/agent)(?!\?)/g,
+      `$1?lang=${serviceLang}`
+    )
+  },
+
   locales: {
     root: {
       label: 'English',
