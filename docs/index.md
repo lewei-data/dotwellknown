@@ -42,9 +42,9 @@ This is not another SEO tool. SEO optimises for a ranking algorithm. What we dis
 
 ## Who this is for
 
-Chinese companies selling outside China.
+Any company whose buyers now ask an AI instead of scrolling a search page.
 
-Your site sells in English, your buyers ask ChatGPT, Perplexity and Gemini instead of scrolling through Google, and none of those engines has ever said your name. That is not a copywriting problem. It is a retrieval and contract problem, and it is measurable.
+Your buyers used to search. Now they ask. If an engine cannot read your site, it cannot cite you; if it cannot parse your contract, it will not call you. That is not a copywriting problem — it is a retrieval and contract problem, and it is measurable wherever you sell.
 
 We measure it, fix what is fixable on your side, stand up the agent contract that lets a machine verify you without a human in the loop, and keep measuring after launch. If you cannot answer "what does an AI say about us when a buyer asks", [run the diagnostic](/diagnostic) first — one domain, eight seconds, no signup.
 

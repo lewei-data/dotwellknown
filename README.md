@@ -2,7 +2,7 @@
 
 DotWellKnown 的站点源码 —— [dotwellknown.io](https://dotwellknown.io)
 
-一句话定位：**面向中国出海企业的 Agent 可发现性审计与 Agent Card 托管。让每一个 Agent 都知道你。**
+一句话定位：**面向全球品牌的 Agent 可发现性审计与 Agent Card 托管。让每一个 Agent 都知道你。**
 
 **语言主轴：根站是英文**（`/`），中文在 `/zh/`，繁体在 `/zh-tw/`，其余七个语种各有本地化落地页并导流到英文长文。这个顺序不是审美选择——卖的是海外可见性，根路径的语言就是最直白的自我声明。
 

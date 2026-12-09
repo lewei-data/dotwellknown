@@ -1,18 +1,20 @@
 ---
 title: Benchmark
-description: The China Going Global AI Visibility Benchmark — Part I measures whether 50 Chinese export brands can be read by an AI crawler at all. Part II measures whether they are mentioned in answers, once provider keys are available.
+description: An AI visibility benchmark in two parts — Part I measures whether 50 brands selling abroad can be read by an AI crawler at all. Part II measures whether they are mentioned in answers, once provider keys are available.
 ---
 
-# China Going Global — AI Visibility Benchmark
+# AI Visibility Benchmark — Edition 01
 
-Chinese brands sell in English-speaking markets, but the answers buyers read are increasingly written by models trained on English corpora. This benchmark has two parts, and they answer two different questions:
+Buyers increasingly read answers written by models trained on English corpora, while the brands being asked about are still marketed in their home language and home market. This benchmark has two parts, and they answer two different questions:
 
 - **Part I — can a crawler read you at all?** Published. Every number below was collected on 2026-12-09 by fetching the public site as `GPTBot`, with no model API involved.
 - **Part II — does an engine mention you?** Pending provider keys. Methodology and query set are public before the numbers are.
 
+Edition 01 samples 50 brands that sell outside their home market, all of them Chinese — chosen because the gap between marketing spend and machine readability is widest there. The method itself is market-agnostic; later editions can sample other regions without changing a line of the scoring code.
+
 ## Part I — AI Readiness Index, 2026-12-09
 
-Fifty Chinese brands that sell outside China, eight categories, one domain per brand, one pass. The score is the same six-dimension score the [diagnostic](/diagnostic) returns.
+Fifty brands selling outside their home market — all sampled from China for this edition — eight categories, one domain per brand, one pass. The score is the same six-dimension score the [diagnostic](/diagnostic) returns.
 
 | Metric | Result |
 | --- | --- |
@@ -80,16 +82,16 @@ node scripts/benchmark/readiness.mjs --concurrency=6
 
 ## Part II — Mention rate (pending)
 
-The second part asks a narrower question: when a buyer asks an ordinary category question, does a Chinese brand appear in the answer at all?
+The second part asks a narrower question: when a buyer asks an ordinary category question, does a brand from the sample appear in the answer at all?
 
 | Part | Value |
 | --- | --- |
-| Queries | 20 commercial discovery queries, none mentioning China |
+| Queries | 20 commercial discovery queries, no nationality and no brand name |
 | Engines | OpenAI, Perplexity, Gemini, Anthropic (Copilot has no public API) |
 | Repeats | 3 per query per engine |
 | Total answers | 240 per full run |
 
-None of the queries say "Chinese brand". That is the point: the test is whether a model volunteers one on a category question, not whether it can retrieve one when prompted.
+None of the queries mention a nationality, and none mention a brand name. That is the point: the test is whether a model volunteers one on a category question, not whether it can retrieve one when prompted.
 
 Measured: mention rate, per-category rate, share of voice across the 50 brands, and the domains engines actually cite — the last one being the list you have to get onto.
 

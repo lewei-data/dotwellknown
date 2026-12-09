@@ -12,7 +12,7 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 
 - [Home](https://dotwellknown.io/): What DotWellKnown.io is, and the three services — GEO audit, Agent Card hosting, A2A handshake verification.
 - [Diagnostic](https://dotwellknown.io/diagnostic): Free six-point diagnostic. Fetches a target site as GPTBot with no JavaScript execution and scores readability, robots policy, JSON-LD, sitemap, llms.txt and Agent Card.
-- [Benchmark](https://dotwellknown.io/report): The China Going Global AI Visibility Benchmark — 50 brands, 20 commercial discovery queries, four engines, three repeats. Methodology public before the first data release.
+- [Benchmark](https://dotwellknown.io/report): AI Visibility Benchmark, Edition 01 — 50 brands selling outside their home market (sampled from China), fetched as GPTBot across six dimensions, plus a mention-rate study over 20 category queries, four engines and three repeats. Methodology and query set public before the data.
 - [About](https://dotwellknown.io/about): Who runs the site, why it exists, and the deliberately minimal stack (VitePress, Cloudflare Pages, Markdown).
 - [Our Agent Card](https://dotwellknown.io/agent-card): The live Agent Card in full, every field explained, plus the curl command to verify it.
 - [A2A paid channel](https://dotwellknown.io/a2a-channel): A working A2A + x402 endpoint that settled a real on-chain payment of 0.001 USDC on Base Sepolia.
@@ -32,7 +32,7 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 
 - [首页](https://dotwellknown.io/zh/): 站点定位、三项服务，以及 GEO → ADO → APO 三层可见性栈。
 - [诊断](https://dotwellknown.io/zh/diagnostic): 免费的六维诊断，以 GPTBot 身份请求目标站、不执行 JavaScript，输出 0–100 分与修复顺序。
-- [基准报告](https://dotwellknown.io/zh/report): 中国出海品牌 AI 可见性基准，50 品牌 / 20 query / 四家引擎，方法学先于数据公开。
+- [基准报告](https://dotwellknown.io/zh/report): AI 可见性基准第一版——50 个在本土之外卖货的品牌（本版样本取自中国），以 GPTBot 身份做六维实测；另有 20 条品类 query × 四家引擎 × 三次重复的提及率研究。方法与 query 集先于数据公开。
 - [什么是 GEO](https://dotwellknown.io/zh/writing/what-is-geo): GEO（Generative Engine Optimization，生成式引擎优化）的定义、与 SEO 的分野，以及三级可见性栈。
 - [Agent Card 是什么](https://dotwellknown.io/zh/writing/agent-card): Agent Card 是 A2A 协议定义的服务契约，放在 /.well-known/agent-card.json 上，逐字段拆解并用真实验例说明。
 - [A2A 与 MCP 的关系](https://dotwellknown.io/zh/writing/a2a-vs-mcp): MCP 是纵向工具接入层，A2A 是横向 Agent 协作层，一张对比表与一条完整链路说明二者如何共存。
