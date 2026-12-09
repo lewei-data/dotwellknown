@@ -1,29 +1,29 @@
 ---
-title: 视频
-description: 视频内容的存放位置与嵌入方式说明。
+title: Videos
+description: Where video content lives and how it is embedded.
 ---
 
-# 视频
+# Videos
 
-这个站不放视频文件本身。
+This site does not host video files.
 
-原因不是懒，是三个具体的限制叠在一起：
+That is not laziness. It is three specific constraints compounding:
 
-**一是存储限制。** Cloudflare Pages 单个文件上限 25 MiB，大约只够 1 到 2 分钟的 1080p。一条 5 分钟的视频就超了，拖拽上传时会被直接跳过。
+**Storage.** Cloudflare Pages caps a single file at 25 MiB, roughly 1–2 minutes of 1080p. A five-minute video exceeds it, and drag-and-drop uploads skip oversized files silently.
 
-**二是条款限制。** Cloudflare 的服务条款规定，免费版 CDN 只能用于网页和 API；把视频或其他大文件直接放在 CDN 上分发，属于违规使用，Cloudflare 有权限速甚至把内容重定向到一段"该内容已被限制"的提示（见 [Delivering Videos with Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/delivering-videos-with-cloudflare/)）。合法的出口是把视频放在 Stream、Images 或 R2 上——那是另一套产品，不是 Pages。
+**Terms of service.** Cloudflare's service terms restrict the free CDN to serving web pages and APIs. Serving video or large files directly from the CDN is prohibited, and Cloudflare may throttle it or redirect the content to a "this content has been restricted" notice (see [Delivering Videos with Cloudflare](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/delivering-videos-with-cloudflare/)). The sanctioned path is Stream, Images or R2 — different products, not Pages.
 
-**三是国内访问。** Cloudflare 在中国大陆没有节点。视频这种大流量内容，绕道境外节点的体验会明显变差。
+**Access from mainland China.** Cloudflare has no points of presence in mainland China. For high-volume content like video, routing through overseas nodes measurably degrades the experience.
 
-## 所以视频放在哪
+## So where does video live
 
-放在国内的视频平台，站内只做嵌入和索引。
+On a platform, with this site handling embedding and indexing.
 
-这样做的额外好处是：平台自己有推荐算法，同一条内容在平台上是"被分发"，放在自己站上只是"被存放"。对一个还在积累受众的账号，前者重要得多。
+There is a side benefit: platforms have their own recommendation systems. The same piece of content is "distributed" on a platform and merely "stored" on your own site. For an audience still being built, the former matters far more.
 
-## 嵌入方式
+## How to embed
 
-B 站、抖音、YouTube 都提供 iframe 嵌入。以 B 站为例，取到视频的 `aid` 或 `bvid` 之后：
+Bilibili, Douyin and YouTube all provide iframe embeds. For Bilibili, once you have the `aid` or `bvid`:
 
 ```html
 <iframe
@@ -35,22 +35,22 @@ B 站、抖音、YouTube 都提供 iframe 嵌入。以 B 站为例，取到视�
 </iframe>
 ```
 
-VitePress 的 Markdown 里可以直接写 HTML，会被原样渲染。
+VitePress renders raw HTML in Markdown as-is.
 
-## 这一页现在的状态
+## Current state of this page
 
-还没有视频。
+There are no videos yet.
 
-第一条视频上线后，这里会变成一张清单：每条一个标题、一句话摘要、一个嵌入框。摘要要写成事实性的描述，因为 AI 爬虫读不到视频画面，它只能读到这段文字。
+When the first one ships, this becomes a list: one title, one factual summary, one embed per entry. The summary must be factual, because AI crawlers cannot see video frames — all they can read is that paragraph.
 
-**视频对机器是不可见的，所以视频页的价值全部取决于你怎么写旁边的文字。** 这句话值得记住。
+**Video is invisible to machines, so the value of a video page rests entirely on the text beside it.** Worth remembering.
 
-## 内容方向
+## Planned directions
 
-计划中的方向，按优先级：
+In priority order:
 
-1. **Agent Card 实操** —— 从零部署一张卡，用命令行验证每一步
-2. **GEO 审计演示** —— 拿一个真实站点，逐项检查它为什么不被 AI 读到
-3. **协议对照** —— A2A 和 MCP 的调用流程，用可视化的方式演示差别
+1. **Agent Card walkthrough** — deploy a card from scratch, verify each step on the command line
+2. **GEO audit demo** — take a real site and go item by item through why AI cannot read it
+3. **Protocol comparison** — the call flows of A2A and MCP, visualised to show the difference
 
-如果对某个方向特别想看，去 [GitHub 提一个 issue](https://github.com/lewei-data/dotwellknown/issues)。
+If you want a particular direction covered, [open an issue on GitHub](https://github.com/lewei-data/dotwellknown/issues).

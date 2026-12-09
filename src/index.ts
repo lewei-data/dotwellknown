@@ -10,6 +10,8 @@
  * 验证与结算交给外部 facilitator，Worker 自身不接触链、不持有私钥。
  */
 
+import { diagnose } from './diagnose.mjs'
+
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
   PAY_TO: string;
@@ -75,6 +77,9 @@ export default {
       if (url.pathname === '/.well-known/x402' || url.pathname === '/.well-known/x402.json') {
         return await handleDiscovery(request, env);
       }
+      if (url.pathname === '/api/diagnose' || url.pathname === '/api/diagnose/') {
+        return await handleDiagnose(request);
+      }
     } catch (err) {
       return json(
         { error: 'internal_error', message: err instanceof Error ? err.message : String(err) },
@@ -101,6 +106,50 @@ async function handleDiscovery(request: Request, env: Env): Promise<Response> {
     },
     200,
   );
+}
+
+/* -------------------------------------------------------------- 诊断端点 */
+
+/**
+ * GET /api/diagnose?url=example.com&lang=zh
+ *
+ * 完全无状态：没有账号、没有队列、没有数据库。一次请求出去六个子请求，
+ * 把结果算完直接返回。这样它既能跑在 Worker 上，也能原样跑在一台 Node 机器上。
+ */
+async function handleDiagnose(request: Request): Promise<Response> {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== 'GET' && request.method !== 'POST') {
+    return json({ error: 'method_not_allowed', hint: 'GET /api/diagnose?url=example.com' }, 405);
+  }
+
+  const u = new URL(request.url);
+  let target = u.searchParams.get('url') ?? '';
+  if (!target && request.method === 'POST') {
+    try {
+      const body = (await request.json()) as { url?: string };
+      target = body?.url ?? '';
+    } catch {
+      /* 忽略，走下面的 missing_url */
+    }
+  }
+  const lang = u.searchParams.get('lang') === 'zh' ? 'zh' : 'en';
+
+  if (!target) {
+    return json({ error: 'missing_url', hint: 'GET /api/diagnose?url=example.com&lang=zh' }, 400);
+  }
+
+  try {
+    const result = await diagnose(target, { lang });
+    return new Response(JSON.stringify(result), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...CORS },
+    });
+  } catch (err) {
+    return json(
+      { error: 'diagnose_failed', message: err instanceof Error ? err.message : String(err) },
+      400,
+    );
+  }
 }
 
 /* -------------------------------------------------------------- A2A 端点 */

@@ -8,7 +8,12 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
+    "docs:preview": "vitepress preview docs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "verify:schema": "node scripts/verify-schema.mjs",
+    "serve:diagnose": "node src/server.mjs",
+    "benchmark": "node scripts/benchmark/collect.mjs",
+    "readiness": "node scripts/benchmark/readiness.mjs"
   },
   "devDependencies": {
     "vitepress": "^1.6.4"

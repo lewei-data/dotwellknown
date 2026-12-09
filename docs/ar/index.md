@@ -9,10 +9,10 @@ hero:
   actions:
     - theme: brand
       text: ابدأ من GEO
-      link: /en/writing/what-is-geo
+      link: /writing/what-is-geo
     - theme: alt
       text: بطاقة وكيلنا
-      link: /en/agent-card
+      link: /agent-card
 
 features:
   - icon: 🔍
@@ -41,11 +41,11 @@ DotWellKnown هو موقع عامل ونموذج مرجعي في الوقت نف
 
 في الزيارة الأولى، هذا الترتيب أنفع:
 
-1. [ما هو GEO](/en/writing/what-is-geo) — فهم الفرق بين مُوجَد ومُكتشَف ومُشارك
-2. [ما هي بطاقة الوكيل](/en/writing/agent-card) — رؤية شكل عقد خدمة مقروء آلياً
-3. [A2A مقابل MCP](/en/writing/a2a-vs-mcp) — لماذا لا يتنافس الوصول العمودي إلى الأدوات والتعاون الأفقي بين الوكلاء
+1. [ما هو GEO](/writing/what-is-geo) — فهم الفرق بين مُوجَد ومُكتشَف ومُشارك
+2. [ما هي بطاقة الوكيل](/writing/agent-card) — رؤية شكل عقد خدمة مقروء آلياً
+3. [A2A مقابل MCP](/writing/a2a-vs-mcp) — لماذا لا يتنافس الوصول العمودي إلى الأدوات والتعاون الأفقي بين الوكلاء
 
-لرؤية الأثر التقني مباشرة، افتح [بطاقة وكيلنا](/en/agent-card) أو اجلبها من سطر الأوامر:
+لرؤية الأثر التقني مباشرة، افتح [بطاقة وكيلنا](/agent-card) أو اجلبها من سطر الأوامر:
 
 ```bash
 curl -s https://dotwellknown.io/.well-known/agent-card.json
@@ -55,5 +55,5 @@ curl -s https://dotwellknown.io/.well-known/agent-card.json
 
 يُنشر هذا الموقع بإحدى عشرة لغة. المقالات الطويلة متوفرة بـ**الصينية المبسّطة** و**الإنجليزية**؛ وتقدّم اللغات التسع الأخرى صفحة رئيسية مترجمة تحيل إلى المقالات الإنجليزية.
 
-- [简体中文](/) ｜ [繁體中文](/zh-tw/) ｜ [English](/en/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
+- [简体中文](/zh/) ｜ [繁體中文](/zh-tw/) ｜ [English](/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
 - [Français](/fr/) ｜ [Español](/es/) ｜ [Português](/pt/) ｜ [Русский](/ru/) ｜ [العربية](/ar/)

@@ -9,10 +9,10 @@ hero:
   actions:
     - theme: brand
       text: Começar pelo GEO
-      link: /en/writing/what-is-geo
+      link: /writing/what-is-geo
     - theme: alt
       text: Nossa Agent Card
-      link: /en/agent-card
+      link: /agent-card
 
 features:
   - icon: 🔍
@@ -41,11 +41,11 @@ Não é mais uma ferramenta de SEO. O SEO otimiza para um algoritmo de ranking. 
 
 Numa primeira visita, esta ordem rende mais:
 
-1. [O que é GEO](/en/writing/what-is-geo) — entender a diferença entre encontrado, descoberto e integrado
-2. [O que é uma Agent Card](/en/writing/agent-card) — ver como é um contrato de serviço legível por máquina
-3. [A2A vs MCP](/en/writing/a2a-vs-mcp) — por que o acesso vertical a ferramentas e a colaboração horizontal entre agentes não competem
+1. [O que é GEO](/writing/what-is-geo) — entender a diferença entre encontrado, descoberto e integrado
+2. [O que é uma Agent Card](/writing/agent-card) — ver como é um contrato de serviço legível por máquina
+3. [A2A vs MCP](/writing/a2a-vs-mcp) — por que o acesso vertical a ferramentas e a colaboração horizontal entre agentes não competem
 
-Se quiser ver o artefato técnico diretamente, abra [nossa Agent Card](/en/agent-card) ou busque na linha de comando:
+Se quiser ver o artefato técnico diretamente, abra [nossa Agent Card](/agent-card) ou busque na linha de comando:
 
 ```bash
 curl -s https://dotwellknown.io/.well-known/agent-card.json
@@ -55,5 +55,5 @@ curl -s https://dotwellknown.io/.well-known/agent-card.json
 
 Este site é publicado em onze idiomas. Os artigos longos existem em **chinês simplificado** e **inglês**; os outros nove idiomas oferecem uma página inicial localizada que direciona aos artigos em inglês.
 
-- [简体中文](/) ｜ [繁體中文](/zh-tw/) ｜ [English](/en/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
+- [简体中文](/zh/) ｜ [繁體中文](/zh-tw/) ｜ [English](/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
 - [Français](/fr/) ｜ [Español](/es/) ｜ [Português](/pt/) ｜ [Русский](/ru/) ｜ [العربية](/ar/)

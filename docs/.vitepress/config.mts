@@ -17,6 +17,16 @@ interface LocaleLabels {
 
 const labels: Record<string, LocaleLabels> = {
   root: {
+    outline: 'On this page',
+    prev: 'Previous',
+    next: 'Next',
+    lastUpdated: 'Last updated',
+    returnToTop: 'Return to top',
+    menu: 'Menu',
+    theme: 'Theme',
+    edit: 'Edit this page on GitHub'
+  },
+  zh: {
     outline: '本页目录',
     prev: '上一篇',
     next: '下一篇',
@@ -35,16 +45,6 @@ const labels: Record<string, LocaleLabels> = {
     menu: '目錄',
     theme: '主題',
     edit: '在 GitHub 上編輯此頁'
-  },
-  en: {
-    outline: 'On this page',
-    prev: 'Previous',
-    next: 'Next',
-    lastUpdated: 'Last updated',
-    returnToTop: 'Return to top',
-    menu: 'Menu',
-    theme: 'Theme',
-    edit: 'Edit this page on GitHub'
   },
   ja: {
     outline: 'このページの目次',
@@ -129,9 +129,9 @@ const labels: Record<string, LocaleLabels> = {
 }
 
 const footers: Record<string, { message: string; copyright: string }> = {
-  root: { message: '让每一个 Agent 都知道你。', copyright: '© 2026 DotWellKnown' },
+  root: { message: 'Make every agent know you.', copyright: '© 2026 DotWellKnown' },
+  zh: { message: '让每一个 Agent 都知道你。', copyright: '© 2026 DotWellKnown' },
   'zh-tw': { message: '讓每一個 Agent 都認識你。', copyright: '© 2026 DotWellKnown' },
-  en: { message: 'Make every agent know you.', copyright: '© 2026 DotWellKnown' },
   ja: { message: 'すべてのエージェントに、あなたを知らせる。', copyright: '© 2026 DotWellKnown' },
   ko: { message: '모든 에이전트가 당신을 알도록.', copyright: '© 2026 DotWellKnown' },
   de: { message: 'Damit jeder Agent Sie kennt.', copyright: '© 2026 DotWellKnown' },
@@ -166,12 +166,13 @@ function themeFor(key: string, nav: any[], sidebar?: any) {
 /**
  * 每种页面在哪些语种里有对应版本，用于生成 hreflang。
  * key 为去掉语种前缀后的页面路径；只有确实存在对应页面的语种才列入。
+ * 语言主轴：根站是英文（en），中文在 /zh，繁体在 /zh-tw。
  */
 const PAGE_ALT: Record<string, Record<string, string>> = {
   home: {
-    'zh-CN': '/',
+    en: '/',
+    'zh-CN': '/zh/',
     'zh-TW': '/zh-tw/',
-    en: '/en/',
     ja: '/ja/',
     ko: '/ko/',
     de: '/de/',
@@ -181,14 +182,30 @@ const PAGE_ALT: Record<string, Record<string, string>> = {
     ru: '/ru/',
     ar: '/ar/'
   },
-  'writing/': { 'zh-CN': '/writing/', en: '/en/writing/' },
-  'writing/what-is-geo': { 'zh-CN': '/writing/what-is-geo', en: '/en/writing/what-is-geo' },
-  'writing/agent-card': { 'zh-CN': '/writing/agent-card', en: '/en/writing/agent-card' },
-  'writing/a2a-vs-mcp': { 'zh-CN': '/writing/a2a-vs-mcp', en: '/en/writing/a2a-vs-mcp' },
-  'agent-card': { 'zh-CN': '/agent-card', en: '/en/agent-card' },
-  about: { 'zh-CN': '/about', en: '/en/about' },
-  'a2a-channel': { 'zh-CN': '/a2a-channel', en: '/en/a2a-channel' },
-  'video/': { 'zh-CN': '/video/', en: '/en/video/' }
+  'writing/': { en: '/writing/', 'zh-CN': '/zh/writing/' },
+  'writing/what-is-geo': { en: '/writing/what-is-geo', 'zh-CN': '/zh/writing/what-is-geo' },
+  'writing/agent-card': { en: '/writing/agent-card', 'zh-CN': '/zh/writing/agent-card' },
+  'writing/a2a-vs-mcp': { en: '/writing/a2a-vs-mcp', 'zh-CN': '/zh/writing/a2a-vs-mcp' },
+  'agent-card': { en: '/agent-card', 'zh-CN': '/zh/agent-card' },
+  about: { en: '/about', 'zh-CN': '/zh/about' },
+  'a2a-channel': { en: '/a2a-channel', 'zh-CN': '/zh/a2a-channel' },
+  'video/': { en: '/video/', 'zh-CN': '/zh/video/' },
+  diagnostic: { en: '/diagnostic', 'zh-CN': '/zh/diagnostic' },
+  report: { en: '/report', 'zh-CN': '/zh/report' }
+}
+
+/** 语种前缀 → BCP 47。根路径没有前缀，默认英文。 */
+const LANG_BY_PREFIX: Record<string, string> = {
+  zh: 'zh-CN',
+  'zh-tw': 'zh-TW',
+  ja: 'ja',
+  ko: 'ko',
+  de: 'de',
+  fr: 'fr',
+  es: 'es',
+  pt: 'pt',
+  ru: 'ru',
+  ar: 'ar'
 }
 
 /** 由源文件相对路径推出页面 key：去掉两字母或 zh-TW 形式的语种前缀，index.md 归一为 home */
@@ -199,11 +216,95 @@ function pageKey(relative: string): string {
   return rest.replace(/index\.md$/, '').replace(/\.md$/, '')
 }
 
+/* ------------------------------------------------------------------ *
+ * JSON-LD — 把站点声明成一个可被机器消歧的实体
+ *
+ * 目的不是给搜索引擎看排名，是给"决定要不要引用你"的检索管线看：
+ * 它需要一个稳定的 @id、一个明确的类型、一组指向站外锚点的 sameAs。
+ * 三条硬规矩：@id 永不变；sameAs 只放真实存在的页面；日期一律 ISO 8601。
+ * ------------------------------------------------------------------ */
+const ORG_ID = `${SITE}/#organization`
+const SITE_ID = `${SITE}/#website`
+
+const SCHEMA_ORG = {
+  '@type': 'Organization',
+  '@id': ORG_ID,
+  name: 'DotWellKnown',
+  alternateName: ['DotWellKnown.io', 'dotwellknown.io'],
+  url: `${SITE}/`,
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${SITE}/#logo`,
+    url: `${SITE}/favicon.svg`,
+    contentUrl: `${SITE}/favicon.svg`
+  },
+  email: 'hello@dotwellknown.io',
+  sameAs: ['https://github.com/lewei-data/dotwellknown'],
+  description:
+    'Agent discoverability audit and Agent Card hosting. DotWellKnown.io checks whether AI retrieval pipelines can actually read a site, and publishes a conformant A2A Agent Card at /.well-known/agent-card.json.',
+  knowsAbout: [
+    'Generative Engine Optimization',
+    'GEO',
+    'Agent Card',
+    'A2A protocol',
+    'Agent discoverability',
+    'llms.txt',
+    'Model Context Protocol'
+  ]
+}
+
+const SCHEMA_WEBSITE = {
+  '@type': 'WebSite',
+  '@id': SITE_ID,
+  url: `${SITE}/`,
+  name: 'DotWellKnown.io',
+  alternateName: 'DotWellKnown',
+  publisher: { '@id': ORG_ID },
+  inLanguage: ['zh-CN', 'zh-TW', 'en', 'ja', 'ko', 'de', 'fr', 'es', 'pt', 'ru', 'ar']
+}
+
+/** 一种页面在 schema.org 里对应什么类型；类型错了，检索管线会直接丢掉这个节点 */
+function schemaTypeFor(key: string): string {
+  if (key === 'home') return 'WebPage'
+  if (key === 'about') return 'AboutPage'
+  if (key === 'writing/') return 'CollectionPage'
+  if (key.startsWith('writing/')) return 'TechArticle'
+  if (key === 'agent-card' || key === 'a2a-channel') return 'TechArticle'
+  return 'WebPage'
+}
+
+const CST_OFFSET_MS = 8 * 60 * 60 * 1000
+
+/**
+ * 日期统一输出为 `YYYY-MM-DD`（schema.org 的 Date 类型）。
+ *
+ * 为什么不带时分和时区：VitePress 的 head 管线在写 HTML 时会重新序列化内联脚本，
+ * 带完整 datetime 的字符串会被下游改写（实测 `+08:00` 版本落盘后变成了 `T00:00.000Z`）。
+ * 日期形式既避免了这次改写，也足够检索管线判断新鲜度——它要的是先后，不是秒级精度。
+ */
+function isoDate(value: unknown): string | undefined {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    // YAML 里裸写的 2026-12-09 会被解析成 UTC 零点，取年月日即可得到作者写的那个日期
+    return value.toISOString().slice(0, 10)
+  }
+  if (typeof value === 'string') {
+    if (/^\d{4}-\d{2}-\d{2}/.test(value)) return value.slice(0, 10)
+    const parsed = new Date(value)
+    if (!Number.isNaN(parsed.getTime())) return parsed.toISOString().slice(0, 10)
+  }
+  return undefined
+}
+
+/** git 时间戳 → 站点时区（UTC+8）的日期，避免半夜提交被算到前一天 */
+function dateInSiteTz(ms: number): string {
+  return new Date(ms + CST_OFFSET_MS).toISOString().slice(0, 10)
+}
+
 export default defineConfig({
-  lang: 'zh-CN',
+  lang: 'en-US',
   title: BRAND,
   titleTemplate: `:title · ${BRAND}`,
-  description: 'Agent 可发现性审计与 Agent Card 托管。让每一个 Agent 都知道你。',
+  description: 'Agent discoverability audit and Agent Card hosting. Make every agent know you.',
 
   cleanUrls: true,
   lastUpdated: true,
@@ -230,9 +331,7 @@ export default defineConfig({
     const url = `${SITE}/${path}`
 
     const langMatch = relative.match(/^([a-z]{2}(?:-[a-z]{2})?)\//i)
-    const pageLang = langMatch
-      ? langMatch[1].replace(/-([a-z]{2})$/i, (_, p) => '-' + p.toUpperCase())
-      : 'zh-CN'
+    const pageLang = langMatch ? (LANG_BY_PREFIX[langMatch[1].toLowerCase()] ?? langMatch[1]) : 'en'
 
     const head: any[] = [
       ['link', { rel: 'canonical', href: url }],
@@ -255,33 +354,106 @@ export default defineConfig({
       }
     }
 
+    /* ---- JSON-LD：Organization + WebSite + 本页节点，一个 @graph 说清 ---- */
+    const key = pageKey(relative)
+    const fm = (pageData.frontmatter ?? {}) as Record<string, any>
+    const schemaType = schemaTypeFor(key)
+    const isArticle = schemaType === 'TechArticle'
+    const cleanTitle = title.replace(new RegExp(`\\s*·\\s*${BRAND}$`), '')
+
+    const published = isoDate(fm.date)
+    const lastUpdatedRaw = (pageData as any).lastUpdated
+    let modified: string | undefined =
+      isoDate(fm.lastUpdated) ??
+      (typeof lastUpdatedRaw === 'number' ? dateInSiteTz(lastUpdatedRaw) : undefined)
+    // dateModified 不能早于 datePublished：git 时间戳通常早于作者手写的日期
+    if (published && (!modified || Date.parse(modified) < Date.parse(published))) modified = published
+
+    const pageNode: Record<string, any> = {
+      '@type': schemaType,
+      '@id': `${url}#page`,
+      url,
+      name: cleanTitle,
+      description: description,
+      inLanguage: pageLang,
+      isPartOf: { '@id': SITE_ID },
+      publisher: { '@id': ORG_ID }
+    }
+
+    if (isArticle) {
+      pageNode.headline = cleanTitle
+      pageNode.author = { '@id': ORG_ID }
+      pageNode.mainEntityOfPage = url
+      if (published) pageNode.datePublished = published
+      if (modified) pageNode.dateModified = modified
+    }
+
+    const ld = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [SCHEMA_ORG, SCHEMA_WEBSITE, pageNode]
+    }).replace(/</g, '\\u003c')
+
+    head.push(['script', { type: 'application/ld+json' }, ld])
+
     return head
   },
 
   locales: {
     root: {
-      label: '简体中文',
-      lang: 'zh-CN',
+      label: 'English',
+      lang: 'en',
       title: BRAND,
-      description: 'Agent 可发现性审计与 Agent Card 托管。让每一个 Agent 都知道你。',
+      description: 'Agent discoverability audit and Agent Card hosting. Make every agent know you.',
       themeConfig: themeFor(
         'root',
         [
-          { text: '文章', link: '/writing/', activeMatch: '/writing/' },
-          { text: '视频', link: '/video/', activeMatch: '/video/' },
-          { text: 'A2A 通道', link: '/a2a-channel' },
+          { text: 'Articles', link: '/writing/', activeMatch: '/writing/' },
+          { text: 'Diagnose', link: '/diagnostic', activeMatch: '/diagnostic' },
+          { text: 'Report', link: '/report', activeMatch: '/report' },
           { text: 'Agent Card', link: '/agent-card' },
-          { text: '关于', link: '/about', activeMatch: '/about' }
+          { text: 'About', link: '/about', activeMatch: '/about' }
         ],
         {
           '/writing/': [
             {
+              text: 'Articles',
+              items: [
+                { text: 'All articles', link: '/writing/' },
+                { text: 'What is GEO', link: '/writing/what-is-geo' },
+                { text: 'What is an Agent Card', link: '/writing/agent-card' },
+                { text: 'A2A vs MCP', link: '/writing/a2a-vs-mcp' }
+              ]
+            }
+          ]
+        }
+      )
+    },
+
+    zh: {
+      label: '简体中文',
+      lang: 'zh-CN',
+      link: '/zh/',
+      title: BRAND,
+      description: 'Agent 可发现性审计与 Agent Card 托管。让每一个 Agent 都知道你。',
+      themeConfig: themeFor(
+        'zh',
+        [
+          { text: '文章', link: '/zh/writing/', activeMatch: '/zh/writing/' },
+          { text: '诊断', link: '/zh/diagnostic', activeMatch: '/zh/diagnostic' },
+          { text: '报告', link: '/zh/report', activeMatch: '/zh/report' },
+          { text: 'A2A 通道', link: '/zh/a2a-channel' },
+          { text: 'Agent Card', link: '/zh/agent-card' },
+          { text: '关于', link: '/zh/about', activeMatch: '/zh/about' }
+        ],
+        {
+          '/zh/writing/': [
+            {
               text: '文章',
               items: [
-                { text: '全部文章', link: '/writing/' },
-                { text: '什么是 GEO', link: '/writing/what-is-geo' },
-                { text: 'Agent Card 是什么', link: '/writing/agent-card' },
-                { text: 'A2A 与 MCP 的关系', link: '/writing/a2a-vs-mcp' }
+                { text: '全部文章', link: '/zh/writing/' },
+                { text: '什么是 GEO', link: '/zh/writing/what-is-geo' },
+                { text: 'Agent Card 是什么', link: '/zh/writing/agent-card' },
+                { text: 'A2A 与 MCP 的关系', link: '/zh/writing/a2a-vs-mcp' }
               ]
             }
           ]
@@ -294,45 +466,12 @@ export default defineConfig({
       lang: 'zh-TW',
       link: '/zh-tw/',
       title: BRAND,
-      description:
-        'Agent 可發現性稽核與 Agent Card 託管。讓每一個 Agent 都認識你。',
+      description: 'Agent 可發現性稽核與 Agent Card 託管。讓每一個 Agent 都認識你。',
       themeConfig: themeFor('zh-tw', [
         { text: '首頁', link: '/zh-tw/' },
-        { text: '文章（簡體）', link: '/writing/' },
-        { text: 'Agent Card', link: '/en/agent-card' }
+        { text: '文章（簡體）', link: '/zh/writing/' },
+        { text: 'Agent Card', link: '/zh/agent-card' }
       ])
-    },
-
-    en: {
-      label: 'English',
-      lang: 'en',
-      link: '/en/',
-      title: BRAND,
-      description:
-        'Agent discoverability audit and agent card hosting. Make every agent know you.',
-      themeConfig: themeFor(
-        'en',
-        [
-          { text: 'Articles', link: '/en/writing/', activeMatch: '/en/writing/' },
-          { text: 'Videos', link: '/en/video/', activeMatch: '/en/video/' },
-          { text: 'A2A channel', link: '/en/a2a-channel' },
-          { text: 'Agent Card', link: '/en/agent-card' },
-          { text: 'About', link: '/en/about', activeMatch: '/en/about' }
-        ],
-        {
-          '/en/writing/': [
-            {
-              text: 'Articles',
-              items: [
-                { text: 'All articles', link: '/en/writing/' },
-                { text: 'What is GEO', link: '/en/writing/what-is-geo' },
-                { text: 'What is an Agent Card', link: '/en/writing/agent-card' },
-                { text: 'A2A vs MCP', link: '/en/writing/a2a-vs-mcp' }
-              ]
-            }
-          ]
-        }
-      )
     },
 
     ja: {
@@ -344,8 +483,8 @@ export default defineConfig({
         'エージェント可視性の監査と Agent Card のホスティング。すべてのエージェントにあなたを知らせる。',
       themeConfig: themeFor('ja', [
         { text: 'ホーム', link: '/ja/' },
-        { text: '記事（英語）', link: '/en/writing/' },
-        { text: 'Agent Card', link: '/en/agent-card' }
+        { text: '記事（英語）', link: '/writing/' },
+        { text: 'Agent Card', link: '/agent-card' }
       ])
     },
 
@@ -358,8 +497,8 @@ export default defineConfig({
         '에이전트 가시성 감사와 Agent Card 호스팅. 모든 에이전트가 당신을 알도록.',
       themeConfig: themeFor('ko', [
         { text: '홈', link: '/ko/' },
-        { text: '글 (영문)', link: '/en/writing/' },
-        { text: 'Agent Card', link: '/en/agent-card' }
+        { text: '글 (영문)', link: '/writing/' },
+        { text: 'Agent Card', link: '/agent-card' }
       ])
     },
 
@@ -372,8 +511,8 @@ export default defineConfig({
         'Agent-Sichtbarkeitsprüfung und Agent-Card-Hosting. Damit jeder Agent Sie kennt.',
       themeConfig: themeFor('de', [
         { text: 'Start', link: '/de/' },
-        { text: 'Artikel (Englisch)', link: '/en/writing/' },
-        { text: 'Agent Card', link: '/en/agent-card' }
+        { text: 'Artikel (Englisch)', link: '/writing/' },
+        { text: 'Agent Card', link: '/agent-card' }
       ])
     },
 
@@ -386,8 +525,8 @@ export default defineConfig({
         "Audit de visibilité des agents et hébergement d'Agent Card. Pour que chaque agent vous connaisse.",
       themeConfig: themeFor('fr', [
         { text: 'Accueil', link: '/fr/' },
-        { text: 'Articles (anglais)', link: '/en/writing/' },
-        { text: 'Agent Card', link: '/en/agent-card' }
+        { text: 'Articles (anglais)', link: '/writing/' },
+        { text: 'Agent Card', link: '/agent-card' }
       ])
     },
 
@@ -400,8 +539,8 @@ export default defineConfig({
         'Auditoría de visibilidad para agentes y alojamiento de Agent Card. Para que cada agente te conozca.',
       themeConfig: themeFor('es', [
         { text: 'Inicio', link: '/es/' },
-        { text: 'Artículos (inglés)', link: '/en/writing/' },
-        { text: 'Agent Card', link: '/en/agent-card' }
+        { text: 'Artículos (inglés)', link: '/writing/' },
+        { text: 'Agent Card', link: '/agent-card' }
       ])
     },
 
@@ -414,8 +553,8 @@ export default defineConfig({
         'Auditoria de visibilidade para agentes e hospedagem de Agent Card. Para que todo agente conheça você.',
       themeConfig: themeFor('pt', [
         { text: 'Início', link: '/pt/' },
-        { text: 'Artigos (inglês)', link: '/en/writing/' },
-        { text: 'Agent Card', link: '/en/agent-card' }
+        { text: 'Artigos (inglês)', link: '/writing/' },
+        { text: 'Agent Card', link: '/agent-card' }
       ])
     },
 
@@ -428,8 +567,8 @@ export default defineConfig({
         'Аудит видимости для агентов и хостинг Agent Card. Чтобы каждый агент знал о вас.',
       themeConfig: themeFor('ru', [
         { text: 'Главная', link: '/ru/' },
-        { text: 'Статьи (англ.)', link: '/en/writing/' },
-        { text: 'Agent Card', link: '/en/agent-card' }
+        { text: 'Статьи (англ.)', link: '/writing/' },
+        { text: 'Agent Card', link: '/agent-card' }
       ])
     },
 
@@ -442,8 +581,8 @@ export default defineConfig({
         'تدقيق ظهور الوكلاء واستضافة Agent Card. ليعرفك كل وكيل.',
       themeConfig: themeFor('ar', [
         { text: 'الرئيسية', link: '/ar/' },
-        { text: 'المقالات (بالإنجليزية)', link: '/en/writing/' },
-        { text: 'Agent Card', link: '/en/agent-card' }
+        { text: 'المقالات (بالإنجليزية)', link: '/writing/' },
+        { text: 'Agent Card', link: '/agent-card' }
       ])
     }
   },
@@ -452,7 +591,7 @@ export default defineConfig({
     logo: '/favicon.svg',
     siteTitle: BRAND,
     footer: {
-      message: '让每一个 Agent 都知道你。',
+      message: 'Make every agent know you.',
       copyright: '© 2026 DotWellKnown'
     }
   }

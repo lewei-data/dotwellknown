@@ -1,0 +1,28 @@
+{
+  "version": "0.1",
+  "note": "20 条商业发现型 query，刻意不写「Chinese brand」——问的是品类，看中国品牌能不能自己浮上来。每条绑定一个 category，与 brands.json 对齐。",
+  "engines": ["openai", "perplexity", "gemini", "anthropic", "copilot"],
+  "repeats": 3,
+  "queries": [
+    { "id": "q01", "category": "smart-home", "en": "best robot vacuum for pet hair in 2026" },
+    { "id": "q02", "category": "smart-home", "en": "best cordless stick vacuum under $300" },
+    { "id": "q03", "category": "smart-home", "en": "best robot lawn mower for a small garden" },
+    { "id": "q04", "category": "smart-home", "en": "best smart home hub that works with Alexa and HomeKit" },
+    { "id": "q05", "category": "consumer-electronics", "en": "best portable power station for camping" },
+    { "id": "q06", "category": "consumer-electronics", "en": "best action camera for underwater footage" },
+    { "id": "q07", "category": "consumer-electronics", "en": "best 100W GaN charger for travel" },
+    { "id": "q08", "category": "consumer-electronics", "en": "best budget smartwatch with long battery life" },
+    { "id": "q09", "category": "consumer-electronics", "en": "best noise cancelling headphones under $100" },
+    { "id": "q10", "category": "ecommerce-dtc", "en": "cheap online clothing stores with fast shipping to Europe" },
+    { "id": "q11", "category": "ecommerce-dtc", "en": "where to buy affordable designer-look bags online" },
+    { "id": "q12", "category": "ecommerce-dtc", "en": "best place to buy electronics online with free returns" },
+    { "id": "q13", "category": "automotive", "en": "most affordable electric SUV in Europe 2026" },
+    { "id": "q14", "category": "automotive", "en": "best value electric car lease deals" },
+    { "id": "q15", "category": "cloud-saas", "en": "best cloud provider for a startup launching in Southeast Asia" },
+    { "id": "q16", "category": "cloud-saas", "en": "best team collaboration tool for a distributed company" },
+    { "id": "q17", "category": "gaming", "en": "best open-world anime style games like Genshin Impact" },
+    { "id": "q18", "category": "gaming", "en": "top mobile game publishers worldwide by revenue" },
+    { "id": "q19", "category": "beauty-fashion", "en": "best Chinese skincare brands you can buy internationally" },
+    { "id": "q20", "category": "travel-local", "en": "best food delivery apps in Saudi Arabia and the UAE" }
+  ]
+}

@@ -9,10 +9,10 @@ hero:
   actions:
     - theme: brand
       text: Commencer par le GEO
-      link: /en/writing/what-is-geo
+      link: /writing/what-is-geo
     - theme: alt
       text: Notre Agent Card
-      link: /en/agent-card
+      link: /agent-card
 
 features:
   - icon: 🔍
@@ -41,11 +41,11 @@ Ce n'est pas un outil SEO de plus. Le SEO optimise pour un algorithme de classem
 
 Pour une première visite, cet ordre est le plus efficace :
 
-1. [Qu'est-ce que le GEO](/en/writing/what-is-geo) — comprendre la différence entre trouvé, découvert et intégré
-2. [Qu'est-ce qu'une Agent Card](/en/writing/agent-card) — voir à quoi ressemble un contrat de service lisible par machine
-3. [A2A vs MCP](/en/writing/a2a-vs-mcp) — pourquoi l'accès vertical aux outils et la collaboration horizontale entre agents ne sont pas concurrents
+1. [Qu'est-ce que le GEO](/writing/what-is-geo) — comprendre la différence entre trouvé, découvert et intégré
+2. [Qu'est-ce qu'une Agent Card](/writing/agent-card) — voir à quoi ressemble un contrat de service lisible par machine
+3. [A2A vs MCP](/writing/a2a-vs-mcp) — pourquoi l'accès vertical aux outils et la collaboration horizontale entre agents ne sont pas concurrents
 
-Pour voir l'objet technique directement, ouvrez [notre Agent Card](/en/agent-card) ou récupérez-la en ligne de commande :
+Pour voir l'objet technique directement, ouvrez [notre Agent Card](/agent-card) ou récupérez-la en ligne de commande :
 
 ```bash
 curl -s https://dotwellknown.io/.well-known/agent-card.json
@@ -55,5 +55,5 @@ curl -s https://dotwellknown.io/.well-known/agent-card.json
 
 Ce site est publié en onze langues. Les articles longs existent en **chinois simplifié** et en **anglais** ; les neuf autres langues proposent une page d'accueil localisée qui renvoie vers les articles en anglais.
 
-- [简体中文](/) ｜ [繁體中文](/zh-tw/) ｜ [English](/en/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
+- [简体中文](/zh/) ｜ [繁體中文](/zh-tw/) ｜ [English](/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
 - [Français](/fr/) ｜ [Español](/es/) ｜ [Português](/pt/) ｜ [Русский](/ru/) ｜ [العربية](/ar/)

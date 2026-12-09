@@ -1,58 +1,66 @@
 ---
-title: 关于
-description: DotWellKnown 是谁在做、为什么做、技术栈是什么。
+title: About
+description: Who runs DotWellKnown, why it exists, and what it is built with.
 ---
 
-# 关于
+# About
 
-## 这个站是什么
+## What this site is
 
-DotWellKnown 是一个关于「Agent 可发现性」的验证站。
+DotWellKnown is a working reference for "agent discoverability".
 
-它同时是三样东西：
+It is three things at once:
 
-- 一个**内容站**——讲 GEO、Agent Card、A2A 协议，讲怎么让机器读懂你
-- 一个**技术样本**——本站自己就部署了 Agent Card，路径、格式、字段全部公开可查
-- 一个**服务入口**——将来会承载审计工具与检索服务，现在还在第一步
+- A **content site** — writing on GEO, Agent Cards and the A2A protocol; on how to make machines understand you
+- A **technical sample** — the site itself publishes an Agent Card, with path, format and fields all publicly verifiable
+- A **future service entry** — eventually hosting the audit tooling and retrieval service, still at step one
 
-## 为什么做这个
+## Why it exists
 
-AI 时代的可见性正在被重新定义，但大多数企业和个人还没有意识到这个变化的具体形状。
+Visibility in the AI era is being redefined, and most organisations have not yet grasped the shape of that change.
 
-过去二十年，所谓「被看见」意味着在搜索结果里排到一个位置。现在多了一种可能：你的内容被一个生成式引擎读取、理解，然后在回答用户时被引用一句。这个渠道没有排名榜，没有后台报表，做得好和做得差的区别是——**你在，或者你不在**。
+For twenty years, "being seen" meant ranking somewhere in search results. There is now another possibility: your content is read and understood by a generative engine, then cited in a sentence when it answers a user. This channel has no leaderboard, no dashboard. The difference between doing it well and badly is simply — **you are there, or you are not**.
 
-更麻烦的是，这个渠道有一个不直观的门槛：主流 AI 爬虫不执行 JavaScript。一个用现代前端框架搭得漂漂亮亮的站，在 GPTBot 眼里可能只是一行 `<div id="app"></div>`。这个事实知道的人不多，踩坑的人不少。
+The more awkward part is that this channel has a non-obvious entry requirement: mainstream AI crawlers do not execute JavaScript. A site built beautifully with a modern frontend framework may look to GPTBot like a single line of `<div id="app"></div>`. Not many people know this. Quite a few have been bitten by it.
 
-这个站想做的事很朴素：把这件事讲清楚，然后做一个能跑的最小样本，让别人有参照物。
+What this site tries to do is modest: explain the thing clearly, then build one minimal working sample so others have something to compare against.
 
-## 谁在做
+## Who runs it
 
-一个人，三十年底层技术背景，做过分布式系统、数据库内核、硬件协议。转向这个方向的原因很简单——**这一层的东西，恰好是「软」和「硬」的接缝处**，而接缝处通常是信息最不对称、也最有机会的地方。
+One person, with thirty years in low-level engineering — distributed systems, database kernels, hardware protocols. The reason for moving into this space is straightforward: **this layer sits exactly at the seam between software and hardware**, and seams are usually where information asymmetry is greatest, and therefore where opportunity is.
 
-## 技术栈
+## Stack
 
-这个站本身刻意做得很轻：
+This site is deliberately light:
 
-| 部分 | 用的什么 | 为什么 |
+| Part | What | Why |
 | --- | --- | --- |
-| 框架 | VitePress | 静态生成，每篇文章是独立 HTML，AI 爬虫能直接读到正文 |
-| 托管 | Cloudflare Pages | 静态请求免费无限，全球分发 |
-| 域名 | dotwellknown.io | `/.well-known/` 是 A2A 规范路径，域名与它同构 |
-| 内容 | Markdown | 纯文本，可版本化，可被任何工具处理 |
-| 版本管理 | GitHub | 公开仓库，每次改动都有记录 |
+| Framework | VitePress | Static generation, one HTML file per article, body text readable by AI crawlers |
+| Hosting | Cloudflare Pages | Static requests free and unmetered, global distribution |
+| Domain | dotwellknown.io | `/.well-known/` is the A2A path; the domain is built around it |
+| Content | Markdown | Plain text, versionable, processable by any tool |
+| Version control | GitHub | Public repository, every change on record |
 
-没有数据库，没有后端服务，没有运行时依赖。这不是能力不足，是刻意选择——**在最需要被机器稳定读取的地方，越少的活动部件越好。**
+No database, no backend service, no runtime dependencies. This is not a capability gap; it is a deliberate choice — **where machine-readable stability matters most, fewer moving parts is better.**
 
-## 联系
+## Languages
 
-- GitHub：[lewei-data/dotwellknown](https://github.com/lewei-data/dotwellknown)
-- 提 issue 比发邮件快：[新建 issue](https://github.com/lewei-data/dotwellknown/issues/new)
-- 域名邮箱：`hello@dotwellknown.io`
+The site publishes in eleven locales:
 
-## 一句话
+简体中文 · 繁體中文 · English · 日本語 · 한국어 · Deutsch · Français · Español · Português · Русский · العربية
 
-让每一个 Agent 都知道你。
+Full long-form articles exist in Simplified Chinese and English. 繁體中文 links to the Simplified Chinese articles; the remaining locales provide a localised landing page that routes to the English articles.
+
+## Contact
+
+- GitHub: [lewei-data/dotwellknown](https://github.com/lewei-data/dotwellknown)
+- Issues are faster than email: [open one](https://github.com/lewei-data/dotwellknown/issues/new)
+- Domain mailbox: `hello@dotwellknown.io`
+
+## In one line
+
+Make every agent know you.
 
 ---
 
-这个站的 Agent Card 在 [这里](/agent-card)。
+The Agent Card for this site is [here](/agent-card).

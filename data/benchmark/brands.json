@@ -1,0 +1,73 @@
+{
+  "version": "0.1",
+  "note": "首批 50 个中国出海品牌样本。domain 用海外主站，不是国内站。新增品牌请保持 category 与 queries.json 里的 category 一致。",
+  "categories": {
+    "consumer-electronics": "消费电子与配件",
+    "smart-home": "智能家居与家电",
+    "ecommerce-dtc": "跨境电商与 DTC",
+    "automotive": "汽车与新能源",
+    "cloud-saas": "云与软件服务",
+    "gaming": "游戏发行",
+    "beauty-fashion": "美妆与服饰",
+    "travel-local": "旅行与本地生活"
+  },
+  "brands": [
+    { "name": "Anker", "category": "consumer-electronics", "domain": "anker.com", "aliases": ["Anker", "安克"] },
+    { "name": "UGREEN", "category": "consumer-electronics", "domain": "ugreen.com", "aliases": ["UGREEN", "绿联"] },
+    { "name": "Baseus", "category": "consumer-electronics", "domain": "baseus.com", "aliases": ["Baseus", "倍思"] },
+    { "name": "Jackery", "category": "consumer-electronics", "domain": "jackery.com", "aliases": ["Jackery", "电小二"] },
+    { "name": "EcoFlow", "category": "consumer-electronics", "domain": "ecoflow.com", "aliases": ["EcoFlow", "正浩"] },
+    { "name": "DJI", "category": "consumer-electronics", "domain": "dji.com", "aliases": ["DJI", "大疆"] },
+    { "name": "Insta360", "category": "consumer-electronics", "domain": "insta360.com", "aliases": ["Insta360", "影石"] },
+    { "name": "Segway", "category": "consumer-electronics", "domain": "segway.com", "aliases": ["Segway", "Ninebot", "九号"] },
+    { "name": "Xiaomi", "category": "consumer-electronics", "domain": "mi.com", "aliases": ["Xiaomi", "小米", "Redmi"] },
+    { "name": "Huawei", "category": "consumer-electronics", "domain": "huawei.com", "aliases": ["Huawei", "华为"] },
+    { "name": "Lenovo", "category": "consumer-electronics", "domain": "lenovo.com", "aliases": ["Lenovo", "联想", "Motorola"] },
+    { "name": "TCL", "category": "consumer-electronics", "domain": "tcl.com", "aliases": ["TCL"] },
+
+    { "name": "Hisense", "category": "smart-home", "domain": "hisense.com", "aliases": ["Hisense", "海信"] },
+    { "name": "Midea", "category": "smart-home", "domain": "midea.com", "aliases": ["Midea", "美的"] },
+    { "name": "Haier", "category": "smart-home", "domain": "haier.com", "aliases": ["Haier", "海尔", "GE Profile"] },
+    { "name": "Roborock", "category": "smart-home", "domain": "roborock.com", "aliases": ["Roborock", "石头"] },
+    { "name": "Ecovacs", "category": "smart-home", "domain": "ecovacs.com", "aliases": ["Ecovacs", "科沃斯", "DEEBOT"] },
+    { "name": "Dreame", "category": "smart-home", "domain": "dreame.com", "aliases": ["Dreame", "追觅"] },
+    { "name": "Aqara", "category": "smart-home", "domain": "aqara.com", "aliases": ["Aqara", "绿米"] },
+    { "name": "TP-Link", "category": "smart-home", "domain": "tp-link.com", "aliases": ["TP-Link", "TP-Link Deco", "普联"] },
+    { "name": "SwitchBot", "category": "smart-home", "domain": "switch-bot.com", "aliases": ["SwitchBot"] },
+
+    { "name": "SHEIN", "category": "ecommerce-dtc", "domain": "shein.com", "aliases": ["SHEIN", "Shein"] },
+    { "name": "Temu", "category": "ecommerce-dtc", "domain": "temu.com", "aliases": ["Temu"] },
+    { "name": "AliExpress", "category": "ecommerce-dtc", "domain": "aliexpress.com", "aliases": ["AliExpress", "速卖通"] },
+    { "name": "Cider", "category": "ecommerce-dtc", "domain": "cider.com", "aliases": ["Cider"] },
+    { "name": "Halara", "category": "ecommerce-dtc", "domain": "halara.com", "aliases": ["Halara"] },
+    { "name": "Pop Mart", "category": "ecommerce-dtc", "domain": "popmart.com", "aliases": ["Pop Mart", "泡泡玛特", "Labubu"] },
+
+    { "name": "BYD", "category": "automotive", "domain": "byd.com", "aliases": ["BYD", "比亚迪"] },
+    { "name": "NIO", "category": "automotive", "domain": "nio.com", "aliases": ["NIO", "蔚来"] },
+    { "name": "XPeng", "category": "automotive", "domain": "xpeng.com", "aliases": ["XPeng", "Xpeng", "小鹏"] },
+    { "name": "Zeekr", "category": "automotive", "domain": "zeekr.com", "aliases": ["Zeekr", "极氪"] },
+    { "name": "MG", "category": "automotive", "domain": "mgmotor.eu", "aliases": ["MG Motor", "MG4", "MG ZS"] },
+    { "name": "Leapmotor", "category": "automotive", "domain": "leapmotor.com", "aliases": ["Leapmotor", "零跑"] },
+
+    { "name": "Alibaba Cloud", "category": "cloud-saas", "domain": "alibabacloud.com", "aliases": ["Alibaba Cloud", "阿里云"] },
+    { "name": "Tencent Cloud", "category": "cloud-saas", "domain": "tencentcloud.com", "aliases": ["Tencent Cloud", "腾讯云"] },
+    { "name": "Lark", "category": "cloud-saas", "domain": "larksuite.com", "aliases": ["Lark", "Feishu", "飞书"] },
+    { "name": "DingTalk", "category": "cloud-saas", "domain": "dingtalk.com", "aliases": ["DingTalk", "钉钉"] },
+    { "name": "Tuya", "category": "cloud-saas", "domain": "tuya.com", "aliases": ["Tuya", "涂鸦智能"] },
+    { "name": "PingCAP", "category": "cloud-saas", "domain": "pingcap.com", "aliases": ["PingCAP", "TiDB"] },
+
+    { "name": "HoYoverse", "category": "gaming", "domain": "hoyoverse.com", "aliases": ["HoYoverse", "miHoYo", "米哈游", "Genshin Impact"] },
+    { "name": "NetEase Games", "category": "gaming", "domain": "neteasegames.com", "aliases": ["NetEase Games", "网易游戏"] },
+    { "name": "Lilith Games", "category": "gaming", "domain": "lilithgames.com", "aliases": ["Lilith Games", "莉莉丝", "AFK Arena"] },
+    { "name": "Level Infinite", "category": "gaming", "domain": "levelinfinite.com", "aliases": ["Level Infinite", "腾讯游戏"] },
+
+    { "name": "Florasis", "category": "beauty-fashion", "domain": "florasis.com", "aliases": ["Florasis", "花西子"] },
+    { "name": "Perfect Diary", "category": "beauty-fashion", "domain": "perfectdiary.com", "aliases": ["Perfect Diary", "完美日记"] },
+    { "name": "Proya", "category": "beauty-fashion", "domain": "proya.com", "aliases": ["Proya", "珀莱雅"] },
+    { "name": "Anta", "category": "beauty-fashion", "domain": "anta.com", "aliases": ["Anta", "安踏", "FILA"] },
+
+    { "name": "Keeta", "category": "travel-local", "domain": "keeta.com", "aliases": ["Keeta", "美团"] },
+    { "name": "Didi Global", "category": "travel-local", "domain": "didiglobal.com", "aliases": ["DiDi", "Didi Global", "滴滴"] },
+    { "name": "Trip.com Group", "category": "travel-local", "domain": "trip.com", "aliases": ["Trip.com", "携程"] }
+  ]
+}

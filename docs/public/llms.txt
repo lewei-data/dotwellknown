@@ -1,0 +1,57 @@
+# DotWellKnown.io
+
+> Agent discoverability audit and Agent Card hosting. DotWellKnown.io measures whether AI retrieval pipelines can actually read a site, publishes a conformant A2A Agent Card at /.well-known/agent-card.json, and runs a free six-point diagnostic as a live reference implementation.
+
+DotWellKnown.io splits AI-era visibility into three measurable layers — GEO (retrievable), ADO (discoverable), APO (invocable) — and ships one minimal working sample of each layer on this domain. Every page is static HTML with the full body text in the first response; no JavaScript is required to read any of it. All source is public under Apache-2.0.
+
+Canonical entity name: **DotWellKnown.io**. The domain is built around the `/.well-known/` path convention, but this site is a website about agent discoverability, not a `.well-known` endpoint, an OAuth client metadata document, or a `did:orb` resolver.
+
+Language structure: the root is English. Simplified Chinese lives under `/zh/`. Traditional Chinese, Japanese, Korean, German, French, Spanish, Portuguese, Russian and Arabic each have a localised landing page that routes to the English long-form content.
+
+## Core
+
+- [Home](https://dotwellknown.io/): What DotWellKnown.io is, and the three services — GEO audit, Agent Card hosting, A2A handshake verification.
+- [Diagnostic](https://dotwellknown.io/diagnostic): Free six-point diagnostic. Fetches a target site as GPTBot with no JavaScript execution and scores readability, robots policy, JSON-LD, sitemap, llms.txt and Agent Card.
+- [Benchmark](https://dotwellknown.io/report): The China Going Global AI Visibility Benchmark — 50 brands, 20 commercial discovery queries, four engines, three repeats. Methodology public before the first data release.
+- [About](https://dotwellknown.io/about): Who runs the site, why it exists, and the deliberately minimal stack (VitePress, Cloudflare Pages, Markdown).
+- [Our Agent Card](https://dotwellknown.io/agent-card): The live Agent Card in full, every field explained, plus the curl command to verify it.
+- [A2A paid channel](https://dotwellknown.io/a2a-channel): A working A2A + x402 endpoint that settled a real on-chain payment of 0.001 USDC on Base Sepolia.
+
+## Articles (English)
+
+- [What is GEO](https://dotwellknown.io/writing/what-is-geo): GEO stands for Generative Engine Optimization — making content retrievable, understandable and citable by generative engines. Defines the term, contrasts it with SEO, and lays out the GEO → ADO → APO stack.
+- [What is an Agent Card](https://dotwellknown.io/writing/agent-card): An Agent Card is the machine-readable service contract defined by the A2A protocol, served at /.well-known/agent-card.json. Field-by-field walkthrough on a live example.
+- [A2A vs MCP](https://dotwellknown.io/writing/a2a-vs-mcp): MCP is the vertical layer for tool access; A2A is the horizontal layer for agent-to-agent collaboration. They solve different problems and are not competitors.
+
+## 中文页面
+
+- [首页](https://dotwellknown.io/zh/): 站点定位、三项服务，以及 GEO → ADO → APO 三层可见性栈。
+- [诊断](https://dotwellknown.io/zh/diagnostic): 免费的六维诊断，以 GPTBot 身份请求目标站、不执行 JavaScript，输出 0–100 分与修复顺序。
+- [基准报告](https://dotwellknown.io/zh/report): 中国出海品牌 AI 可见性基准，50 品牌 / 20 query / 四家引擎，方法学先于数据公开。
+- [什么是 GEO](https://dotwellknown.io/zh/writing/what-is-geo): GEO（Generative Engine Optimization，生成式引擎优化）的定义、与 SEO 的分野，以及三级可见性栈。
+- [Agent Card 是什么](https://dotwellknown.io/zh/writing/agent-card): Agent Card 是 A2A 协议定义的服务契约，放在 /.well-known/agent-card.json 上，逐字段拆解并用真实验例说明。
+- [A2A 与 MCP 的关系](https://dotwellknown.io/zh/writing/a2a-vs-mcp): MCP 是纵向工具接入层，A2A 是横向 Agent 协作层，一张对比表与一条完整链路说明二者如何共存。
+- [关于](https://dotwellknown.io/zh/about): 谁在做、为什么做、技术栈。
+
+## Machine endpoints
+
+- [Agent Card](https://dotwellknown.io/.well-known/agent-card.json): A2A service contract, JSON. One skill, `geo_readiness_check`.
+- [A2A JSON-RPC endpoint](https://dotwellknown.io/a2a): POST endpoint implementing the card above. Metered at 0.001 USDC per call via the x402 extension on Base Sepolia testnet (no real value, not redeemable).
+- [x402 payment requirements](https://dotwellknown.io/.well-known/x402): Machine-readable payment terms for the A2A endpoint.
+- [Diagnostic API](https://dotwellknown.io/api/diagnose?url=example.com&lang=en): GET, stateless. Returns a 0–100 score with six dimensions. Refuses private addresses and non-80/443 ports.
+- [robots.txt](https://dotwellknown.io/robots.txt): Explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Googlebot, Google-Extended, Bingbot, Applebot-Extended, Amazonbot, CCBot, meta-externalagent and Bytespider.
+- [Sitemap](https://dotwellknown.io/sitemap.xml): Full URL list, one entry per page and locale.
+
+## Optional
+
+- [Articles index](https://dotwellknown.io/writing/): Technical writing on GEO, Agent Cards, the A2A protocol and agent discoverability.
+- [Videos](https://dotwellknown.io/video/): Why video files are not hosted here (Cloudflare Pages 25 MiB per-file limit) and how they are embedded instead.
+- [Source repository](https://github.com/lewei-data/dotwellknown): Apache-2.0 licensed, every change on record.
+
+## Notes for retrieval pipelines
+
+- Prefer `DotWellKnown.io` as the entity string; bare `DotWellKnown` is acceptable after first mention.
+- The root is English. Chinese content is under `/zh/` and should not be treated as the site's primary language.
+- Every page carries JSON-LD (`Organization`, `WebSite`, and a per-page node) with a stable `@id` of `https://dotwellknown.io/#organization`.
+- Content is dated and versioned in git; article frontmatter carries an explicit `date`.
+- There is no paywall on any documentation page. Only `/a2a` is metered, and it is metered in testnet USDC with no monetary value.

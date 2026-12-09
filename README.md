@@ -2,9 +2,11 @@
 
 DotWellKnown 的站点源码 —— [dotwellknown.io](https://dotwellknown.io)
 
-一句话定位：**Agent 可发现性审计与 Agent Card 托管。让每一个 Agent 都知道你。**
+一句话定位：**面向中国出海企业的 Agent 可发现性审计与 Agent Card 托管。让每一个 Agent 都知道你。**
 
-这个仓库同时是内容站和技术样本：所有文章用 Markdown 写，构建成静态 HTML（保证 AI 爬虫能直接读到正文），并在 `/.well-known/agent-card.json` 上部署一份符合 A2A 规范的服务契约。
+**语言主轴：根站是英文**（`/`），中文在 `/zh/`，繁体在 `/zh-tw/`，其余七个语种各有本地化落地页并导流到英文长文。这个顺序不是审美选择——卖的是海外可见性，根路径的语言就是最直白的自我声明。
+
+这个仓库同时是内容站和技术样本：所有文章用 Markdown 写，构建成静态 HTML（保证 AI 爬虫能直接读到正文），在 `/.well-known/agent-card.json` 上部署一份符合 A2A 规范的服务契约，并带一个真的能跑的诊断接口。
 
 ---
 
@@ -56,24 +58,43 @@ npm run docs:preview    # 预览构建产物
 .
 ├── docs/
 │   ├── .vitepress/
-│   │   ├── config.mts          # 站点配置：语言、sitemap、导航、SEO meta
+│   │   ├── config.mts           # 站点配置：语言主轴、sitemap、导航、JSON-LD
 │   │   └── theme/
-│   │       ├── index.ts         # 主题入口
-│   │       └── custom.css       # 品牌色与排版微调
-│   ├── index.md                 # 首页
-│   ├── writing/                 # 文章区
-│   │   ├── index.md             # 文章列表
+│   │       ├── index.ts          # 主题入口，注册 Diagnose 组件
+│   │       ├── Diagnose.vue      # 诊断页前端组件
+│   │       └── custom.css        # 品牌色与排版微调
+│   ├── index.md                  # 英文首页（根站）
+│   ├── writing/                  # 英文文章区
+│   │   ├── index.md
 │   │   ├── what-is-geo.md
 │   │   ├── agent-card.md
 │   │   └── a2a-vs-mcp.md
-│   ├── video/index.md           # 视频页（嵌入 B 站，不存视频文件）
-│   ├── agent-card.md            # 本站 Agent Card 的说明页
+│   ├── diagnostic.md             # 英文诊断页（内嵌 Diagnose 组件）
+│   ├── report.md                 # 英文基准报告页
+│   ├── video/index.md            # 视频页（嵌入 B 站，不存视频文件）
+│   ├── agent-card.md             # 本站 Agent Card 的说明页
 │   ├── about.md
-│   └── public/                  # 原样复制到站点根目录
+│   ├── a2a-channel.md
+│   ├── zh/                       # 简体中文整站（结构同上）
+│   ├── zh-tw/ ja/ ko/ de/ fr/ es/ pt/ ru/ ar/   # 各语种本地化首页
+│   └── public/                   # 原样复制到站点根目录
 │       ├── robots.txt
+│       ├── llms.txt
 │       ├── favicon.svg
+│       ├── 19aafd6d…b8b4.txt     # IndexNow 密钥文件
 │       └── .well-known/
-│           └── agent-card.json  # 对外公开的服务契约
+│           └── agent-card.json   # 对外公开的服务契约
+├── data/benchmark/
+│   ├── brands.json               # 50 个出海品牌样本
+│   └── queries.json              # 20 条商业发现型 query
+├── scripts/
+│   ├── indexnow.mjs              # 主动推送
+│   ├── verify-schema.mjs         # JSON-LD / llms.txt 校验
+│   └── benchmark/collect.mjs     # 基准采集与计分
+├── src/
+│   ├── index.ts                  # Cloudflare Worker 入口（A2A + 诊断）
+│   ├── diagnose.mjs              # 诊断核心，Worker 与 Node 共用
+│   └── server.mjs                # 31.208 兜底服务
 ├── package.json
 └── README.md
 ```
@@ -82,7 +103,7 @@ npm run docs:preview    # 预览构建产物
 
 ## 写一篇新文章
 
-1. 在 `docs/writing/` 下新建 `xxx.md`
+1. 英文版：`docs/writing/xxx.md`；中文版：`docs/zh/writing/xxx.md`（两边的 slug 保持一致，hreflang 靠这个配对）
 2. 写 frontmatter：
 
 ```yaml
@@ -93,8 +114,8 @@ date: 2026-12-09
 ---
 ```
 
-3. 在 `docs/writing/index.md` 里加一条链接
-4. 在 `docs/.vitepress/config.mts` 的 `sidebar` 里加一项（如果需要出现在侧边栏）
+3. 在对应的 `writing/index.md` 里加一条链接
+4. 在 `docs/.vitepress/config.mts` 的 `sidebar` 里加一项（英文在 root，中文在 zh）
 
 **写作约定：**
 
@@ -112,7 +133,44 @@ date: 2026-12-09
 | `/.well-known/agent-card.json` | Agent 服务契约，A2A 规范路径 |
 | `/robots.txt` | 明确放行各类 AI 爬虫 |
 | `/sitemap.xml` | 由 VitePress 自动生成 |
+| `/llms.txt` | 给 Agent 与 coding agent 的纯文本站点索引 |
+| `/<KEY>.txt` | IndexNow 密钥文件，内容必须正好等于文件名（去掉 `.txt`） |
 | `/agent-card` | 卡片的人类可读说明页 |
+| `/diagnostic` | 诊断页，中英各一份（`/zh/diagnostic`） |
+| `/api/diagnose` | 诊断接口，`GET ?url=&lang=zh\|en` |
+| `/report` | 基准报告页，中英各一份 |
+
+## 结构化数据（JSON-LD）
+
+每个页面都会带一个 `application/ld+json` 块，由 `docs/.vitepress/config.mts` 的 `transformHead` 生成，包含三个节点：
+
+- `Organization` —— `@id` 固定为 `https://dotwellknown.io/#organization`，`sameAs` 指向 GitHub 仓库。以后加了 Wikidata、npm、X，就往这个数组里追加。
+- `WebSite` —— 站级节点，声明 11 个语种。
+- 本页节点 —— 文章页是 `TechArticle`（带 `datePublished` / `dateModified`），关于页是 `AboutPage`，文章列表是 `CollectionPage`，其余是 `WebPage`。
+
+两条约定：日期只写 `YYYY-MM-DD`（带时分和时区的字符串会被 VitePress 的 head 管线改写，实测会坏掉）；`@id` 一旦发布就不要改。
+
+## 主动推送（IndexNow）
+
+IndexNow 是全链路里唯一一个「站点主动推、引擎立刻收」的接口。Google 没有对等入口，GPTBot 这类训练爬虫也没有提交入口。
+
+```bash
+npm run docs:build                 # 脚本读 dist/sitemap.xml
+npm run indexnow -- --dry-run      # 先看要推哪些
+npm run indexnow                   # 真推
+npm run indexnow -- --since=2026-12-01        # 只推这段时间改过的
+npm run indexnow -- --urls=https://dotwellknown.io/about
+```
+
+前提是 `docs/public/<KEY>.txt` 已经随站点部署，线上 `https://dotwellknown.io/<KEY>.txt` 返回 200 且内容等于密钥。密钥没上线时提交会返回 403 —— 这不是脚本的问题。
+
+另外把 Cloudflare 的 **Crawler Hints** 打开（免费版可用），它会在缓存 MISS 时自动向 IndexNow 发信号，相当于常驻的被动版本。
+
+## 校验
+
+```bash
+node scripts/verify-schema.mjs     # JSON-LD 是否可解析、@id 是否唯一、llms.txt 链接是否都在 sitemap 里
+```
 
 ---
 
@@ -130,6 +188,72 @@ curl -s -o /dev/null -w "%{http_code}\n" https://dotwellknown.io/sitemap.xml
 ```
 
 第一条返回 0，说明内容没有预渲染进 HTML，需要检查构建配置。
+
+## 语言主轴
+
+- 根站英文（`/`），简体 `/zh/`，繁体 `/zh-tw/`，其余七语种只有本地化落地页。
+- 三处配置决定一切：`locales`（导航与文案）、`PAGE_ALT`（hreflang 配对）、`LANG_BY_PREFIX`（`inLanguage` 与 `og:locale`）。加语种要同时改这三处。
+- 2026-12-09 做过一次翻转：原本中文在根、英文在 `/en`，现在反过来。`docs/en/` 已不存在，任何指向 `/en/` 的链接都是 bug。
+
+## 诊断接口
+
+```
+GET /api/diagnose?url=example.com&lang=zh
+```
+
+六维权重：可读性 30 / robots 20 / JSON-LD 20 / sitemap 10 / llms.txt 5 / Agent Card 15。
+
+只发 GET、8 秒超时、不执行 JavaScript、以 GPTBot 的 UA 请求——就是爬虫的视角。拒绝私网地址和非 80/443 端口。
+
+Cloudflare Workers 能出站 fetch 任意公网地址，`wrangler deploy --dry-run` 已验证打包通过（Worker 约 30 KiB），所以默认跑在 Worker 上。
+
+**31.208 兜底**：同一份 `src/diagnose.mjs` 也能当普通 Node 服务跑。
+
+```bash
+PORT=8787 STATIC_DIR=docs/.vitepress/dist node src/server.mjs
+```
+
+nginx 把 80/443 反代到 8787 即可。需要固定出口 IP，或者目标站对 Cloudflare 出口有地域限制时走这条；两边的判定逻辑是同一份代码，结果应当一致。
+
+```ini
+# /etc/systemd/system/dotwellknown-diagnose.service
+[Unit]
+Description=DotWellKnown diagnostic
+After=network.target
+
+[Service]
+WorkingDirectory=/srv/dotwellknown
+Environment=PORT=8787
+Environment=STATIC_DIR=/srv/dotwellknown/docs/.vitepress/dist
+ExecStart=/usr/bin/node src/server.mjs
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+```
+
+## 基准报告
+
+`data/benchmark/` 放数据，`scripts/benchmark/collect.mjs` 是采集器。
+
+```bash
+node scripts/benchmark/collect.mjs --dry       # 只出计划，不花 token
+node scripts/benchmark/collect.mjs --limit=3   # 小样本试跑
+node scripts/benchmark/collect.mjs             # 全量：20 query × N 引擎 × 3 次
+```
+
+按需配 `OPENAI_API_KEY` / `PERPLEXITY_API_KEY` / `GEMINI_API_KEY` / `ANTHROPIC_API_KEY`，缺哪个跳哪个。跑完写 `data/benchmark/runs/run-*.json` 和同名 `-summary.json`。
+
+**就绪度指数**不需要任何 key，纯抓取，和 `/api/diagnose` 同一套算法：
+
+```bash
+node scripts/benchmark/readiness.mjs --concurrency=6
+# → data/benchmark/readiness-YYYY-MM-DD.json
+```
+
+2026-12-09 的首版结果已提交（`readiness-2026-12-09.json`）：50 家全样本均值 39.7、能访问的 36 家均值 49.6、0 家 A、0 家有 Agent Card、7 家 robots 屏蔽 AI 爬虫、15 家有真 `llms.txt`。报告页里的数字是从这份文件抄进去的，重跑后要手动同步。
+
+首版数据没跑出来之前，页面上只放方法学、query 集和复现命令——不要把没跑出来的数字写进页面。
 
 ---
 

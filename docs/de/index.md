@@ -9,10 +9,10 @@ hero:
   actions:
     - theme: brand
       text: Mit GEO beginnen
-      link: /en/writing/what-is-geo
+      link: /writing/what-is-geo
     - theme: alt
       text: Unsere Agent Card
-      link: /en/agent-card
+      link: /agent-card
 
 features:
   - icon: 🔍
@@ -41,11 +41,11 @@ Das ist kein weiteres SEO-Tool. SEO optimiert für einen Ranking-Algorithmus. Hi
 
 Beim ersten Besuch empfiehlt sich diese Reihenfolge:
 
-1. [Was ist GEO](/en/writing/what-is-geo) — den Unterschied zwischen gefunden, entdeckt und teilgenommen verstehen
-2. [Was ist eine Agent Card](/en/writing/agent-card) — sehen, wie ein maschinenlesbarer Dienstvertrag aussieht
-3. [A2A vs. MCP](/en/writing/a2a-vs-mcp) — warum vertikaler Toolzugriff und horizontale Agenten-Zusammenarbeit keine Konkurrenten sind
+1. [Was ist GEO](/writing/what-is-geo) — den Unterschied zwischen gefunden, entdeckt und teilgenommen verstehen
+2. [Was ist eine Agent Card](/writing/agent-card) — sehen, wie ein maschinenlesbarer Dienstvertrag aussieht
+3. [A2A vs. MCP](/writing/a2a-vs-mcp) — warum vertikaler Toolzugriff und horizontale Agenten-Zusammenarbeit keine Konkurrenten sind
 
-Wenn Sie das technische Artefakt direkt sehen wollen, öffnen Sie [unsere Agent Card](/en/agent-card) oder rufen Sie sie über die Kommandozeile ab:
+Wenn Sie das technische Artefakt direkt sehen wollen, öffnen Sie [unsere Agent Card](/agent-card) oder rufen Sie sie über die Kommandozeile ab:
 
 ```bash
 curl -s https://dotwellknown.io/.well-known/agent-card.json
@@ -55,5 +55,5 @@ curl -s https://dotwellknown.io/.well-known/agent-card.json
 
 Diese Website erscheint in elf Sprachen. Vollständige Langtexte gibt es auf **Chinesisch (vereinfacht)** und **Englisch**; die übrigen neun Sprachen bieten eine lokalisierte Startseite, die auf die englischen Langtexte verweist.
 
-- [简体中文](/) ｜ [繁體中文](/zh-tw/) ｜ [English](/en/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
+- [简体中文](/zh/) ｜ [繁體中文](/zh-tw/) ｜ [English](/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
 - [Français](/fr/) ｜ [Español](/es/) ｜ [Português](/pt/) ｜ [Русский](/ru/) ｜ [العربية](/ar/)

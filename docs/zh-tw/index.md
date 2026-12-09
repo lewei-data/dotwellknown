@@ -9,10 +9,10 @@ hero:
   actions:
     - theme: brand
       text: 從 GEO 開始
-      link: /writing/what-is-geo
+      link: /zh/writing/what-is-geo
     - theme: alt
       text: 查看本站的 Agent Card
-      link: /agent-card
+      link: /zh/agent-card
 
 features:
   - icon: 🔍
@@ -41,11 +41,11 @@ DotWellKnown 是一個驗證站，也是一個樣板。
 
 如果你是第一次來，按這個順序：
 
-1. [什麼是 GEO](/writing/what-is-geo) —— 搞清楚被檢索、被發現、被參與這三層的差別
-2. [Agent Card 是什麼](/writing/agent-card) —— 看一份機器可讀的服務契約長什麼樣
-3. [A2A 與 MCP 的關係](/writing/a2a-vs-mcp) —— 弄清縱向的工具呼叫和橫向的 Agent 協作不是競爭
+1. [什麼是 GEO](/zh/writing/what-is-geo) —— 搞清楚被檢索、被發現、被參與這三層的差別
+2. [Agent Card 是什麼](/zh/writing/agent-card) —— 看一份機器可讀的服務契約長什麼樣
+3. [A2A 與 MCP 的關係](/zh/writing/a2a-vs-mcp) —— 弄清縱向的工具呼叫和橫向的 Agent 協作不是競爭
 
-想直接看技術實作，可以打開 [本站的 Agent Card](/agent-card)，或者用命令列取一次：
+想直接看技術實作，可以打開 [本站的 Agent Card](/zh/agent-card)，或者用命令列取一次：
 
 ```bash
 curl -s https://dotwellknown.io/.well-known/agent-card.json
@@ -55,5 +55,5 @@ curl -s https://dotwellknown.io/.well-known/agent-card.json
 
 本站以 11 種語言發布。長篇文章提供**簡體中文**與**英文**兩種原文，其餘語系提供在地化的首頁，並導向英文長文。繁體中文的首頁是完整在地化版本，文章部分暫指向簡體原文。
 
-- [简体中文](/) ｜ [繁體中文](/zh-tw/) ｜ [English](/en/) ｜ [日本語](/ja/) ｜ [한국어](/ko/)
+- [简体中文](/zh/) ｜ [繁體中文](/zh-tw/) ｜ [English](/) ｜ [日本語](/ja/) ｜ [한국어](/ko/)
 - [Deutsch](/de/) ｜ [Français](/fr/) ｜ [Español](/es/) ｜ [Português](/pt/) ｜ [Русский](/ru/) ｜ [العربية](/ar/)

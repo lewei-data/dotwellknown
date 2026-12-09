@@ -1,136 +1,136 @@
 ---
-title: A2A 与 MCP 的关系
-description: MCP 是纵向的工具接入层，A2A 是横向的 Agent 协作层。两者解决不同问题，不是竞争关系。本文用一张对比表和一条完整链路说明它们如何共存。
+title: A2A vs MCP
+description: MCP is the vertical layer for tool access; A2A is the horizontal layer for agent collaboration. They solve different problems and are not competitors. A comparison table and a complete workflow show how they coexist.
 date: 2026-12-09
 ---
 
-# A2A 与 MCP 的关系
+# A2A vs MCP
 
-**先说结论：它们不是竞争关系，方向都不一样。**
+**The short answer: they are not competitors. They do not even point in the same direction.**
 
-MCP 解决的是**纵向**问题——一个模型怎么接入工具和数据。A2A 解决的是**横向**问题——一个 Agent 怎么和另一个 Agent 协作。
+MCP solves a **vertical** problem — how a model connects to tools and data. A2A solves a **horizontal** problem — how one agent collaborates with another.
 
-一个模型可以既用 MCP 接工具，又用 A2A 找同伴。两件事可以同时成立，就像一台电脑既有 USB 口连外设，又有网口连网络。你不会问"USB 和以太网哪个更好"，因为它们根本不在一个维度上。
+A single model can use MCP to reach its tools and A2A to reach its peers. Both are true at once, in the same way a laptop has USB ports for peripherals and an Ethernet port for the network. Nobody asks "which is better, USB or Ethernet", because they are not on the same axis.
 
-## MCP：把工具接到模型手边
+## MCP: putting tools within reach of the model
 
-MCP 全称 Model Context Protocol，由 Anthropic 发起，现在已经是最主流的工具接入方式。
+MCP stands for Model Context Protocol. It was initiated by Anthropic and is now the dominant way to connect tools.
 
-它解决的问题很具体：**模型要调一个外部能力（查数据库、读文件、发请求），怎么标准化地接入？**
+The problem it solves is concrete: **when a model needs to call an external capability — query a database, read a file, make a request — how do you connect it in a standardised way?**
 
-在没有 MCP 之前，每接一个工具就要写一套适配代码。十个工具十套代码，换一个模型全部重写。MCP 把这件事变成：工具方按协议暴露一个 Server，模型侧用统一的 Client 去连。协议里定义了工具（tools）、资源（resources）、提示（prompts）三类原语，以及它们的发现与调用方式。
+Before MCP, every new tool meant a new adapter. Ten tools, ten adapters. Switch models and rewrite all of them. MCP turns this into: the tool side exposes a Server following the protocol, and the model side connects with a unified Client. The protocol defines three primitives — tools, resources, prompts — plus how they are discovered and invoked.
 
-关键特征：
+Key characteristics:
 
-- **单向**：模型是调用方，工具是被调用方
-- **无状态为主**：一次调用，一次返回
-- **范围小**：通常就在一个进程或一台机器附近
-- **面向能力**：暴露的是"能做什么动作"
+- **One-directional**: the model is the caller, the tool is the callee
+- **Mostly stateless**: one call, one response
+- **Small radius**: typically within a process or a machine
+- **Capability-oriented**: what it exposes is "what action can be performed"
 
-MCP 里的第三方，本质上是**手和脚**。它不思考，只执行。
+The counterpart in MCP is fundamentally **hands and feet**. It does not think; it executes.
 
-## A2A：让 Agent 与 Agent 谈合作
+## A2A: letting agents negotiate with agents
 
-A2A 全称 Agent2Agent Protocol，由 Google 发起，之后移交给了 Agentic AI Foundation 做开放治理。
+A2A stands for Agent2Agent Protocol. It was initiated by Google and has since been transferred to the Agentic AI Foundation for open governance.
 
-它解决的问题完全不同：**两个各自有判断力的 Agent，怎么互相委托任务？**
+It solves an entirely different problem: **how do two agents, each with its own judgement, delegate tasks to each other?**
 
-这里的关键差别在于"对端是不是一个有自主性的东西"。MCP 的工具不会拒绝你、不会跟你协商、不会中途改变主意。但另一个 Agent 会。它有自己的能力边界、自己的成本约束、自己的信任判断。所以协议要处理的东西就多了一层：
+The critical difference is whether the counterpart has agency. An MCP tool will not refuse you, will not negotiate, will not change its mind halfway through. Another agent will. It has its own capability boundary, its own cost constraints, its own trust judgement. So the protocol has to handle one more layer:
 
-- **身份与能力先声明**（Agent Card）
-- **任务有生命周期**（提交、进行中、需要补充输入、完成、失败、取消）
-- **支持异步与长任务**（不是一次请求一次响应就结束）
-- **支持流式进度**（让对方知道你还活着）
-- **支持多轮协商**（能力不够时可以谈）
+- **Identity and capability declared up front** (the Agent Card)
+- **Tasks have a lifecycle** (submitted, working, input-required, completed, failed, cancelled)
+- **Asynchronous and long-running tasks** (not just one request, one response)
+- **Streaming progress** (so the other side knows you are still alive)
+- **Multi-turn negotiation** (capability gaps can be discussed)
 
-关键特征：
+Key characteristics:
 
-- **双向**：双方都可能发起，也都可能拒绝
-- **有状态**：任务是一个有生命周期的东西，不是一次函数调用
-- **范围大**：跨网络、跨组织、跨信任边界
-- **面向协作**：协商的是"这件事该不该由你做"
+- **Bidirectional**: either side may initiate, either side may decline
+- **Stateful**: a task is an object with a lifecycle, not a function call
+- **Large radius**: across networks, organisations and trust boundaries
+- **Collaboration-oriented**: what is negotiated is "should this be your job at all"
 
-A2A 里的对端，是**另一个会思考的人**。它可能答应，也可能不答应。
+The counterpart in A2A is **another thinking party**. It may agree. It may not.
 
-## 一张表看清差别
+## The difference in one table
 
-| 维度 | MCP | A2A |
+| Dimension | MCP | A2A |
 | --- | --- | --- |
-| 全称 | Model Context Protocol | Agent2Agent Protocol |
-| 发起方 | Anthropic | Google（后移交 Agentic AI Foundation） |
-| 方向 | 纵向：模型 ↔ 工具 | 横向：Agent ↔ Agent |
-| 对端性质 | 无自主性，只执行 | 有自主性，会判断 |
-| 交互形态 | 调用—返回 | 任务生命周期，可协商 |
-| 状态 | 以无状态为主 | 有状态，长任务常见 |
-| 信任模型 | 本地/同域为主 | 跨组织，需要显式认证 |
-| 发现机制 | 客户端配置或注册表 | `/.well-known/agent-card.json` |
-| 典型类比 | USB-C 接口 | HTTP / 电子邮件协议 |
+| Full name | Model Context Protocol | Agent2Agent Protocol |
+| Initiated by | Anthropic | Google (since transferred to Agentic AI Foundation) |
+| Direction | Vertical: model ↔ tool | Horizontal: agent ↔ agent |
+| Counterpart nature | No agency, executes only | Has agency, judges |
+| Interaction shape | Call and return | Task lifecycle, negotiable |
+| State | Mostly stateless | Stateful, long tasks common |
+| Trust model | Mostly local or same-domain | Cross-organisation, explicit auth |
+| Discovery | Client config or registry | `/.well-known/agent-card.json` |
+| Analogy | A USB-C port | HTTP / SMTP |
 
-## 把它们串起来看一条真实链路
+## Both in one real workflow
 
-抽象对比容易空，看一个具体场景：你让一个助手 Agent 帮你做一次"竞争格局分析"。
+Abstract comparisons get empty fast. Take a concrete scenario: you ask an assistant agent to produce a competitive landscape analysis.
 
 ```
-用户
+User
  │
  ▼
-主管 Agent（Orchestrator）
+Orchestrator agent
  │
- ├─ MCP ──▶ 数据库工具      查历史财务数据
- ├─ MCP ──▶ 网页抓取工具    抓竞品官网
+ ├─ MCP ──▶ database tool        pull historical financials
+ ├─ MCP ──▶ web fetch tool       scrape competitor sites
  │
- └─ A2A ──▶ 外部研究 Agent  委托"行业专家访谈摘要"
+ └─ A2A ──▶ external research agent   delegate "industry interview summaries"
               │
-              ├─ 它自己用 MCP 接它的检索工具
-              ├─ 它自己用 MCP 接它的文档工具
-              └─ 它把结果通过 A2A 返回
+              ├─ it uses MCP for its own retrieval tools
+              ├─ it uses MCP for its own document tools
+              └─ it returns the result over A2A
 ```
 
-看清楚这里的分工：
+Look at the division of labour:
 
-- 主管 Agent 用 **MCP** 去调自己手边的工具，因为那些工具是"死"的，只会执行
-- 主管 Agent 用 **A2A** 去委托外部研究 Agent，因为那是个"活"的，有自己的能力边界和判断
-- 外部研究 Agent 内部，同样用 **MCP** 接它自己的工具
+- The orchestrator uses **MCP** to reach the tools at hand, because those tools are inert — they only execute
+- The orchestrator uses **A2A** to delegate to an external research agent, because that one is alive — it has its own capability boundary and judgement
+- The research agent, internally, also uses **MCP** to reach its own tools
 
-**MCP 是每个 Agent 的"内部接线"，A2A 是 Agent 之间的"外交协议"。** 一个 Agent 可以不用 A2A 而活得很好（自己干所有事），也可以不用 MCP 而活得很好（所有能力自己实现）。但要做大，两样都会需要。
+**MCP is each agent's internal wiring; A2A is the diplomatic protocol between agents.** An agent can live without A2A (doing everything itself) and can live without MCP (implementing every capability directly). To scale, it will eventually need both.
 
-## 一个容易混淆的点：为什么 A2A 需要 Agent Card，MCP 不需要
+## A commonly confused point: why A2A needs a card and MCP does not
 
-因为它们面对的"发现"问题不同。
+Because the discovery problem is different.
 
-MCP 的客户端通常**已经知道**要连哪个 Server——配置里写死的，或者从注册表查到的。范围在可控的局域网或本机，发现不是瓶颈。
+An MCP client usually **already knows** which Server to connect to — hardcoded in config, or looked up in a registry. The radius is a controlled LAN or the local machine. Discovery is not the bottleneck.
 
-A2A 的客户端**不知道**世界上有哪些 Agent 能帮它。它拿到的可能只是一个域名，甚至只是一句"去找 XX 公司处理这个"。所以协议必须规定一个固定路径，让"找到"这件事变得可预测。这就是 `/.well-known/agent-card.json` 存在的理由。
+An A2A client **does not know** which agents in the world can help it. What it has may be a domain name, or even just a sentence like "find company X to handle this". So the protocol must define a fixed path, making "finding" predictable. That is why `/.well-known/agent-card.json` exists.
 
-**发现机制的复杂度，取决于信任边界的大小。** 边界越大，越需要标准化的自我介绍。
+**The complexity of the discovery mechanism scales with the size of the trust boundary.** The larger the boundary, the more standardised the self-introduction must be.
 
-## 企业该怎么布局
+## How an organisation should sequence this
 
-如果你的目标是让 AI 时代的客户能找到你，顺序应该是这样：
+If your goal is to be findable by AI-era customers, the order is:
 
-**第一步，先解决 GEO。** 内容能被 AI 读到。这一步不涉及任何协议，只涉及你自己的网站怎么渲染、robots 怎么写。成本最低，收益最直接。
+**Step one: solve GEO.** Make your content readable by AI. No protocol involved — just how your site renders and how robots.txt is written. Lowest cost, most direct return.
 
-**第二步，如果你的能力可以被"调用"而不仅是"阅读"，做 Agent Card。** 比如你有报价计算、库存查询、资质验证这类可以自动化对接的能力，就值得放一张卡。这一步是 ADO。
+**Step two: if your capability can be called rather than merely read, publish an Agent Card.** Quotation calculation, inventory lookup, credential verification — anything that can be automated is worth a card. This is ADO.
 
-**第三步，如果你的客户本身在跑 Agent，做 A2A 服务端。** 让他们能真正把任务委托给你，拿到结构化结果。这一步是 APO，投入最大，但也是唯一能进入别人工作流的路径。
+**Step three: if your customers themselves run agents, build an A2A server.** Let them actually delegate tasks to you and receive structured results. This is APO — the largest investment, but the only path into someone else's workflow.
 
-**至于 MCP**，它的位置不太一样：它是你**自己**的 Agent 接工具时用的，不是给外部客户看的。除非你要对外提供工具，那就是"做一个 MCP Server"，这是另一个产品决策。
+**As for MCP**, its position is different: it is what **your own** agents use to reach tools, not what external customers look at. Unless you are shipping tools to others, in which case "build an MCP Server" is a separate product decision.
 
-## 三个常见误解
+## Three misconceptions
 
-**误解一："A2A 会取代 MCP。"**
-不会。它们在不同的层。就像"快递会取代仓库"一样不成立。
+**Misconception one: "A2A will replace MCP."**
+No. They are on different layers. It is like saying delivery will replace warehouses.
 
-**误解二："有了 MCP 就不需要 A2A。"**
-如果你的场景是"一个模型调一堆工具"，确实不需要。但只要出现"两个各有判断力的主体要协作"，MCP 就不够用——它没有任务生命周期，没有协商，没有拒绝对端的语义。
+**Misconception two: "With MCP we do not need A2A."**
+If your scenario is "one model calling a pile of tools", correct. But the moment two parties with independent judgement need to collaborate, MCP is insufficient — it has no task lifecycle, no negotiation, no semantics for refusal.
 
-**误解三："先做协议，再补内容。"**
-反了。没有可被读取的内容，Agent Card 只是一张空名片；没有真实能力，A2A 服务端只是一个会返回 501 的端点。**内容 → 身份 → 能力，这个顺序不能跳。**
+**Misconception three: "Build the protocol first, fill in the content later."**
+Backwards. Without readable content an Agent Card is a blank business card; without real capability an A2A server is an endpoint that returns 501. **Content → identity → capability. That order cannot be skipped.**
 
 ---
 
-**参考来源**
+**Sources**
 
-- Model Context Protocol 官方规范
-- A2A Protocol 规范文档
-- Agentic AI Foundation 关于 A2A 治理移交的公告
+- Model Context Protocol specification
+- A2A Protocol specification
+- Agentic AI Foundation announcement on the transfer of A2A governance

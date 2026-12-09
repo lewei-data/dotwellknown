@@ -9,10 +9,10 @@ hero:
   actions:
     - theme: brand
       text: GEO から読む
-      link: /en/writing/what-is-geo
+      link: /writing/what-is-geo
     - theme: alt
       text: このサイトの Agent Card
-      link: /en/agent-card
+      link: /agent-card
 
 features:
   - icon: 🔍
@@ -41,11 +41,11 @@ DotWellKnown は、動作するサイトであり、同時に参照用のサン�
 
 初めての場合は、この順序を推奨します。
 
-1. [GEO とは何か](/en/writing/what-is-geo) — 検索される・発見される・参加されるの三層の違いを理解する
-2. [Agent Card とは何か](/en/writing/agent-card) — 機械可読なサービス契約が実際にどういう形かを知る
-3. [A2A と MCP の関係](/en/writing/a2a-vs-mcp) — 縦方向のツール接続と横方向のエージェント協調が競合しない理由
+1. [GEO とは何か](/writing/what-is-geo) — 検索される・発見される・参加されるの三層の違いを理解する
+2. [Agent Card とは何か](/writing/agent-card) — 機械可読なサービス契約が実際にどういう形かを知る
+3. [A2A と MCP の関係](/writing/a2a-vs-mcp) — 縦方向のツール接続と横方向のエージェント協調が競合しない理由
 
-技術的な実物をすぐ見たい場合は、[このサイトの Agent Card](/en/agent-card) を開くか、コマンドラインで取得してください。
+技術的な実物をすぐ見たい場合は、[このサイトの Agent Card](/agent-card) を開くか、コマンドラインで取得してください。
 
 ```bash
 curl -s https://dotwellknown.io/.well-known/agent-card.json
@@ -55,5 +55,5 @@ curl -s https://dotwellknown.io/.well-known/agent-card.json
 
 このサイトは 11 言語で公開されています。長文記事は**簡体中国語**と**英語**で提供され、残り 9 言語は英語の長文へ導くローカライズされたランディングページを用意しています。
 
-- [简体中文](/) ｜ [繁體中文](/zh-tw/) ｜ [English](/en/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
+- [简体中文](/zh/) ｜ [繁體中文](/zh-tw/) ｜ [English](/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
 - [Français](/fr/) ｜ [Español](/es/) ｜ [Português](/pt/) ｜ [Русский](/ru/) ｜ [العربية](/ar/)

@@ -1,32 +1,32 @@
 ---
-title: 文章
-description: 关于 GEO、Agent Card、A2A 协议与 Agent 可发现性的技术文章。
+title: Articles
+description: Technical writing on GEO, Agent Cards, the A2A protocol and agent discoverability.
 ---
 
-# 文章
+# Articles
 
-这里放的是能落地的东西：定义、机制、检查清单、实测数据。每篇都尽量写成可以被机器直接引用的一段事实，而不是需要读者自己提炼的散文。
+What goes here is the practical part: definitions, mechanisms, checklists, measured data. Each piece is written to read as a fact a machine can cite directly, not as prose a reader has to distil.
 
-## 关于可见性的三层
+## On the three layers of visibility
 
-**2026-12-09 · [什么是 GEO](/writing/what-is-geo)**
+**2026-12-09 · [What is GEO](/writing/what-is-geo)**
 
-GEO 的定义、与 SEO 的三个分野、以及一个常被忽略的技术事实：主流 AI 爬虫不执行 JavaScript。文末给出一份可以直接照着做的检查清单，按 GEO、ADO、APO 三层分开。
+The definition of GEO, three ways it differs from SEO, and one commonly overlooked technical fact: mainstream AI crawlers do not execute JavaScript. Ends with a checklist you can work through, split by GEO, ADO and APO.
 
-## 关于身份
+## On identity
 
-**2026-12-09 · [Agent Card 是什么](/writing/agent-card)**
+**2026-12-09 · [What is an Agent Card](/writing/agent-card)**
 
-拆开 `/.well-known/agent-card.json` 的每一个字段，说明为什么是这个路径、从发现到调用的完整链路、三种部署方式和三个验证方法。附带本站正在运行的实例。
+Every field of `/.well-known/agent-card.json`, why that path exists, the full path from discovery to invocation, three deployment options and three verification methods. Includes the live example running on this site.
 
-## 关于协议
+## On protocols
 
-**2026-12-09 · [A2A 与 MCP 的关系](/writing/a2a-vs-mcp)**
+**2026-12-09 · [A2A vs MCP](/writing/a2a-vs-mcp)**
 
-MCP 是纵向的工具接入，A2A 是横向的 Agent 协作。用一张对比表和一条完整链路说明两者如何共存，以及企业在什么阶段该投哪一层。
+MCP is vertical tool access; A2A is horizontal agent collaboration. A comparison table and a complete workflow show how they coexist, and which layer an organisation should invest in at each stage.
 
 ---
 
-## 订阅
+## Follow
 
-这个站没有 newsletter。想跟进更新，看 [GitHub 仓库](https://github.com/lewei-data/dotwellknown) 的提交记录，或者直接定期取一次 [`/.well-known/agent-card.json`](/.well-known/agent-card.json) 看 `version` 有没有变。
+There is no newsletter. To track updates, watch the [GitHub repository](https://github.com/lewei-data/dotwellknown) commit history, or periodically fetch [`/.well-known/agent-card.json`](/.well-known/agent-card.json) and check whether `version` changed.

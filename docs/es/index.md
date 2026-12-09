@@ -9,10 +9,10 @@ hero:
   actions:
     - theme: brand
       text: Empezar por GEO
-      link: /en/writing/what-is-geo
+      link: /writing/what-is-geo
     - theme: alt
       text: Nuestra Agent Card
-      link: /en/agent-card
+      link: /agent-card
 
 features:
   - icon: 🔍
@@ -41,11 +41,11 @@ No es otra herramienta de SEO. El SEO optimiza para un algoritmo de ranking. Aqu
 
 En una primera visita, este orden rinde más:
 
-1. [Qué es GEO](/en/writing/what-is-geo) — entender la diferencia entre encontrado, descubierto e integrado
-2. [Qué es una Agent Card](/en/writing/agent-card) — ver cómo es un contrato de servicio legible por máquina
-3. [A2A vs MCP](/en/writing/a2a-vs-mcp) — por qué el acceso vertical a herramientas y la colaboración horizontal entre agentes no compiten
+1. [Qué es GEO](/writing/what-is-geo) — entender la diferencia entre encontrado, descubierto e integrado
+2. [Qué es una Agent Card](/writing/agent-card) — ver cómo es un contrato de servicio legible por máquina
+3. [A2A vs MCP](/writing/a2a-vs-mcp) — por qué el acceso vertical a herramientas y la colaboración horizontal entre agentes no compiten
 
-Si quieres ver el artefacto técnico directamente, abre [nuestra Agent Card](/en/agent-card) o recupérala desde la línea de comandos:
+Si quieres ver el artefacto técnico directamente, abre [nuestra Agent Card](/agent-card) o recupérala desde la línea de comandos:
 
 ```bash
 curl -s https://dotwellknown.io/.well-known/agent-card.json
@@ -55,5 +55,5 @@ curl -s https://dotwellknown.io/.well-known/agent-card.json
 
 Este sitio se publica en once idiomas. Los artículos largos existen en **chino simplificado** e **inglés**; los otros nueve idiomas ofrecen una portada localizada que dirige a los artículos en inglés.
 
-- [简体中文](/) ｜ [繁體中文](/zh-tw/) ｜ [English](/en/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
+- [简体中文](/zh/) ｜ [繁體中文](/zh-tw/) ｜ [English](/) ｜ [日本語](/ja/) ｜ [한국어](/ko/) ｜ [Deutsch](/de/)
 - [Français](/fr/) ｜ [Español](/es/) ｜ [Português](/pt/) ｜ [Русский](/ru/) ｜ [العربية](/ar/)
