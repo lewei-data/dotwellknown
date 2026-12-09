@@ -13,7 +13,7 @@ It is three things at once:
 
 - A **content site** — writing on GEO, Agent Cards and the A2A protocol; on how to make machines understand you
 - A **technical sample** — the site itself publishes an Agent Card, with path, format and fields all publicly verifiable
-- A **future service entry** — eventually hosting the audit tooling and retrieval service, still at step one
+- A **service entry** — the free diagnostic and the public benchmark already run here
 
 ## Why it exists
 
@@ -27,7 +27,9 @@ What this site tries to do is modest: explain the thing clearly, then build one 
 
 ## Who runs it
 
-One person, with thirty years in low-level engineering — distributed systems, database kernels, hardware protocols. The reason for moving into this space is straightforward: **this layer sits exactly at the seam between software and hardware**, and seams are usually where information asymmetry is greatest, and therefore where opportunity is.
+A team, not a single desk. Our work is data analysis and distributed data infrastructure; what we build and operate is AI infrastructure as a system, not a collection of tools.
+
+Almost everything this site measures comes down to the same three questions: can a machine read you, can it verify you, can it call you. Those are infrastructure questions before they are marketing questions — and that is the layer we work at.
 
 ## Stack
 
