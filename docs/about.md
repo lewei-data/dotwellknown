@@ -27,7 +27,7 @@ What this site tries to do is modest: explain the thing clearly, then build one 
 
 ## Who runs it
 
-A team, not a single desk. Our work is data analysis and distributed data infrastructure; what we build and operate is AI infrastructure as a system, not a collection of tools.
+A specialist team. Our work is data analysis and distributed data infrastructure; what we build and operate is AI infrastructure as a system, not a collection of tools.
 
 Almost everything this site measures comes down to the same three questions: can a machine read you, can it verify you, can it call you. Those are infrastructure questions before they are marketing questions — and that is the layer we work at.
 
