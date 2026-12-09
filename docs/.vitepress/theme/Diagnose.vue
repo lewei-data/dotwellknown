@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 const props = defineProps<{ lang?: 'zh' | 'en' }>()
 const zh = computed(() => props.lang !== 'en')
@@ -8,6 +8,12 @@ const input = ref('')
 const loading = ref(false)
 const error = ref('')
 const result = ref<any>(null)
+
+/* ---- 订阅登记：只登记，扫描与出报告在后台 ---- */
+const email = ref('')
+const subDomain = ref('')
+const subState = ref<'idle' | 'loading' | 'done' | 'error'>('idle')
+const subError = ref('')
 
 const copy = computed(() =>
   zh.value
@@ -20,7 +26,16 @@ const copy = computed(() =>
         grade: '评分',
         next: '下一步该做什么',
         api: '也可以用命令行调用：',
-        errPrefix: '诊断失败：'
+        errPrefix: '诊断失败：',
+        subTitle: '定期检测报告',
+        subDesc: '留下邮箱，后台会按周重新扫一遍这个域名，把完整的 PDF 报告发给你。这里只登记，不发营销邮件。',
+        subDomain: '要检测的域名',
+        subEmail: '你的邮箱',
+        subButton: '登记接收报告',
+        subSending: '提交中…',
+        subDone: '已登记。报告会发到',
+        subPrivacy: '每封报告底部都有退订链接，点一下就停。登记邮箱仅用于发送报告。',
+        subErr: '登记失败：'
       }
     : {
         placeholder: 'Enter a domain, e.g. example.com',
@@ -31,9 +46,27 @@ const copy = computed(() =>
         grade: 'Score',
         next: 'What to fix first',
         api: 'Or call it from the command line:',
-        errPrefix: 'Diagnostic failed: '
+        errPrefix: 'Diagnostic failed: ',
+        subTitle: 'Recurring report by email',
+        subDesc: 'Leave an email and we re-scan this domain weekly, sending the full report as a PDF. This form only registers the address — no marketing mail.',
+        subDomain: 'Domain to watch',
+        subEmail: 'Your email',
+        subButton: 'Send me the report',
+        subSending: 'Submitting…',
+        subDone: 'Registered. The report goes to',
+        subPrivacy: 'Every report has a one-click unsubscribe link. The address is used for reports only.',
+        subErr: 'Registration failed: '
       }
 )
+
+/* 诊断目标一变，订阅框里的域名跟着走，除非用户已经自己改过 */
+let lastTarget = ''
+watch(input, (v) => {
+  if (!subDomain.value || subDomain.value === lastTarget) {
+    subDomain.value = v
+    lastTarget = v
+  }
+})
 
 const statusColor = (s: string) =>
   s === 'pass' ? 'var(--vp-c-green-1, #10b981)' : s === 'warn' ? 'var(--vp-c-yellow-1, #f59e0b)' : 'var(--vp-c-red-1, #ef4444)'
@@ -63,6 +96,36 @@ async function run() {
 
 const sample = () => {
   input.value = 'example.com'
+}
+
+async function subscribe() {
+  const mail = email.value.trim()
+  const target = subDomain.value.trim()
+  if (!mail || !target || subState.value === 'loading') return
+  subState.value = 'loading'
+  subError.value = ''
+  try {
+    const res = await fetch('/api/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: mail,
+        domain: target,
+        lang: zh.value ? 'zh' : 'en',
+        interval: 'weekly',
+        score: result.value?.score ?? null,
+        grade: result.value?.grade ?? null
+      })
+    })
+    const body = await res.json().catch(() => ({}))
+    if (!res.ok || !body.ok) {
+      throw new Error(body.message || body.error || `HTTP ${res.status}`)
+    }
+    subState.value = 'done'
+  } catch (e: any) {
+    subError.value = (e?.message || String(e)).replace(/^Registration failed:\s*/, '')
+    subState.value = 'error'
+  }
 }
 </script>
 
@@ -125,6 +188,43 @@ const sample = () => {
     </div>
 
     <p v-else-if="!loading" class="dw-empty">{{ copy.empty }}</p>
+
+    <section class="dw-sub">
+      <h3 class="dw-sub-title">{{ copy.subTitle }}</h3>
+      <p class="dw-sub-desc">{{ copy.subDesc }}</p>
+
+      <div v-if="subState === 'done'" class="dw-sub-done">
+        {{ copy.subDone }} <strong>{{ email.trim() }}</strong>
+      </div>
+
+      <form v-else class="dw-form" @submit.prevent="subscribe">
+        <input
+          v-model="subDomain"
+          class="dw-input dw-input-domain"
+          type="text"
+          :placeholder="copy.subDomain"
+          :disabled="subState === 'loading'"
+          spellcheck="false"
+          autocomplete="off"
+          aria-label="domain"
+        />
+        <input
+          v-model="email"
+          class="dw-input"
+          type="email"
+          :placeholder="copy.subEmail"
+          :disabled="subState === 'loading'"
+          autocomplete="email"
+          aria-label="email"
+        />
+        <button class="dw-btn" type="submit" :disabled="subState === 'loading' || !email.trim() || !subDomain.trim()">
+          {{ subState === 'loading' ? copy.subSending : copy.subButton }}
+        </button>
+      </form>
+
+      <p v-if="subError" class="dw-error">{{ copy.subErr }}{{ subError }}</p>
+      <p class="dw-sub-privacy">{{ copy.subPrivacy }}</p>
+    </section>
   </div>
 </template>
 
@@ -271,5 +371,38 @@ const sample = () => {
 }
 .dw-api code {
   font-size: 12px;
+}
+.dw-sub {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+.dw-sub-title {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.dw-sub-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+.dw-input-domain {
+  flex: 1 1 160px;
+}
+.dw-sub-done {
+  padding: 10px 14px;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: 8px;
+  background: var(--vp-c-brand-soft);
+  font-size: 14px;
+  color: var(--vp-c-text-1);
+}
+.dw-sub-privacy {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--vp-c-text-3);
 }
 </style>

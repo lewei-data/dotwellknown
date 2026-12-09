@@ -232,6 +232,34 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
+## 报告订阅（登记接口）
+
+诊断页底部有一个邮箱登记框，只做登记，不扫描、不发信：
+
+```
+POST /api/subscribe
+{ "email": "a@b.com", "domain": "example.com", "lang": "zh", "interval": "weekly", "score": 62, "grade": "C" }
+```
+
+写入 D1 表 `subscribers`（`migrations/0001_subscribers.sql`）。同一个 `(email, domain)` 重复登记是更新已有行，不产生重复；退订过的再登记会回到 `pending`。`status` 的语义：
+
+| status | 含义 |
+| --- | --- |
+| `pending` | 新登记，等后台下一次扫描与首封报告 |
+| `active` | 发过至少一封 |
+| `unsubscribed` | 点过退订链接 |
+
+退订链接是 `GET /api/unsubscribe?t=<token>`，每行一个 token，邮件里直接放这个地址即可。
+
+首次部署要建库并挂绑定：
+
+```bash
+npx wrangler d1 create dotwellknown-leads     # 把返回的 database_id 填进 wrangler.jsonc
+npx wrangler d1 execute dotwellknown-leads --remote --file migrations/0001_subscribers.sql
+```
+
+绑定名固定为 `DB`。绑定缺失时接口返回 503 `storage_not_configured`，线上不会因此 500。
+
 ## 基准报告
 
 `data/benchmark/` 放数据，`scripts/benchmark/collect.mjs` 是采集器。

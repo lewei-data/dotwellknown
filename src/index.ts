@@ -10,10 +10,24 @@
  * 验证与结算交给外部 facilitator，Worker 自身不接触链、不持有私钥。
  */
 
-import { diagnose } from './diagnose.mjs'
+import { diagnose, normalizeTarget } from './diagnose.mjs'
+
+interface D1Result {
+  success: boolean;
+  meta?: { changes?: number };
+}
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
+  /* 订阅登记表。绑定缺省时接口仍可访问，只是返回 storage_not_configured。 */
+  DB?: {
+    prepare(sql: string): {
+      bind(...values: unknown[]): {
+        run(): Promise<D1Result>;
+        first<T = unknown>(): Promise<T | null>;
+      };
+    };
+  };
   PAY_TO: string;
   NETWORK: string;
   PRICE_ATOMIC: string;
@@ -79,6 +93,12 @@ export default {
       }
       if (url.pathname === '/api/diagnose' || url.pathname === '/api/diagnose/') {
         return await handleDiagnose(request);
+      }
+      if (url.pathname === '/api/subscribe' || url.pathname === '/api/subscribe/') {
+        return await handleSubscribe(request, env);
+      }
+      if (url.pathname === '/api/unsubscribe' || url.pathname === '/api/unsubscribe/') {
+        return await handleUnsubscribe(request, env);
       }
     } catch (err) {
       return json(
@@ -150,6 +170,175 @@ async function handleDiagnose(request: Request): Promise<Response> {
       400,
     );
   }
+}
+
+/* -------------------------------------------------------------- 报告订阅 */
+
+const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
+const SITE_ORIGIN = 'https://dotwellknown.io';
+
+/**
+ * POST /api/subscribe
+ * body: { email, domain, lang?, interval?, score?, grade?, hp? }
+ *
+ * 只做登记：写一行，返回 ok。扫描、出 PDF、发信都在站外的后台任务里，
+ * 它按 status = 'pending' 取队列。同一个 (email, domain) 重复登记是更新，不是新增。
+ */
+async function handleSubscribe(request: Request, env: Env): Promise<Response> {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== 'POST') {
+    return json({ error: 'method_not_allowed', hint: 'POST /api/subscribe with JSON body' }, 405);
+  }
+
+  let body: any;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: 'invalid_json' }, 400);
+  }
+
+  /* 蜜罐字段：正常表单里是空的，自动化脚本会填。填了就假装成功，不写库。 */
+  if (body?.hp) return json({ ok: true, accepted: true }, 200);
+
+  const email = String(body?.email ?? '').trim().toLowerCase();
+  if (!email || email.length > 254 || !EMAIL_RE.test(email)) {
+    return json({ ok: false, error: 'invalid_email' }, 400);
+  }
+
+  const rawDomain = String(body?.domain ?? '').trim();
+  if (!rawDomain) return json({ ok: false, error: 'missing_domain' }, 400);
+  let domain: string;
+  try {
+    /* 去掉 www.，否则 example.com 和 www.example.com 会占两行，重复发两份报告 */
+    domain = normalizeTarget(rawDomain).hostname.toLowerCase().replace(/^www\./, '');
+  } catch (err) {
+    return json(
+      { ok: false, error: 'invalid_domain', message: err instanceof Error ? err.message : 'invalid domain' },
+      400,
+    );
+  }
+
+  const lang = body?.lang === 'zh' ? 'zh' : 'en';
+  const interval = body?.interval === 'monthly' ? 'monthly' : 'weekly';
+  const score = Number.isFinite(Number(body?.score)) ? Math.max(0, Math.min(100, Math.round(Number(body.score)))) : null;
+  const grade = typeof body?.grade === 'string' && /^[A-F]$/.test(body.grade) ? body.grade : null;
+
+  if (!env.DB) {
+    return json(
+      { ok: false, error: 'storage_not_configured', message: 'Subscription storage is not configured yet.' },
+      503,
+    );
+  }
+
+  const now = new Date().toISOString();
+  const token = crypto.randomUUID().replace(/-/g, '');
+  const country = (request as any).cf?.country ?? null;
+
+  try {
+    await env.DB.prepare(
+      `INSERT INTO subscribers
+         (email, domain, lang, interval, score, grade, status, token, ip_country, source, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, ?, 'diagnostic', ?, ?)
+       ON CONFLICT(email, domain) DO UPDATE SET
+         lang       = excluded.lang,
+         interval   = excluded.interval,
+         score      = COALESCE(excluded.score, subscribers.score),
+         grade      = COALESCE(excluded.grade, subscribers.grade),
+         status     = CASE WHEN subscribers.status = 'unsubscribed' THEN 'pending' ELSE subscribers.status END,
+         updated_at = excluded.updated_at`,
+    )
+      .bind(email, domain, lang, interval, score, grade, token, country, now, now)
+      .run();
+  } catch (err) {
+    return json(
+      { ok: false, error: 'store_failed', message: err instanceof Error ? err.message : String(err) },
+      500,
+    );
+  }
+
+  /* 重复登记沿用原来的令牌，别把已经发出去的退订链接作废 */
+  let storedToken = token;
+  try {
+    const row = await env.DB.prepare('SELECT token FROM subscribers WHERE email = ? AND domain = ?')
+      .bind(email, domain)
+      .first<{ token: string }>();
+    if (row?.token) storedToken = row.token;
+  } catch {
+    /* 取不到就用新生成的，最坏情况是退订链接失效一次 */
+  }
+
+  return json(
+    {
+      ok: true,
+      email,
+      domain,
+      interval,
+      lang,
+      unsubscribe: `${SITE_ORIGIN}/api/unsubscribe?t=${storedToken}`,
+    },
+    200,
+  );
+}
+
+/**
+ * GET /api/unsubscribe?t=<token>
+ *
+ * 退订链接要能直接在邮件里点开，所以 GET 就会执行（邮件客户端会预取 GET，
+ * 预取最多让某人重新点一次，但不会造成别的后果）。加 format=json 给程序用。
+ */
+async function handleUnsubscribe(request: Request, env: Env): Promise<Response> {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  const u = new URL(request.url);
+  const token = (u.searchParams.get('t') ?? u.searchParams.get('token') ?? '').trim();
+  const wantsJson = u.searchParams.get('format') === 'json';
+
+  const fail = (msg: string, status = 400) =>
+    wantsJson
+      ? json({ ok: false, error: msg }, status)
+      : new Response(page('Unsubscribe', msg), {
+          status,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' },
+        });
+
+  if (!token) return fail('missing_token');
+  if (!env.DB) return fail('storage_not_configured', 503);
+
+  try {
+    const res = await env.DB.prepare(
+      `UPDATE subscribers SET status = 'unsubscribed', updated_at = ? WHERE token = ?`,
+    )
+      .bind(new Date().toISOString(), token)
+      .run();
+    const changed = res?.meta?.changes ?? 0;
+    if (wantsJson) return json({ ok: changed > 0 }, 200);
+    return new Response(
+      page(
+        changed > 0 ? 'Unsubscribed' : 'Link expired',
+        changed > 0
+          ? 'This address will not receive any further reports. 已退订，之后不会再收到报告。'
+          : 'We could not find an active subscription for this link. 这个退订链接找不到对应的订阅。',
+      ),
+      { status: changed > 0 ? 200 : 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+    );
+  } catch (err) {
+    return fail(err instanceof Error ? err.message : String(err), 500);
+  }
+}
+
+function page(title: string, message: string): string {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>${title} — DotWellKnown</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e0d0c;color:#f5f3f0;
+font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC",sans-serif}
+main{max-width:520px;padding:40px 24px}
+h1{font-size:20px;margin:0 0 12px}
+p{color:#b9b4ae;margin:0 0 20px}
+a{color:#f07a3c;text-decoration:none}
+</style></head><body><main><h1>${title}</h1><p>${message}</p>
+<p><a href="/">← dotwellknown.io</a></p></main></body></html>`;
 }
 
 /* -------------------------------------------------------------- A2A 端点 */

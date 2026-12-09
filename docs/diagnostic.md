@@ -28,6 +28,12 @@ Weights are 30 / 20 / 20 / 10 / 5 / 15. The score is a routing device, not a gra
 
 **llms.txt is weighted at 5, on purpose.** Measured crawler logs keep showing that almost no retrieval bot asks for the file. We ship one on this site anyway because it costs nothing, but it will not move your visibility.
 
+## Get the report by email
+
+Leave an email in the form above and the domain joins a weekly re-scan queue. The full report — all six dimensions with evidence, plus the fix list — arrives as a PDF. Every report carries a one-click unsubscribe link, and the address is used for nothing else.
+
+This page only registers the address. Scanning, rendering and delivery run on a separate schedule, so the diagnostic above stays stateless.
+
 ## Call it directly
 
 ```bash
