@@ -22,6 +22,11 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - [What is GEO](https://dotwellknown.io/writing/what-is-geo): GEO stands for Generative Engine Optimization — making content retrievable, understandable and citable by generative engines. Defines the term, contrasts it with SEO, and lays out the GEO → ADO → APO stack.
 - [What is an Agent Card](https://dotwellknown.io/writing/agent-card): An Agent Card is the machine-readable service contract defined by the A2A protocol, served at /.well-known/agent-card.json. Field-by-field walkthrough on a live example.
 - [A2A vs MCP](https://dotwellknown.io/writing/a2a-vs-mcp): MCP is the vertical layer for tool access; A2A is the horizontal layer for agent-to-agent collaboration. They solve different problems and are not competitors.
+- [What is AEO](https://dotwellknown.io/writing/what-is-aeo): Answer Engine Optimization — being the cited sentence inside a generated answer rather than the ranked link below it. Definition, the retrieval-and-verification pipeline, 2026 brand-visibility data, and a working checklist.
+- [What is AP2](https://dotwellknown.io/writing/ap2): The Agent Payments Protocol's mandate model, its Open and Closed states, the A2A and x402 extensions, FIDO Alliance governance, and the 2026 red-team results on prompt injection against valid mandates.
+- [What is ACP](https://dotwellknown.io/writing/acp): The OpenAI and Stripe Agentic Commerce Protocol — four parties, five checkout endpoints, the checkout session, delegated payment via a scoped Shared Payment Token, and the March 2026 repositioning toward product discovery.
+- [The agent payment stack](https://dotwellknown.io/writing/agent-payment-stack): How AP2, ACP, UCP, x402, Visa TAP, Mastercard Agent Pay, Amex ACE and China's UnionPay APOP occupy five different layers — discovery, checkout, authorization, identity and settlement — with maturity evidence for each.
+- [Agent payments and security, in practice](https://dotwellknown.io/writing/agent-payment-security-report): A dated research report on deployed agent payments in China and abroad: volumes and how they are overstated, the two control models, Chinese and Western rules, threat evidence, loss estimates, liability gaps and a 90-day action list.
 
 ## 中文页面
 
@@ -31,6 +36,11 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - [什么是 GEO](https://dotwellknown.io/zh/writing/what-is-geo): GEO（Generative Engine Optimization，生成式引擎优化）的定义、与 SEO 的分野，以及三级可见性栈。
 - [Agent Card 是什么](https://dotwellknown.io/zh/writing/agent-card): Agent Card 是 A2A 协议定义的服务契约，放在 /.well-known/agent-card.json 上，逐字段拆解并用真实验例说明。
 - [A2A 与 MCP 的关系](https://dotwellknown.io/zh/writing/a2a-vs-mcp): MCP 是纵向工具接入层，A2A 是横向 Agent 协作层，一张对比表与一条完整链路说明二者如何共存。
+- [AEO 是什么](https://dotwellknown.io/zh/writing/what-is-aeo): 答案引擎优化的定义、与 SEO/GEO 的分野、检索与核实的流水线、2026 年品牌可见性数据与一份可执行清单。
+- [AP2 是什么](https://dotwellknown.io/zh/writing/ap2): 智能体支付协议的 mandate 模型、Open/Closed 两态、A2A 与 x402 扩展、FIDO 联盟治理，以及 2026 年针对有效签名的提示注入红队结果。
+- [ACP 是什么](https://dotwellknown.io/zh/writing/acp): OpenAI 与 Stripe 的智能体商业协议——四方分工、五个结账端点、结账会话、受限 Shared Payment Token 委托支付，以及 2026 年 3 月转向商品发现。
+- [智能体支付栈](https://dotwellknown.io/zh/writing/agent-payment-stack): AP2、ACP、UCP、x402、Visa TAP、Mastercard Agent Pay、Amex ACE 与银联 APOP 如何分布在发现、结账、授权、身份、清算五层，附各层成熟度证据。
+- [智能体支付与安全的真实情况](https://dotwellknown.io/zh/writing/agent-payment-security-report): 带时间戳的调研报告：中外部署现状、被夸大的交易量、两种控制模型、中外规则、威胁证据、损失估算、责任空白与 90 天行动清单。
 - [关于](https://dotwellknown.io/zh/about): 谁在做、为什么做、技术栈。
 
 ## Machine endpoints

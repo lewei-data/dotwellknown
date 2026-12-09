@@ -19,11 +19,35 @@ The definition of GEO, three ways it differs from SEO, and one commonly overlook
 
 Every field of `/.well-known/agent-card.json`, why that path exists, the full path from discovery to invocation, three deployment options and three verification methods. Includes the live example running on this site.
 
+## On answers
+
+**2026-12-09 · [What is AEO](/writing/what-is-aeo)**
+
+AEO is the work of being the cited sentence inside a generated answer, not the ranked link below it. Covers the two histories of the term, the retrieval-to-verification pipeline that decides inclusion, the 2026 brand-visibility data, and a checklist you can run this week. Explains why `llms.txt` is not yet a lever, with crawler-log evidence.
+
 ## On protocols
 
 **2026-12-09 · [A2A vs MCP](/writing/a2a-vs-mcp)**
 
 MCP is vertical tool access; A2A is horizontal agent collaboration. A comparison table and a complete workflow show how they coexist, and which layer an organisation should invest in at each stage.
+
+**2026-12-09 · [What is AP2](/writing/ap2)**
+
+The Agent Payments Protocol turns "the agent said the user agreed" into a signed, bounded, checkable record. Mandates in their Open and Closed states, the A2A and x402 extensions, the move to the FIDO Alliance, and the 2026 red-team results that show why valid signatures do not mean valid intent.
+
+**2026-12-09 · [What is ACP](/writing/acp)**
+
+The OpenAI and Stripe checkout specification: four parties, five endpoints, the checkout session, and delegated payment through a Shared Payment Token scoped to one merchant, one amount, one expiry. Includes the March 2026 repositioning to product discovery and what merchants should implement first.
+
+**2026-12-09 · [The agent payment stack](/writing/agent-payment-stack)**
+
+Discovery, checkout, authorization, identity and settlement are five different purchases. A map of AP2, ACP, UCP, x402, Visa TAP, Mastercard Agent Pay, Amex ACE and China's APOP — with the maturity and the production evidence for each layer, and the order to implement them in.
+
+## On payments and security
+
+**2026-12-09 · [Agent payments and security, in practice](/writing/agent-payment-security-report)**
+
+A dated research report on what is actually deployed in China and abroad: transaction volumes and how they are overstated, the two different control models, the Chinese self-discipline convention and the Western standards stack, threat evidence from Visa, Akamai, DataDome and Deloitte, liability gaps, and a 90-day action list. Every figure carries its date and source.
 
 ---
 

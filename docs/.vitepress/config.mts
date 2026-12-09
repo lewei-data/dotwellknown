@@ -186,6 +186,11 @@ const PAGE_ALT: Record<string, Record<string, string>> = {
   'writing/what-is-geo': { en: '/writing/what-is-geo', 'zh-CN': '/zh/writing/what-is-geo' },
   'writing/agent-card': { en: '/writing/agent-card', 'zh-CN': '/zh/writing/agent-card' },
   'writing/a2a-vs-mcp': { en: '/writing/a2a-vs-mcp', 'zh-CN': '/zh/writing/a2a-vs-mcp' },
+  'writing/what-is-aeo': { en: '/writing/what-is-aeo', 'zh-CN': '/zh/writing/what-is-aeo' },
+  'writing/ap2': { en: '/writing/ap2', 'zh-CN': '/zh/writing/ap2' },
+  'writing/acp': { en: '/writing/acp', 'zh-CN': '/zh/writing/acp' },
+  'writing/agent-payment-stack': { en: '/writing/agent-payment-stack', 'zh-CN': '/zh/writing/agent-payment-stack' },
+  'writing/agent-payment-security-report': { en: '/writing/agent-payment-security-report', 'zh-CN': '/zh/writing/agent-payment-security-report' },
   'agent-card': { en: '/agent-card', 'zh-CN': '/zh/agent-card' },
   about: { en: '/about', 'zh-CN': '/zh/about' },
   'a2a-channel': { en: '/a2a-channel', 'zh-CN': '/zh/a2a-channel' },
@@ -420,8 +425,13 @@ export default defineConfig({
               items: [
                 { text: 'All articles', link: '/writing/' },
                 { text: 'What is GEO', link: '/writing/what-is-geo' },
+                { text: 'What is AEO', link: '/writing/what-is-aeo' },
                 { text: 'What is an Agent Card', link: '/writing/agent-card' },
-                { text: 'A2A vs MCP', link: '/writing/a2a-vs-mcp' }
+                { text: 'A2A vs MCP', link: '/writing/a2a-vs-mcp' },
+                { text: 'What is AP2', link: '/writing/ap2' },
+                { text: 'What is ACP', link: '/writing/acp' },
+                { text: 'The agent payment stack', link: '/writing/agent-payment-stack' },
+                { text: 'Agent payments and security', link: '/writing/agent-payment-security-report' }
               ]
             }
           ]
@@ -452,8 +462,13 @@ export default defineConfig({
               items: [
                 { text: '全部文章', link: '/zh/writing/' },
                 { text: '什么是 GEO', link: '/zh/writing/what-is-geo' },
+                { text: 'AEO 是什么', link: '/zh/writing/what-is-aeo' },
                 { text: 'Agent Card 是什么', link: '/zh/writing/agent-card' },
-                { text: 'A2A 与 MCP 的关系', link: '/zh/writing/a2a-vs-mcp' }
+                { text: 'A2A 与 MCP 的关系', link: '/zh/writing/a2a-vs-mcp' },
+                { text: 'AP2 是什么', link: '/zh/writing/ap2' },
+                { text: 'ACP 是什么', link: '/zh/writing/acp' },
+                { text: '智能体支付栈', link: '/zh/writing/agent-payment-stack' },
+                { text: '智能体支付与安全', link: '/zh/writing/agent-payment-security-report' }
               ]
             }
           ]
