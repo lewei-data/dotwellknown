@@ -412,6 +412,7 @@ export default defineConfig({
       themeConfig: themeFor(
         'root',
         [
+          { text: 'Agents', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
           { text: 'Articles', link: '/writing/', activeMatch: '/writing/' },
           { text: 'Diagnose', link: '/diagnostic', activeMatch: '/diagnostic' },
           { text: 'Report', link: '/report', activeMatch: '/report' },
@@ -448,6 +449,7 @@ export default defineConfig({
       themeConfig: themeFor(
         'zh',
         [
+          { text: '智能体', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
           { text: '文章', link: '/zh/writing/', activeMatch: '/zh/writing/' },
           { text: '诊断', link: '/zh/diagnostic', activeMatch: '/zh/diagnostic' },
           { text: '报告', link: '/zh/report', activeMatch: '/zh/report' },
@@ -483,6 +485,7 @@ export default defineConfig({
       title: BRAND,
       description: 'Agent 可發現性稽核與 Agent Card 託管。讓每一個 Agent 都認識你。',
       themeConfig: themeFor('zh-tw', [
+        { text: '智能體', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
         { text: '首頁', link: '/zh-tw/' },
         { text: '文章（簡體）', link: '/zh/writing/' },
         { text: 'Agent Card', link: '/zh/agent-card' }
@@ -497,6 +500,7 @@ export default defineConfig({
       description:
         'エージェント可視性の監査と Agent Card のホスティング。すべてのエージェントにあなたを知らせる。',
       themeConfig: themeFor('ja', [
+        { text: 'エージェント', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
         { text: 'ホーム', link: '/ja/' },
         { text: '記事（英語）', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -511,6 +515,7 @@ export default defineConfig({
       description:
         '에이전트 가시성 감사와 Agent Card 호스팅. 모든 에이전트가 당신을 알도록.',
       themeConfig: themeFor('ko', [
+        { text: '에이전트', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
         { text: '홈', link: '/ko/' },
         { text: '글 (영문)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -525,6 +530,7 @@ export default defineConfig({
       description:
         'Agent-Sichtbarkeitsprüfung und Agent-Card-Hosting. Damit jeder Agent Sie kennt.',
       themeConfig: themeFor('de', [
+        { text: 'Agenten', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
         { text: 'Start', link: '/de/' },
         { text: 'Artikel (Englisch)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -539,6 +545,7 @@ export default defineConfig({
       description:
         "Audit de visibilité des agents et hébergement d'Agent Card. Pour que chaque agent vous connaisse.",
       themeConfig: themeFor('fr', [
+        { text: 'Agents', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
         { text: 'Accueil', link: '/fr/' },
         { text: 'Articles (anglais)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -553,6 +560,7 @@ export default defineConfig({
       description:
         'Auditoría de visibilidad para agentes y alojamiento de Agent Card. Para que cada agente te conozca.',
       themeConfig: themeFor('es', [
+        { text: 'Agentes', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
         { text: 'Inicio', link: '/es/' },
         { text: 'Artículos (inglés)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -567,6 +575,7 @@ export default defineConfig({
       description:
         'Auditoria de visibilidade para agentes e hospedagem de Agent Card. Para que todo agente conheça você.',
       themeConfig: themeFor('pt', [
+        { text: 'Agentes', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
         { text: 'Início', link: '/pt/' },
         { text: 'Artigos (inglês)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -581,6 +590,7 @@ export default defineConfig({
       description:
         'Аудит видимости для агентов и хостинг Agent Card. Чтобы каждый агент знал о вас.',
       themeConfig: themeFor('ru', [
+        { text: 'Агенты', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
         { text: 'Главная', link: '/ru/' },
         { text: 'Статьи (англ.)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -595,6 +605,7 @@ export default defineConfig({
       description:
         'تدقيق ظهور الوكلاء واستضافة Agent Card. ليعرفك كل وكيل.',
       themeConfig: themeFor('ar', [
+        { text: 'وكلاء', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
         { text: 'الرئيسية', link: '/ar/' },
         { text: 'المقالات (بالإنجليزية)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
