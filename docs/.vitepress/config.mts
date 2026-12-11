@@ -421,6 +421,16 @@ export default defineConfig({
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: BRAND }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { property: 'og:image', content: `${SITE}/og.jpg` }],
+    ['meta', { property: 'og:image:type', content: 'image/jpeg' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', {
+      property: 'og:image:alt',
+      content: 'DotWellKnown — GEO audit and Agent Card hosting for AI agents'
+    }],
+    ['meta', { name: 'twitter:image', content: `${SITE}/og.jpg` }],
+    ['meta', { name: 'twitter:image:alt', content: 'DotWellKnown — GEO audit and Agent Card hosting' }],
     ['meta', { name: 'theme-color', content: '#0a0a0a' }],
     ['link', { rel: 'alternate', type: 'application/json', href: '/.well-known/agent-card.json' }],
     /* 站长平台验证：verification.json 里填了哪个就注入哪个，空值不输出 */

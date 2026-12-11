@@ -244,3 +244,6 @@ AI 答案引用的往往不是排名第一的页面，而是被多个第三方�
 - `scripts/crawl-check.mjs`：新增，部署后抓取自检。
 - `package.json`：`docs:build` 前置 lastmod；新增 `deploy`、`crawl-check`。
 - `docs/index.md`、`docs/zh/index.md`：补英文/中文 `<title>`，让首页标题带关键词而不是只有品牌名。
+- `wrangler.jsonc`：`run_worker_first: true`，否则静态路径不进 Worker，`Accept: text/markdown` 的内容协商永远不会执行。
+- `docs/public/og.jpg` + `config.mts`：补 1200×630 分享卡与 `og:image` / `twitter:image`，社交分享和 AI 卡片不再缺图。
+- `scripts/crawl-check.mjs`：修掉 ASI 语法问题；线上 7 个端点、11 种爬虫 UA、sitemap、JSON-LD 全项通过。
