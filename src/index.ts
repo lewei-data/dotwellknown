@@ -100,6 +100,14 @@ export default {
       if (url.pathname === '/api/unsubscribe' || url.pathname === '/api/unsubscribe/') {
         return await handleUnsubscribe(request, env);
       }
+      // 单一报告页改为多报告体系：旧地址 301 到对应版次，避免同一内容挂两个 URL。
+      // 301 而不是 302：旧地址已在 IndexNow 提交过，要让收录权重整体搬过去。
+      if (url.pathname === '/report' || url.pathname === '/report/') {
+        return Response.redirect(`${url.origin}/reports/avi-2026-12`, 301);
+      }
+      if (url.pathname === '/zh/report' || url.pathname === '/zh/report/') {
+        return Response.redirect(`${url.origin}/zh/reports/avi-2026-12`, 301);
+      }
     } catch (err) {
       return json(
         { error: 'internal_error', message: err instanceof Error ? err.message : String(err) },

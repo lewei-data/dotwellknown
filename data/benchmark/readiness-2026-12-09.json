@@ -99,7 +99,12 @@
       "llmsScore": 100,
       "llmsBytes": 11382,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 95.4,
+        "API": 100,
+        "ATI": 0
+      }
     },
     {
       "name": "MG",
@@ -128,7 +133,12 @@
       "llmsScore": 100,
       "llmsBytes": 7813,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 95.4,
+        "API": 85,
+        "ATI": 0
+      }
     },
     {
       "name": "Florasis",
@@ -157,7 +167,12 @@
       "llmsScore": 100,
       "llmsBytes": 5739,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 95.4,
+        "API": 85,
+        "ATI": 0
+      }
     },
     {
       "name": "Anker",
@@ -185,7 +200,12 @@
       "llmsScore": 100,
       "llmsBytes": 7069,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 95.4,
+        "API": 65,
+        "ATI": 0
+      }
     },
     {
       "name": "Haier",
@@ -212,7 +232,12 @@
       "llmsScore": 100,
       "llmsBytes": 1013,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 84.6,
+        "API": 85,
+        "ATI": 0
+      }
     },
     {
       "name": "Baseus",
@@ -241,7 +266,12 @@
       "llmsScore": 100,
       "llmsBytes": 5755,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 84.6,
+        "API": 85,
+        "ATI": 0
+      }
     },
     {
       "name": "UGREEN",
@@ -267,7 +297,12 @@
       "llmsScore": 100,
       "llmsBytes": 5566,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 86.2,
+        "API": 65,
+        "ATI": 0
+      }
     },
     {
       "name": "Tencent Cloud",
@@ -291,7 +326,12 @@
       "llmsScore": 100,
       "llmsBytes": 5444,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 100,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "PingCAP",
@@ -332,7 +372,12 @@
       "llmsScore": 100,
       "llmsBytes": 3014,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 69.2,
+        "API": 100,
+        "ATI": 0
+      }
     },
     {
       "name": "Insta360",
@@ -356,7 +401,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 30,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 87.7,
+        "API": 0,
+        "ATI": 30
+      }
     },
     {
       "name": "Tuya",
@@ -395,7 +445,12 @@
       "llmsScore": 100,
       "llmsBytes": 7103,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 64.6,
+        "API": 100,
+        "ATI": 0
+      }
     },
     {
       "name": "Huawei",
@@ -422,7 +477,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 67.7,
+        "API": 85,
+        "ATI": 0
+      }
     },
     {
       "name": "DJI",
@@ -446,7 +506,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 92.3,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Trip.com Group",
@@ -475,7 +540,12 @@
       "llmsScore": 100,
       "llmsBytes": 49580,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 63.1,
+        "API": 85,
+        "ATI": 10
+      }
     },
     {
       "name": "EcoFlow",
@@ -502,7 +572,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 64.6,
+        "API": 85,
+        "ATI": 0
+      }
     },
     {
       "name": "Keeta",
@@ -526,7 +601,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 87.7,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Aqara",
@@ -550,7 +630,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 83.1,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "Lilith Games",
@@ -574,7 +659,12 @@
       "llmsScore": 100,
       "llmsBytes": 2666,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 86.2,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Hisense",
@@ -611,7 +701,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 61.5,
+        "API": 75,
+        "ATI": 0
+      }
     },
     {
       "name": "BYD",
@@ -635,7 +730,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 83.1,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "TP-Link",
@@ -659,7 +759,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 76.9,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Alibaba Cloud",
@@ -683,7 +788,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 67.7,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "Zeekr",
@@ -707,7 +817,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 64.6,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "NetEase Games",
@@ -731,7 +846,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 64.6,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "Anta",
@@ -755,7 +875,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 67.7,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Midea",
@@ -789,7 +914,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 61.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Segway",
@@ -813,7 +943,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 55.4,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "Xiaomi",
@@ -839,7 +974,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 35.4,
+        "API": 60,
+        "ATI": 0
+      }
     },
     {
       "name": "Jackery",
@@ -863,7 +1003,12 @@
       "llmsScore": 100,
       "llmsBytes": 20351,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 49.2,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "DingTalk",
@@ -887,7 +1032,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 35.4,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "SHEIN",
@@ -911,7 +1061,12 @@
       "llmsScore": 100,
       "llmsBytes": 63743,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 38.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "SwitchBot",
@@ -935,7 +1090,12 @@
       "llmsScore": 100,
       "llmsBytes": 5811,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 36.9,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Lark",
@@ -969,7 +1129,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 36.9,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Dreame",
@@ -993,7 +1158,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 23.1,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "Temu",
@@ -1017,7 +1187,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 23.1,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "Pop Mart",
@@ -1041,7 +1216,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 23.1,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "Didi Global",
@@ -1065,7 +1245,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 23.1,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "HoYoverse",
@@ -1089,7 +1274,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 23.1,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Lenovo",
@@ -1113,7 +1303,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "TCL",
@@ -1137,7 +1332,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Cider",
@@ -1161,7 +1361,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Roborock",
@@ -1185,7 +1390,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Ecovacs",
@@ -1209,7 +1419,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Halara",
@@ -1233,7 +1448,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "NIO",
@@ -1257,7 +1477,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Level Infinite",
@@ -1281,7 +1506,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Proya",
@@ -1305,7 +1535,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "Leapmotor",
@@ -1329,7 +1564,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 18.5,
+        "API": 0,
+        "ATI": 0
+      }
     },
     {
       "name": "AliExpress",
@@ -1359,7 +1599,12 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 10,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 13.8,
+        "API": 0,
+        "ATI": 10
+      }
     },
     {
       "name": "Perfect Diary",
@@ -1393,7 +1638,29 @@
       "llmsScore": 0,
       "llmsBytes": 0,
       "agentCardScore": 0,
-      "hasAgentCard": false
+      "hasAgentCard": false,
+      "indices": {
+        "AVI": 0,
+        "API": 0,
+        "ATI": 0
+      }
     }
-  ]
+  ],
+  "indices": {
+    "AVI": {
+      "mean": 53.1,
+      "zero": 1,
+      "n": 50
+    },
+    "API": {
+      "mean": 23.2,
+      "zero": 36,
+      "n": 50
+    },
+    "ATI": {
+      "mean": 3,
+      "zero": 37,
+      "n": 50
+    }
+  }
 }

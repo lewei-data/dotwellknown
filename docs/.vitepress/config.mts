@@ -1,7 +1,13 @@
 import { defineConfig } from 'vitepress'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const SITE = 'https://dotwellknown.io'
 const BRAND = 'DotWellKnown'
+
+/** 仓库根：docs/.vitepress/config.mts 往上两级 */
+const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 
 /** 每个语言版本的公共主题标签 */
 interface LocaleLabels {
@@ -196,7 +202,8 @@ const PAGE_ALT: Record<string, Record<string, string>> = {
   'a2a-channel': { en: '/a2a-channel', 'zh-CN': '/zh/a2a-channel' },
   'video/': { en: '/video/', 'zh-CN': '/zh/video/' },
   diagnostic: { en: '/diagnostic', 'zh-CN': '/zh/diagnostic' },
-  report: { en: '/report', 'zh-CN': '/zh/report' }
+  'reports/': { en: '/reports/', 'zh-CN': '/zh/reports/' },
+  'reports/avi-2026-12': { en: '/reports/avi-2026-12', 'zh-CN': '/zh/reports/avi-2026-12' }
 }
 
 /** 语种前缀 → BCP 47。根路径没有前缀，默认英文。 */
@@ -275,6 +282,8 @@ function schemaTypeFor(key: string): string {
   if (key === 'writing/') return 'CollectionPage'
   if (key.startsWith('writing/')) return 'TechArticle'
   if (key === 'agent-card' || key === 'a2a-channel') return 'TechArticle'
+  if (key === 'reports/') return 'CollectionPage'
+  if (key.startsWith('reports/')) return 'Report'
   return 'WebPage'
 }
 
@@ -434,7 +443,7 @@ export default defineConfig({
           { text: 'Agents', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
           { text: 'Articles', link: '/writing/', activeMatch: '/writing/' },
           { text: 'Diagnose', link: '/diagnostic', activeMatch: '/diagnostic' },
-          { text: 'Report', link: '/report', activeMatch: '/report' },
+          { text: 'Reports', link: '/reports/', activeMatch: '/reports/' },
           { text: 'Agent Card', link: '/agent-card' },
           { text: 'About', link: '/about', activeMatch: '/about' }
         ],
@@ -471,7 +480,7 @@ export default defineConfig({
           { text: '智能体', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
           { text: '文章', link: '/zh/writing/', activeMatch: '/zh/writing/' },
           { text: '诊断', link: '/zh/diagnostic', activeMatch: '/zh/diagnostic' },
-          { text: '报告', link: '/zh/report', activeMatch: '/zh/report' },
+          { text: '报告', link: '/zh/reports/', activeMatch: '/zh/reports/' },
           { text: 'A2A 通道', link: '/zh/a2a-channel' },
           { text: 'Agent Card', link: '/zh/agent-card' },
           { text: '关于', link: '/zh/about', activeMatch: '/zh/about' }
@@ -639,5 +648,74 @@ export default defineConfig({
       message: 'Make every agent know you.',
       copyright: '© 2026 DotWellKnown'
     }
+  },
+
+  /**
+   * 报告目录与订阅源的唯一真相是 data/reports/catalog.json。
+   * 构建时从它生成两个机器入口，避免页面列表和 JSON 各写一遍然后走形：
+   *   /reports.json     全部报告 + 系列定义 + 排期
+   *   /reports/feed.xml Atom 订阅源（新一期先到这里）
+   * 目录变了忘了改这两个文件这件事，从此不会发生——它是构建产物。
+   */
+  async buildEnd(siteConfig) {
+    const catalog = JSON.parse(await readFile(resolve(ROOT, 'data/reports/catalog.json'), 'utf8'))
+    const esc = (s: string) =>
+      String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+    const reports = [...catalog.reports].sort((a, b) => (a.published < b.published ? 1 : -1))
+    const latest = reports[0]
+
+    const payload = {
+      version: catalog.version,
+      site: SITE,
+      generated: new Date().toISOString().slice(0, 10),
+      series: catalog.series,
+      reports: reports.map((r) => ({
+        ...r,
+        url: SITE + r.url,
+        urlZh: SITE + r.urlZh
+      })),
+      planned: catalog.planned,
+      machine: {
+        feed: `${SITE}/reports/feed.xml`,
+        catalog: `${SITE}/reports.json`,
+        diagnostic: `${SITE}/api/diagnose`
+      }
+    }
+    await writeFile(join(siteConfig.outDir, 'reports.json'), JSON.stringify(payload, null, 2) + '\n')
+
+    const entries = reports
+      .map(
+        (r) => `  <entry>
+    <title>${esc(r.title)}</title>
+    <id>${SITE}${r.url}</id>
+    <link rel="alternate" type="text/html" hreflang="en" href="${SITE}${r.url}"/>
+    <link rel="alternate" type="text/html" hreflang="zh-CN" href="${SITE}${r.urlZh}"/>
+    <published>${r.published}T00:00:00Z</published>
+    <updated>${r.updated ?? r.published}T00:00:00Z</updated>
+    <category term="${esc(r.series)}"/>
+    <summary type="text">${esc(r.headline)}</summary>
+  </entry>`
+      )
+      .join('\n')
+
+    const feed = `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>DotWellKnown — Reports</title>
+  <subtitle>Dated reports on whether machines can find, quote and transact with a brand.</subtitle>
+  <id>${SITE}/reports/</id>
+  <link rel="self" type="application/atom+xml" href="${SITE}/reports/feed.xml"/>
+  <link rel="alternate" type="text/html" href="${SITE}/reports/"/>
+  <updated>${latest.published}T00:00:00Z</updated>
+  <author>
+    <name>DotWellKnown</name>
+    <uri>${SITE}/</uri>
+  </author>
+  <rights>CC BY 4.0</rights>
+${entries}
+</feed>
+`
+    await mkdir(join(siteConfig.outDir, 'reports'), { recursive: true })
+    await writeFile(join(siteConfig.outDir, 'reports/feed.xml'), feed)
   }
 })

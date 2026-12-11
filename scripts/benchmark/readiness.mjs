@@ -5,6 +5,7 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { diagnose } from '../../src/diagnose.mjs'
+import { computeIndices, summarizeIndices } from './indices.mjs'
 
 const args = process.argv.slice(2)
 const getArg = (name, fallback) => {
@@ -129,6 +130,10 @@ const payload = {
   categoryMeans,
   brands: rows.sort((a, b) => (b.score ?? -1) - (a.score ?? -1)),
 }
+
+/* 顺手算出 AVI / API / ATI 三支指数，报告页直接引用，避免事后手工重算 */
+payload.brands = payload.brands.map((b) => ({ ...b, indices: computeIndices(b) }))
+payload.indices = summarizeIndices(payload.brands)
 
 await mkdir('data/benchmark', { recursive: true })
 await writeFile(OUT, JSON.stringify(payload, null, 2))

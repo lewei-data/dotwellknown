@@ -138,7 +138,10 @@ date: 2026-12-09
 | `/agent-card` | 卡片的人类可读说明页 |
 | `/diagnostic` | 诊断页，中英各一份（`/zh/diagnostic`） |
 | `/api/diagnose` | 诊断接口，`GET ?url=&lang=zh\|en` |
-| `/report` | 基准报告页，中英各一份 |
+| `/reports/` | 报告中心（多报告入口），中英各一份（`/zh/reports/`） |
+| `/reports/avi-2026-12` | 指数报告第一版，旧 `/report` 由 Worker 301 到此 |
+| `/reports.json` | 报告目录，构建时从 `data/reports/catalog.json` 生成 |
+| `/reports/feed.xml` | Atom 订阅源，同上，构建产物 |
 
 ## 结构化数据（JSON-LD）
 
@@ -282,6 +285,35 @@ node scripts/benchmark/readiness.mjs --concurrency=6
 2026-12-09 的首版结果已提交（`readiness-2026-12-09.json`）：50 家全样本均值 39.7、能访问的 36 家均值 49.6、0 家 A、0 家有 Agent Card、7 家 robots 屏蔽 AI 爬虫、15 家有真 `llms.txt`。报告页里的数字是从这份文件抄进去的，重跑后要手动同步。
 
 首版数据没跑出来之前，页面上只放方法学、query 集和复现命令——不要把没跑出来的数字写进页面。
+
+## 报告体系（多报告）
+
+报告是**一个栏目 + 一串版次**，不是单页。三支指数共用一轮抓取的六维分数：
+
+| 指数 | 权重 | 回答 |
+| --- | --- | --- |
+| AVI · AI 可见性 | readable 30 · robots 20 · sitemap 10 · llms 5（÷65） | 机器能不能爬到你、读到正文 |
+| API · AI 可引用 | structured 20（÷20） | 事实能不能挂到实体上、允许被引用 |
+| ATI · AI 可交易 | agentCard 15（÷15） | 机器能不能验证你、调用你、付款 |
+
+`scripts/benchmark/indices.mjs` 就是这么算的，给已有 run 文件补 `indices` 字段：
+
+```bash
+node scripts/benchmark/indices.mjs --file=data/benchmark/readiness-2026-12-09.json
+```
+
+**发一版新报告的步骤**（顺序别换，目录是构建产物）：
+
+1. 跑数据：`node scripts/benchmark/readiness.mjs --date=2027-01-15`
+2. 在 `data/reports/catalog.json` 的 `reports` 数组里加一条（`id` / `series` / `edition` / `published` / `url` / `urlZh` / `headline`），从 `planned` 里删掉对应项
+3. 写 `docs/reports/<id>.md` 与 `docs/zh/reports/<id>.md`
+4. 在 `config.mts` 的 `PAGE_ALT` 加一行（`'reports/<id>': { en, 'zh-CN' }`），否则没有 hreflang
+5. 在两个 `reports/index.md` 的"已发布"表里加一行
+6. `npm run docs:build` → `node scripts/verify-schema.mjs` → `npm run indexnow`
+
+`/reports.json` 与 `/reports/feed.xml` 由 `config.mts` 的 `buildEnd` 从 catalog 生成，不要手写、不要提交进 `docs/public/`。A2A 主动推送还没实现，所以现在不往 Agent Card 里写推送 skill——合同里不写没跑起来的东西。
+
+四类报告的定位：指数（固定样本、跨版可比）、扫描（外部事件触发的横切）、行业分析（品类/市场）、客户专报（单品牌，摘要经许可才公开）。
 
 ---
 
