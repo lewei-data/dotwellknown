@@ -1,6 +1,6 @@
 ---
 title: 什么是 GEO
-description: GEO（Generative Engine Optimization）是让内容被生成式引擎检索、理解并引用的方法。本文给出定义、与 SEO 的分野，以及 GEO → ADO → APO 的三级可见性栈。
+description: GEO（Generative Engine Optimization）是让内容被生成式引擎检索、理解并引用的方法。本文给出定义、与 SEO 的分野，以及 GEO → ADO → APO → ATO 的三级栈。
 date: 2026-12-09
 ---
 
@@ -46,26 +46,26 @@ Googlebot 是例外——它有渲染队列，会跑一遍 headless Chromium。�
 
 **解法不是"优化 JS"，是换渲染方式。** 静态生成（SSG）、服务端渲染（SSR）、或预渲染，让正文出现在第一次 HTML 响应里。这是 GEO 的地基，不是可选项。
 
-## 三级可见性栈：GEO → ADO → APO
+## 三级栈：ADO → APO → ATO
 
-把"AI 时代的可见"拆开，其实是三个递进的层次。混在一起谈，就会反复做无用功。
+把"AI 时代的可见"拆开，其实是三个递进的层次，每层只有一支指数在测它。混在一起谈，就会反复做无用功。
 
-| 层级 | 全称 | 核心问题 | 交付物 |
+| 层 | 全称 | 核心问题 | 测它的指数 |
 | --- | --- | --- | --- |
-| GEO | Generative Engine Optimization | AI 能不能**读到**你 | 可抓取的静态内容、结构化数据、正确的 robots 策略 |
-| ADO | Agent Discovery Optimization | Agent 能不能**找到**你 | `/.well-known/agent-card.json`、能力声明、服务入口 |
-| APO | Agent Participation Optimization | Agent 能不能**调用**你 | 可用的接口、鉴权方案、幂等的任务协议 |
+| ADO | AI Discovery Optimization | AI **找得到、抓得走、读得懂**吗 | AVI · AI 可见性指数 |
+| APO | AI Presence Optimization | AI 愿不愿意**拿你当证据引用** | ACI · AI 可引用指数 |
+| ATO | AI Transaction Optimization | agent 能不能**不问人直接成交** | ATI · AI 可交易指数 |
 
-**第一层 GEO：解决"读得到"。**
-这一层讨论的是内容本身。站点能不能被爬、正文在不在原始 HTML 里、robots.txt 有没有误封 AI 爬虫、页面有没有清晰的标题层级和事实密度。做到这一层，你开始出现在 AI 的回答里，作为"被引用的来源"。
+**第一层 ADO：解决"找得到、读得懂"。**
+这一层是内容和水电煤。站点能不能被爬、正文在不在原始 HTML 里、robots.txt 有没有误封 AI 爬虫、有没有 sitemap、有没有 `llms.txt`、页面有没有清晰的标题层级和事实密度。做到这一层，检索管线才有可能碰到你。
 
-**第二层 ADO：解决"找得到"。**
-这一层讨论的是身份。当 AI 不只想要一段文字，而是想要一个**能干活的东西**时，它需要知道去找谁、能做什么、怎么谈。这就是 Agent Card 的位置——一张放在固定路径上的、机器可读的服务契约。做到这一层，你从"一个网页"变成"一个可寻址的服务"。
+**第二层 APO：解决"愿不愿意拿你当证据"。**
+这一层是身份。读得到不等于引得到：引擎需要一个稳定的实体把事实挂上去——一个 `@id`、一个 `Organization` 节点、一组 `sameAs` 锚点；页面上的事实还得具体到能被原样搬进答案里。做到这一层，你才从"背景文字"变成"被引用的那一句"。
 
-**第三层 APO：解决"用得上"。**
-这一层讨论的是协作。Agent 找到你之后，要能真正发起任务、拿到结果、处理失败与重试。这里涉及的是接口设计、认证、幂等性、状态机。做到这一层，你才真正进入了 Agent 的工作流。
+**第三层 ATO：解决"能不能成交"。**
+这一层是交易本身。Agent 判断你是答案之后，能不能验证你是谁、调用一项能力、拿到结果、完成付款——中间不需要人来点确认。那就是固定路径上的 Agent Card、可达的 A2A 端点、幂等的任务语义、可读的付款条款。做到这一层，你进的不是 agent 的阅读清单，而是它的工作流。
 
-三层的关系是**串行**的，不是并列的。第一层不过关，后两层无从谈起；第一层做得再好，也换不来后两层的价值。
+三层的关系是**串行**的，不是并列的。ADO 不过关，后两层无从谈起——读不到就引不到，引不到就永远不会有交易被路由给你；ADO 做得再好，也换不来后两层的价值。
 
 ## 为什么现在做
 
@@ -79,7 +79,7 @@ Googlebot 是例外——它有渲染队列，会跑一遍 headless Chromium。�
 
 ## 一份可以直接用的检查清单
 
-**GEO 层（先做这几件事，成本最低、收益最直接）**
+**ADO 层（先做这几件事，成本最低、收益最直接）**
 
 - [ ] 用 `curl -s https://你的域名 | grep 关键句` 确认正文在原始 HTML 里，而不是靠 JS 渲染
 - [ ] 浏览器关掉 JavaScript 后重新打开首页，看内容是否还在
@@ -87,16 +87,18 @@ Googlebot 是例外——它有渲染队列，会跑一遍 headless Chromium。�
 - [ ] 确认 Cloudflare 的 Bot Fight Mode 处于关闭状态——它会连 AI 爬虫一起挡
 - [ ] 每个页面有唯一的 title、description、canonical
 - [ ] 提交 sitemap.xml 到 Google Search Console 与 Bing Webmaster Tools
+- [ ] 发布 `llms.txt`，并确认 `/llms.txt` 返回的是文本，不是状态 200 的 HTML 页面
 
-**ADO 层（有对外服务时再做）**
+**APO 层（实体与证据）**
 
-- [ ] 在 `/.well-known/agent-card.json` 放一份符合 A2A 规范的卡片
-- [ ] 卡片里的 `url`、`description`、`skills` 与实际能力一致
-- [ ] 用命令行或官方客户端验证卡片能被正确解析
-- [ ] 卡片的 `Content-Type` 返回 `application/json`
+- [ ] `Organization` JSON-LD，`@id` 固定不变
+- [ ] `sameAs` 只指向真实存在、且你控制的页面
+- [ ] 全站一个规范名称，site、llms.txt、各个 profile 上写法一致
+- [ ] 论点带日期和数字，不堆形容词——那才是能被原样引用的东西
 
-**APO 层（产品化阶段）**
+**ATO 层（有可交易的东西时再做）**
 
+- [ ] 在 `/.well-known/agent-card.json` 放一份符合 A2A 规范的卡片，`skills` 逐条对应真实能力
 - [ ] 任务接口具备幂等性，重复提交不会产生副作用
 - [ ] 有明确的鉴权方案，并在 `securitySchemes` 里声明
 - [ ] 失败路径有可读的错误码，而不是超时静默
@@ -110,7 +112,7 @@ Googlebot 是例外——它有渲染队列，会跑一遍 headless Chromium。�
 这两条管线是分开的。你需要在原始 HTML 里就把内容备好，而不是寄希望于某个渲染器。
 
 **误区三：把所有精力放在"被发现"，跳过"能被调用"。**
-一张华丽的 Agent Card，如果没有真正可调用的能力，只是一张名片。ADO 的价值只有在 APO 落地之后才会兑现。
+一张华丽的 Agent Card，如果背后没有一个读得到的站，只是一张名片。APO 的可信度和 ATO 的价值，都得先有 ADO 撑着。
 
 ## 下一步
 

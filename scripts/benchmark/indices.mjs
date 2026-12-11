@@ -1,27 +1,30 @@
 #!/usr/bin/env node
 /**
- * 三支指数：把同一轮抓取拆成三个可读的视角。
+ * 三支指数：把同一轮抓取拆成三个可读的视角，各自对应一个可测量的层。
  *
- *   AVI  AI Visibility Index   —— 机器能不能爬到你、读到正文
- *   API  AI Permission Index   —— 事实能不能被挂到实体上、并被允许引用
- *   ATI  AI Transaction Index  —— 机器能不能验证你、调用你、为一次调用付费
+ *   层 ADO · AI Discovery Optimization  →  AVI · AI Visibility Index
+ *      机器能不能找到你、抓走你、读懂你
+ *   层 APO · AI Presence Optimization   →  ACI · AI Citation Index
+ *      机器愿不愿意拿你当证据引用
+ *   层 ATO · AI Transaction Optimization →  ATI · AI Transaction Index
+ *      agent 能不能不问人直接成交
  *
  * 三者都从诊断的六维分数重算，不新增采集。权重各自归一到 0–100，
  * 所以「综合分 82」和「AVI 93」不会互相矛盾，只是切法不同。
  *
  * 归口说明：
  *   AVI = readable 30 + robots 20 + sitemap 10 + llms 5   （分母 65）
- *   API = structured 20                                  （分母 20）
+ *   ACI = structured 20                                  （分母 20）
  *   ATI = agentCard 15                                   （分母 15）
  *
- * API 这一支目前只覆盖「实体可挂载」这一半，另一半是引擎端真的引用你
- * （提及率研究，需要 provider key）。报告里必须写明这一点，否则 ATI 全 0
- * 和 API 只测结构化这两件事看起来像结论，其实是覆盖不足。
+ * ACI 这一支目前只覆盖「实体可挂载」这一半，另一半是引擎端真的引用你
+ * （提及率研究，需要 provider key）。报告里必须写明这一点，否则 ACI 只测
+ * 结构化、ATI 大面积为 0 这两件事看起来像结论，其实是覆盖不足。
  */
 
 export const INDEX_DEFS = {
   AVI: { readable: 30, robots: 20, sitemap: 10, llms: 5 },
-  API: { structured: 20 },
+  ACI: { structured: 20 },
   ATI: { agentCard: 15 }
 }
 

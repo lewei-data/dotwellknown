@@ -26,7 +26,7 @@ features:
     details: Prüfen Sie, ob Ihre Agent Card auffindbar, parsebar und aufrufbar ist, und bestätigen Sie Antwortzeiten und Format über die gesamte Kette.
   - icon: 🧭
     title: Dreistufige Diagnose
-    details: GEO (gefunden) → ADO (entdeckt) → APO (teilgenommen). Stellen Sie fest, auf welcher Stufe Sie hängen, bevor Sie investieren.
+    details: ADO (gefunden) → APO (zitiert) → ATO (abgeschlossen). Stellen Sie fest, auf welcher Stufe Sie hängen, bevor Sie investieren.
 ---
 
 ## Was diese Website ist

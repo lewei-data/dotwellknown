@@ -26,7 +26,7 @@ features:
     details: Verifica que tu Agent Card sea descubrible, analizable e invocable, y confirma latencia y formato en toda la cadena.
   - icon: 🧭
     title: Diagnóstico de tres capas
-    details: GEO (encontrado) → ADO (descubierto) → APO (integrado). Identifica en qué capa te bloqueas antes de invertir.
+    details: ADO (encontrado) → APO (citado) → ATO (cerrado). Identifica en qué capa te bloqueas antes de invertir.
 ---
 
 ## Qué es este sitio
@@ -41,7 +41,7 @@ No es otra herramienta de SEO. El SEO optimiza para un algoritmo de ranking. Aqu
 
 En una primera visita, este orden rinde más:
 
-1. [Qué es GEO](/writing/what-is-geo) — entender la diferencia entre encontrado, descubierto e integrado
+1. [Qué es GEO](/writing/what-is-geo) — entender la diferencia entre encontrado, citado y cerrado
 2. [Qué es una Agent Card](/writing/agent-card) — ver cómo es un contrato de servicio legible por máquina
 3. [A2A vs MCP](/writing/a2a-vs-mcp) — por qué el acceso vertical a herramientas y la colaboración horizontal entre agentes no compiten
 

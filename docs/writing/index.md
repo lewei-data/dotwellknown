@@ -11,7 +11,7 @@ What goes here is the practical part: definitions, mechanisms, checklists, measu
 
 **2026-12-09 · [What is GEO](/writing/what-is-geo)**
 
-The definition of GEO, three ways it differs from SEO, and one commonly overlooked technical fact: mainstream AI crawlers do not execute JavaScript. Ends with a checklist you can work through, split by GEO, ADO and APO.
+The definition of GEO, three ways it differs from SEO, and one commonly overlooked technical fact: mainstream AI crawlers do not execute JavaScript. Ends with a checklist you can work through, split by ADO, APO and ATO.
 
 ## On identity
 

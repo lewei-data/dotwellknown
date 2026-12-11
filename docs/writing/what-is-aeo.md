@@ -34,7 +34,7 @@ The vocabulary is genuinely messy. Practitioners use these terms interchangeably
 
 Two data points explain why the terms blur. In October 2026, Semrush measured about 9,900 monthly searches for "generative engine optimization" and about 6,600 for "answer engine optimization" — the same audience, two names. And the 2026 GEO literature explicitly folds AEO into the GEO umbrella, because for a brand the practical surface is identical: what the engines ingest, and what they say back.
 
-The honest position: **AEO is the content-side discipline; GEO is the measurement-and-citation framing; SEO remains the substrate both depend on.** They are layers of one programme, not competing strategies. This site's own model puts all of it under GEO and then adds two more layers above it: ADO (discoverable as an agent) and APO (invocable as an agent). AEO is not a fourth layer — it is the part of GEO that concerns text.
+The honest position: **AEO is the content-side discipline; GEO is the measurement-and-citation framing; SEO remains the substrate both depend on.** They are layers of one programme, not competing strategies. This site's own model puts all of it under GEO and then adds three measurable layers on top: ADO (can an AI find and read you), APO (will it cite you as evidence), ATO (can an agent transact with you). AEO is not a fourth layer — it is the part of GEO that concerns text.
 
 ## What actually decides whether you get cited
 
@@ -117,9 +117,9 @@ Stable URL, anchor or heading that still exists, visible date and version. If yo
 
 ## How AEO fits the three-layer stack
 
-- **GEO / AEO — retrievable.** Can a machine read the page and extract a claim? This article lives here.
-- **ADO — discoverable.** Can an agent find a machine-readable description of what you do and how to call it? That is the [Agent Card](/writing/agent-card).
-- **APO — invocable.** Can an agent actually delegate a task and receive a result? That is the [A2A](/writing/a2a-vs-mcp) side, and increasingly the payment side: [AP2](/writing/ap2), [ACP](/writing/acp), and the [agent payment stack](/writing/agent-payment-stack).
+- **ADO — discoverable and readable.** Can an AI find the page, fetch it without JavaScript, and extract a claim? This article lives here.
+- **APO — cited as evidence.** Will an engine take you as evidence? That needs one stable entity to hang a fact on — a `@id`, an `Organization` node — and claims specific enough to be lifted into an answer intact.
+- **ATO — transactable.** Can an agent verify you, delegate a task, receive a result and pay? That is the [Agent Card](/writing/agent-card), the [A2A](/writing/a2a-vs-mcp) side, and increasingly the payment side: [AP2](/writing/ap2), [ACP](/writing/acp), and the [agent payment stack](/writing/agent-payment-stack).
 
 AEO gets you into the sentence. It does not get you into the transaction. Confusing the two is the most expensive mistake in this field right now.
 

@@ -288,13 +288,15 @@ node scripts/benchmark/readiness.mjs --concurrency=6
 
 ## 报告体系（多报告）
 
-报告是**一个栏目 + 一串版次**，不是单页。三支指数共用一轮抓取的六维分数：
+报告是**一个栏目 + 一串版次**，不是单页。三层各一支指数，共用一轮抓取的六维分数：
 
-| 指数 | 权重 | 回答 |
-| --- | --- | --- |
-| AVI · AI 可见性 | readable 30 · robots 20 · sitemap 10 · llms 5（÷65） | 机器能不能爬到你、读到正文 |
-| API · AI 可引用 | structured 20（÷20） | 事实能不能挂到实体上、允许被引用 |
-| ATI · AI 可交易 | agentCard 15（÷15） | 机器能不能验证你、调用你、付款 |
+| 层 | 回答 | 指数 | 权重 |
+| --- | --- | --- | --- |
+| **ADO** · AI Discovery Optimization | AI 找得到、抓得走、读得懂吗 | AVI · AI 可见性 | readable 30 · robots 20 · sitemap 10 · llms 5（÷65） |
+| **APO** · AI Presence Optimization | AI 愿不愿意拿你当证据引用 | ACI · AI 可引用 | structured 20（÷20） |
+| **ATO** · AI Transaction Optimization | agent 能不能不问人直接成交 | ATI · AI 可交易 | agentCard 15（÷15） |
+
+三层有顺序：前一层是后一层的前提。层名与指数名是全站口径，改一处就要全站一起改——`llms.txt`、首页 11 个语种的 details 行、`what-is-geo` 的栈表都引用它。
 
 `scripts/benchmark/indices.mjs` 就是这么算的，给已有 run 文件补 `indices` 字段：
 
@@ -305,7 +307,7 @@ node scripts/benchmark/indices.mjs --file=data/benchmark/readiness-2026-12-09.js
 **发一版新报告的步骤**（顺序别换，目录是构建产物）：
 
 1. 跑数据：`node scripts/benchmark/readiness.mjs --date=2027-01-15`
-2. 在 `data/reports/catalog.json` 的 `reports` 数组里加一条（`id` / `series` / `edition` / `published` / `url` / `urlZh` / `headline`），从 `planned` 里删掉对应项
+2. 在 `data/reports/catalog.json` 的 `reports` 数组里加一条（`id` / `series` / `layer` / `edition` / `published` / `url` / `urlZh` / `headline`），从 `planned` 里删掉对应项
 3. 写 `docs/reports/<id>.md` 与 `docs/zh/reports/<id>.md`
 4. 在 `config.mts` 的 `PAGE_ALT` 加一行（`'reports/<id>': { en, 'zh-CN' }`），否则没有 hreflang
 5. 在两个 `reports/index.md` 的"已发布"表里加一行
@@ -313,7 +315,7 @@ node scripts/benchmark/indices.mjs --file=data/benchmark/readiness-2026-12-09.js
 
 `/reports.json` 与 `/reports/feed.xml` 由 `config.mts` 的 `buildEnd` 从 catalog 生成，不要手写、不要提交进 `docs/public/`。A2A 主动推送还没实现，所以现在不往 Agent Card 里写推送 skill——合同里不写没跑起来的东西。
 
-四类报告的定位：指数（固定样本、跨版可比）、扫描（外部事件触发的横切）、行业分析（品类/市场）、客户专报（单品牌，摘要经许可才公开）。
+四类报告的定位：指数（三层三支，固定样本、跨版可比）、扫描（外部事件触发的横切）、行业分析（品类/市场）、客户专报（单品牌，摘要经许可才公开）。
 
 ---
 

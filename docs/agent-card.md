@@ -51,7 +51,7 @@ content-type: application/json
 
 **`skills` is an empty array, and that is deliberate.**
 
-It states honestly that this site has no callable capability yet — the identity declaration is all that exists. In ADO terms, this is "discoverable but not yet callable": better than having no card, better than declaring a capability that does not exist.
+It states honestly that this site has no callable capability yet — the identity declaration is all that exists. In ATO terms, this is "declared but not yet callable": better than having no card, better than declaring a capability that does not exist.
 
 When knowledge-base retrieval or the audit service actually ships, `skills` gains its first entry and `version` changes with it. That is the signal to watch for whether this site has started doing real work.
 

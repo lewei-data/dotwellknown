@@ -11,7 +11,7 @@ description: 关于 GEO、Agent Card、A2A 协议与 Agent 可发现性的技术
 
 **2026-12-09 · [什么是 GEO](/zh/writing/what-is-geo)**
 
-GEO 的定义、与 SEO 的三个分野、以及一个常被忽略的技术事实：主流 AI 爬虫不执行 JavaScript。文末给出一份可以直接照着做的检查清单，按 GEO、ADO、APO 三层分开。
+GEO 的定义、与 SEO 的三个分野、以及一个常被忽略的技术事实：主流 AI 爬虫不执行 JavaScript。文末给出一份可以直接照着做的检查清单，按 ADO、APO、ATO 三层分开。
 
 ## 关于身份
 

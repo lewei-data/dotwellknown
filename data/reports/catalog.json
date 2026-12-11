@@ -1,24 +1,52 @@
 {
-  "version": "1.0",
+  "version": "2.0",
   "site": "https://dotwellknown.io",
+  "layers": [
+    {
+      "id": "ADO",
+      "name": "AI Discovery Optimization",
+      "zh": "AI 发现层",
+      "question": "Can an AI find you, fetch you, and actually read you?",
+      "questionZh": "AI 找得到、抓得走、读得懂吗？",
+      "index": "AVI"
+    },
+    {
+      "id": "APO",
+      "name": "AI Presence Optimization",
+      "zh": "AI 露出层（在答案里被看见、被引用）",
+      "question": "Will an AI take you as evidence and cite you?",
+      "questionZh": "AI 愿不愿意拿你当证据引用？",
+      "index": "ACI"
+    },
+    {
+      "id": "ATO",
+      "name": "AI Transaction Optimization",
+      "zh": "AI 成交层",
+      "question": "Can an agent close the deal without asking a human?",
+      "questionZh": "agent 能不能不问人直接成交？",
+      "index": "ATI"
+    }
+  ],
   "series": [
     {
       "id": "AVI",
+      "layer": "ADO",
       "name": "AI Visibility Index",
       "zh": "AI 可见性指数",
-      "question": "Can a machine read you at all?",
-      "questionZh": "机器到底能不能读到你？",
+      "question": "Can an AI find you, fetch you, and actually read you?",
+      "questionZh": "AI 找得到、抓得走、读得懂吗？",
       "measures": "Fetch as GPTBot, no JavaScript: body text in the first response, robots policy, sitemap, llms.txt.",
       "measuresZh": "以 GPTBot 身份抓取、不执行 JavaScript：首屏正文、robots 策略、sitemap、llms.txt。",
       "cadence": "monthly",
       "cadenceZh": "每月"
     },
     {
-      "id": "API",
-      "name": "AI Permission Index",
+      "id": "ACI",
+      "layer": "APO",
+      "name": "AI Citation Index",
       "zh": "AI 可引用指数",
-      "question": "Can a machine attach facts to you — and is it allowed to quote you?",
-      "questionZh": "事实能不能挂到你身上，并且允许被引用？",
+      "question": "Will an AI take you as evidence and cite you?",
+      "questionZh": "AI 愿不愿意拿你当证据引用？",
       "measures": "Stable entity anchors in JSON-LD, plus whether engines actually cite the brand when a buyer asks a category question.",
       "measuresZh": "JSON-LD 里有没有稳定的实体锚点；以及买家问品类问题时，引擎是否真的引用这个品牌。",
       "cadence": "quarterly",
@@ -26,10 +54,11 @@
     },
     {
       "id": "ATI",
+      "layer": "ATO",
       "name": "AI Transaction Index",
       "zh": "AI 可交易指数",
-      "question": "Can a machine verify you, call you, and pay for one call?",
-      "questionZh": "机器能不能验证你、调用你、为一次调用付款？",
+      "question": "Can an agent close the deal without asking a human?",
+      "questionZh": "agent 能不能不问人直接成交？",
       "measures": "Agent Card at /.well-known/agent-card.json, A2A endpoint reachability, x402 payment terms.",
       "measuresZh": "Agent Card 是否存在且字段完整、A2A 端点是否可达、x402 付款条款是否可读。",
       "cadence": "quarterly",
@@ -40,6 +69,7 @@
     {
       "id": "avi-2026-12",
       "series": "AVI",
+      "layer": "ADO",
       "edition": "01",
       "published": "2026-12-09",
       "updated": "2026-12-09",
@@ -51,14 +81,15 @@
       "titleZh": "AI 可见性基准 · 第一版",
       "sample": 50,
       "dataset": "data/benchmark/readiness-2026-12-09.json",
-      "headline": "Mean readiness 39.7/100; AVI 53.1, API 23.2, ATI 3.0. Zero of 50 publish an Agent Card.",
-      "headlineZh": "综合均值 39.7/100；AVI 53.1、API 23.2、ATI 3.0。50 家里 0 家有 Agent Card。"
+      "headline": "Mean readiness 39.7/100; AVI 53.1, ACI 23.2, ATI 3.0. Zero of 50 publish an Agent Card.",
+      "headlineZh": "综合均值 39.7/100；AVI 53.1、ACI 23.2、ATI 3.0。50 家里 0 家有 Agent Card。"
     }
   ],
   "planned": [
     {
-      "id": "api-2027-01",
-      "series": "API",
+      "id": "aci-2027-01",
+      "series": "ACI",
+      "layer": "APO",
       "edition": "01",
       "target": "2027-01",
       "note": "Adds citation measurement: 20 category queries × 4 engines × 3 repeats, requires provider keys.",
@@ -67,6 +98,7 @@
     {
       "id": "ati-2027-01",
       "series": "ATI",
+      "layer": "ATO",
       "edition": "01",
       "target": "2027-01",
       "note": "Adds A2A reachability and x402 term parsing on top of Agent Card validation.",
@@ -75,6 +107,7 @@
     {
       "id": "scan-cdn-2027-01",
       "series": "SCAN",
+      "layer": "",
       "edition": "01",
       "target": "2027-01",
       "note": "Scan: which CDNs and bot-management defaults silently block AI crawlers.",

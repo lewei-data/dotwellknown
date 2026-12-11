@@ -669,6 +669,7 @@ export default defineConfig({
       version: catalog.version,
       site: SITE,
       generated: new Date().toISOString().slice(0, 10),
+      layers: catalog.layers,
       series: catalog.series,
       reports: reports.map((r) => ({
         ...r,

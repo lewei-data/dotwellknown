@@ -110,9 +110,9 @@ If your goal is to be findable by AI-era customers, the order is:
 
 **Step one: solve GEO.** Make your content readable by AI. No protocol involved — just how your site renders and how robots.txt is written. Lowest cost, most direct return.
 
-**Step two: if your capability can be called rather than merely read, publish an Agent Card.** Quotation calculation, inventory lookup, credential verification — anything that can be automated is worth a card. This is ADO.
+**Step two: if your capability can be called rather than merely read, publish an Agent Card.** Quotation calculation, inventory lookup, credential verification — anything that can be automated is worth a card. This is the first half of ATO: the declaration.
 
-**Step three: if your customers themselves run agents, build an A2A server.** Let them actually delegate tasks to you and receive structured results. This is APO — the largest investment, but the only path into someone else's workflow.
+**Step three: if your customers themselves run agents, build an A2A server.** Let them actually delegate tasks to you and receive structured results. This is the second half of ATO — the largest investment, but the only path into someone else's workflow.
 
 **As for MCP**, its position is different: it is what **your own** agents use to reach tools, not what external customers look at. Unless you are shipping tools to others, in which case "build an MCP Server" is a separate product decision.
 

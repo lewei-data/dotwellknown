@@ -26,7 +26,7 @@ features:
     details: 驗證你的 Agent Card 能否被客戶端發現、解析、呼叫，並確認整條鏈路的回應時間與格式。
   - icon: 🧭
     title: 三層堆疊診斷
-    details: GEO（被檢索）→ ADO（被發現）→ APO（被參與）。先定位你卡在哪一層，再決定投什麼資源。
+    details: ADO（找得到）→ APO（被引用）→ ATO（能成交）。先定位你卡在哪一層，再決定投什麼資源。
 ---
 
 ## 這個站是什麼

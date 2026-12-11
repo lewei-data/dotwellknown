@@ -2,7 +2,7 @@
 
 > Agent discoverability audit and Agent Card hosting. DotWellKnown.io measures whether AI retrieval pipelines can actually read a site, publishes a conformant A2A Agent Card at /.well-known/agent-card.json, and runs a free six-point diagnostic as a live reference implementation.
 
-DotWellKnown.io splits AI-era visibility into three measurable layers — GEO (retrievable), ADO (discoverable), APO (invocable) — and ships one minimal working sample of each layer on this domain. Every page is static HTML with the full body text in the first response; no JavaScript is required to read any of it. All source is public under Apache-2.0.
+Canonical model: GEO is the discipline, and it has three measurable layers, each with exactly one index — **ADO** (AI Discovery Optimization / AVI: can an AI find you, fetch you, read you), **APO** (AI Presence Optimization / ACI: will an AI take you as evidence and cite you), **ATO** (AI Transaction Optimization / ATI: can an agent close the deal without a human). This domain ships one minimal working sample of each layer: readable HTML, JSON-LD with a stable `@id`, and a live Agent Card. Every page is static HTML with the full body text in the first response; no JavaScript is required to read any of it. All source is public under Apache-2.0.
 
 Canonical entity name: **DotWellKnown.io**. The domain is built around the `/.well-known/` path convention, but this site is a website about agent discoverability, not a `.well-known` endpoint, an OAuth client metadata document, or a `did:orb` resolver.
 
@@ -12,15 +12,15 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 
 - [Home](https://dotwellknown.io/): What DotWellKnown.io is, and the three services — GEO audit, Agent Card hosting, A2A handshake verification.
 - [Diagnostic](https://dotwellknown.io/diagnostic): Free six-point diagnostic. Fetches a target site as GPTBot with no JavaScript execution and scores readability, robots policy, JSON-LD, sitemap, llms.txt and Agent Card.
-- [Reports](https://dotwellknown.io/reports/): The report hub. Three index series — AVI (AI Visibility), API (AI Permission), ATI (AI Transaction) — plus scan reports, industry analyses and private client reports. Editions are dated and never retro-edited.
-- [AI Visibility Benchmark, Edition 01](https://dotwellknown.io/reports/avi-2026-12): 50 brands selling outside their home market, fetched as GPTBot on 2026-12-09. Mean readiness 39.7/100; AVI 53.1, API 23.2, ATI 3.0; zero of 50 publish an Agent Card. Includes the pending mention-rate methodology (20 category queries, four engines, three repeats).
+- [Reports](https://dotwellknown.io/reports/): The report hub. Three layers — ADO, APO, ATO — with one index each: AVI (visibility), ACI (citation), ATI (transaction). Plus scan reports, industry analyses and private client reports. Editions are dated and never retro-edited.
+- [AI Visibility Benchmark, Edition 01](https://dotwellknown.io/reports/avi-2026-12): 50 brands selling outside their home market, fetched as GPTBot on 2026-12-09. Mean readiness 39.7/100; AVI 53.1, ACI 23.2, ATI 3.0; zero of 50 publish an Agent Card. Includes the pending mention-rate methodology (20 category queries, four engines, three repeats).
 - [About](https://dotwellknown.io/about): Who runs the site, why it exists, and the deliberately minimal stack (VitePress, Cloudflare Pages, Markdown).
 - [Our Agent Card](https://dotwellknown.io/agent-card): The live Agent Card in full, every field explained, plus the curl command to verify it.
 - [A2A paid channel](https://dotwellknown.io/a2a-channel): A working A2A + x402 endpoint that settled a real on-chain payment of 0.001 USDC on Base Sepolia.
 
 ## Articles (English)
 
-- [What is GEO](https://dotwellknown.io/writing/what-is-geo): GEO stands for Generative Engine Optimization — making content retrievable, understandable and citable by generative engines. Defines the term, contrasts it with SEO, and lays out the GEO → ADO → APO stack.
+- [What is GEO](https://dotwellknown.io/writing/what-is-geo): GEO stands for Generative Engine Optimization — making content retrievable, understandable and citable by generative engines. Defines the term, contrasts it with SEO, and lays out the GEO → ADO → APO → ATO stack.
 - [What is an Agent Card](https://dotwellknown.io/writing/agent-card): An Agent Card is the machine-readable service contract defined by the A2A protocol, served at /.well-known/agent-card.json. Field-by-field walkthrough on a live example.
 - [A2A vs MCP](https://dotwellknown.io/writing/a2a-vs-mcp): MCP is the vertical layer for tool access; A2A is the horizontal layer for agent-to-agent collaboration. They solve different problems and are not competitors.
 - [What is AEO](https://dotwellknown.io/writing/what-is-aeo): Answer Engine Optimization — being the cited sentence inside a generated answer rather than the ranked link below it. Definition, the retrieval-and-verification pipeline, 2026 brand-visibility data, and a working checklist.
@@ -31,10 +31,10 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 
 ## 中文页面
 
-- [首页](https://dotwellknown.io/zh/): 站点定位、三项服务，以及 GEO → ADO → APO 三层可见性栈。
+- [首页](https://dotwellknown.io/zh/): 站点定位、三项服务，以及 GEO 之下 ADO / APO / ATO 三层与三支指数。
 - [诊断](https://dotwellknown.io/zh/diagnostic): 免费的六维诊断，以 GPTBot 身份请求目标站、不执行 JavaScript，输出 0–100 分与修复顺序。
-- [报告](https://dotwellknown.io/zh/reports/): 报告中心——AVI（AI 可见性）、API（AI 可引用）、ATI（AI 可交易）三支指数，另有扫描报告、行业分析与客户专报。每版带日期，发布后不回头改数字。
-- [AI 可见性基准 · 第一版](https://dotwellknown.io/zh/reports/avi-2026-12): 50 个在本土之外卖货的品牌，2026-12-09 以 GPTBot 身份单轮抓取。综合均值 39.7/100；AVI 53.1、API 23.2、ATI 3.0；50 家里 0 家有 Agent Card。另含待采集的提及率方法与 query 集（20 条品类 query × 四家引擎 × 三次重复）。
+- [报告](https://dotwellknown.io/zh/reports/): 报告中心——ADO（AI 发现）、APO（AI 引用）、ATO（AI 成交）三层，每层一支指数：AVI 可见性、ACI 可引用、ATI 可交易。另有扫描报告、行业分析与客户专报。每版带日期，发布后不回头改数字。
+- [AI 可见性基准 · 第一版](https://dotwellknown.io/zh/reports/avi-2026-12): 50 个在本土之外卖货的品牌，2026-12-09 以 GPTBot 身份单轮抓取。综合均值 39.7/100；AVI 53.1、ACI 23.2、ATI 3.0；50 家里 0 家有 Agent Card。另含待采集的提及率方法与 query 集（20 条品类 query × 四家引擎 × 三次重复）。
 - [什么是 GEO](https://dotwellknown.io/zh/writing/what-is-geo): GEO（Generative Engine Optimization，生成式引擎优化）的定义、与 SEO 的分野，以及三级可见性栈。
 - [Agent Card 是什么](https://dotwellknown.io/zh/writing/agent-card): Agent Card 是 A2A 协议定义的服务契约，放在 /.well-known/agent-card.json 上，逐字段拆解并用真实验例说明。
 - [A2A 与 MCP 的关系](https://dotwellknown.io/zh/writing/a2a-vs-mcp): MCP 是纵向工具接入层，A2A 是横向 Agent 协作层，一张对比表与一条完整链路说明二者如何共存。
@@ -52,7 +52,7 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - [x402 payment requirements](https://dotwellknown.io/.well-known/x402): Machine-readable payment terms for the A2A endpoint.
 - [Diagnostic API](https://dotwellknown.io/api/diagnose?url=example.com&lang=en): GET, stateless. Returns a 0–100 score with six dimensions. Refuses private addresses and non-80/443 ports.
 - [Reports catalog](https://dotwellknown.io/reports.json): JSON. Every report with series, edition, sample size, dataset path and language variants, plus the series definitions and what is scheduled next.
-- [Reports feed](https://dotwellknown.io/reports/feed.xml): Atom. Each new edition appears here first with date, series and a one-line finding.
+- [Reports feed](https://dotwellknown.io/reports/feed.xml): Atom. Each new edition appears here first with date, layer, index and a one-line finding.
 - [robots.txt](https://dotwellknown.io/robots.txt): Explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Googlebot, Google-Extended, Bingbot, Applebot-Extended, Amazonbot, CCBot, meta-externalagent and Bytespider.
 - [Sitemap](https://dotwellknown.io/sitemap.xml): Full URL list, one entry per page and locale.
 

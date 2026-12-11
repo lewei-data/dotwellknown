@@ -1,6 +1,6 @@
 ---
 title: What is GEO
-description: GEO (Generative Engine Optimization) is the practice of making content retrievable, understandable and citable by generative engines. This article defines GEO, contrasts it with SEO, and lays out the GEO → ADO → APO visibility stack.
+description: GEO (Generative Engine Optimization) is the practice of making content retrievable, understandable and citable by generative engines. This article defines GEO, contrasts it with SEO, and lays out the GEO → ADO → APO → ATO visibility stack.
 date: 2026-12-09
 ---
 
@@ -46,26 +46,26 @@ Googlebot is the exception: it has a rendering queue and runs headless Chromium.
 
 **The fix is not "optimize JavaScript" — it is changing the rendering mode.** Static generation (SSG), server-side rendering (SSR) or prerendering, so that the body text is present in the first HTML response. This is GEO's foundation, not an optional extra.
 
-## The three-layer visibility stack: GEO → ADO → APO
+## The three-layer stack: ADO → APO → ATO
 
-"Being visible in the AI era" is actually three progressive layers. Discussing them together is why people keep spending effort in the wrong place.
+"Being visible in the AI era" is three progressive layers, and each layer has exactly one index that measures it. Discussing them together is why people keep spending effort in the wrong place.
 
-| Layer | Full name | Core question | Deliverable |
+| Layer | Full name | Core question | Measured by |
 | --- | --- | --- | --- |
-| GEO | Generative Engine Optimization | Can AI **read** you? | Crawlable static content, structured data, correct robots policy |
-| ADO | Agent Discovery Optimization | Can an agent **find** you? | `/.well-known/agent-card.json`, capability declaration, service entry point |
-| APO | Agent Participation Optimization | Can an agent **call** you? | Usable API, auth scheme, idempotent task protocol |
+| ADO | AI Discovery Optimization | Can an AI **find you, fetch you, read you**? | AVI · AI Visibility Index |
+| APO | AI Presence Optimization | Will an AI **take you as evidence and cite you**? | ACI · AI Citation Index |
+| ATO | AI Transaction Optimization | Can an agent **close the deal without asking a human**? | ATI · AI Transaction Index |
 
-**Layer one, GEO: solving "can it be read".**
-This layer is about content itself. Can the site be crawled, is the body text in the raw HTML, does robots.txt accidentally block AI crawlers, does the page have clear heading structure and factual density. Get this right and you start appearing in AI answers as a cited source.
+**Layer one, ADO: solving "can it be found and read".**
+This layer is content and plumbing. Can the site be crawled, is the body text in the raw HTML, does robots.txt accidentally block AI crawlers, is there a sitemap, is there an `llms.txt`, does the page have clear heading structure and factual density. Get this right and a retrieval pipeline can reach you at all.
 
-**Layer two, ADO: solving "can it be found".**
-This layer is about identity. When an AI does not just want a paragraph but **something that can do work**, it needs to know who to ask, what they can do, and how to negotiate. That is where the Agent Card sits — a machine-readable service contract at a fixed path. Get this right and you move from "a web page" to "an addressable service".
+**Layer two, APO: solving "will it be used as evidence".**
+This layer is identity. Being readable is not the same as being quotable: the engine needs one stable entity to attach facts to — a `@id`, an `Organization` node, a set of `sameAs` anchors — and the facts on the page need to be specific enough to survive being lifted into an answer. Get this right and you stop being background text and start being the cited sentence.
 
-**Layer three, APO: solving "can it be used".**
-This layer is about collaboration. After an agent finds you, it must be able to actually submit a task, receive a result, and handle failure and retry. This involves API design, authentication, idempotency and state machines. Get this right and you are genuinely inside an agent's workflow.
+**Layer three, ATO: solving "can it be transacted with".**
+This layer is the deal. After an agent decides you are the answer, can it verify who you are, call a capability, receive a result, and pay — without a human clicking confirm. That is the Agent Card at a fixed path, a reachable A2A endpoint, idempotent task semantics and readable payment terms. Get this right and you are inside an agent's workflow rather than its reading list.
 
-The three layers are **sequential**, not parallel. Fail the first and the other two are moot. Ace the first and you still have not unlocked the value of the other two.
+The three layers are **sequential**, not parallel. Fail ADO and the other two are moot — an engine that cannot read you cannot cite you, and one that cannot cite you will never route a transaction to you. Ace ADO and you have still not unlocked the value of the other two.
 
 ## Why now
 
@@ -79,7 +79,7 @@ Three reasons, all pointing at the same window.
 
 ## A checklist you can use today
 
-**GEO layer (do these first — lowest cost, most direct return)**
+**ADO layer (do these first — lowest cost, most direct return)**
 
 - [ ] Confirm the body text is in the raw HTML: `curl -s https://your-domain | grep -c "a key sentence"`
 - [ ] Open the homepage with JavaScript disabled in your browser and check whether the content is still there
@@ -87,16 +87,18 @@ Three reasons, all pointing at the same window.
 - [ ] Confirm Cloudflare Bot Fight Mode is off — it will block AI crawlers along with everything else
 - [ ] Every page has a unique title, description and canonical
 - [ ] Submit sitemap.xml to Google Search Console and Bing Webmaster Tools
+- [ ] Publish an `llms.txt`, and make sure `/llms.txt` returns text, not a status-200 HTML page
 
-**ADO layer (once you have a service to offer)**
+**APO layer (entity and evidence)**
 
-- [ ] Publish an A2A-compliant `/.well-known/agent-card.json`
-- [ ] The `url`, `description` and `skills` in the card match actual capabilities
-- [ ] Verify the card parses correctly from CLI or an official client
-- [ ] The card responds with `Content-Type: application/json`
+- [ ] `Organization` JSON-LD with a stable `@id` that never changes
+- [ ] `sameAs` points only at pages that actually exist and are under your control
+- [ ] One canonical name, used identically across the site, llms.txt and every profile
+- [ ] Claims carry dates and numbers, not adjectives — that is what survives being quoted
 
-**APO layer (productisation stage)**
+**ATO layer (only when there is something to transact)**
 
+- [ ] Publish an A2A-compliant `/.well-known/agent-card.json`, and make every `skill` match a capability that exists
 - [ ] Task endpoints are idempotent; repeated submissions cause no side effects
 - [ ] An explicit auth scheme, declared in `securitySchemes`
 - [ ] Failure paths return readable error codes instead of silent timeouts
@@ -110,7 +112,7 @@ Generative engines do not reward keyword density. They reward clear definitions,
 These are separate pipelines. You need the content in the raw HTML, not in the hope that some renderer will eventually get to it.
 
 **Misconception three: focus everything on being discovered and skip being callable.**
-A beautiful Agent Card with no actual capability behind it is just a business card. ADO's value only pays out once APO ships.
+A beautiful Agent Card with no readable site behind it is just a business card. APO's credibility and ATO's value both rest on ADO being real.
 
 ## Next
 

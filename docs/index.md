@@ -29,7 +29,7 @@ features:
     details: Verify that your Agent Card is discoverable, parseable and callable, and confirm the response time and payload format across the whole chain.
   - icon: 🧭
     title: Three-Layer Diagnosis
-    details: GEO (retrieved) → ADO (discovered) → APO (participated). Find out which layer you are stuck on before spending anything.
+    details: ADO (found) → APO (cited) → ATO (closed). Find out which layer you are stuck on before spending anything.
 ---
 
 ## What this site is

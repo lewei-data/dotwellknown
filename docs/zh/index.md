@@ -29,7 +29,7 @@ features:
     details: 验证你的 Agent Card 能否被客户端发现、解析、调用，并确认整条链路的响应时间与格式。
   - icon: 🧭
     title: 三级栈诊断
-    details: GEO（被检索）→ ADO（被发现）→ APO（被参与）。定位你卡在哪一层，再决定投什么资源。
+    details: ADO（找得到）→ APO（被引用）→ ATO（能成交）。定位你卡在哪一层，再决定投什么资源。
 ---
 
 ## 这个站是什么

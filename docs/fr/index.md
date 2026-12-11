@@ -26,7 +26,7 @@ features:
     details: Vérifiez que votre Agent Card est découvrable, analysable et appelable, et mesurez la latence et le format sur toute la chaîne.
   - icon: 🧭
     title: Diagnostic à trois étages
-    details: GEO (trouvé) → ADO (découvert) → APO (intégré). Identifiez l'étage où vous bloquez avant d'investir.
+    details: ADO (trouvé) → APO (cité) → ATO (conclu). Identifiez l'étage où vous bloquez avant d'investir.
 ---
 
 ## Ce qu'est ce site
