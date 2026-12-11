@@ -111,15 +111,38 @@ try {
 console.log('\n[4] 首页标记')
 try {
   const html = (await get('/')).body
-  const title = html.match(/<title>([^<]*)<\/title>/)?.[1]
-  title ? ok(`title：${title}`) : bad('缺少 <title>')
-  /rel="canonical"[^>]*href="([^"]+)"/.test(html)
-    ? ok(`canonical：${html.match(/rel="canonical"[^>]*href="([^"]+)"/)[1]}`)
-    : bad('缺少 canonical')
+  const titleMatch = html.match(/<title>([^<]*)<\/title>/)
+  if (titleMatch) {
+    ok(`title：${titleMatch[1]}`)
+  } else {
+    bad('缺少 <title>')
+  }
+
+  const canonical = html.match(/rel="canonical"[^>]*href="([^"]+)"/)
+  if (canonical) {
+    ok(`canonical：${canonical[1]}`)
+  } else {
+    bad('缺少 canonical')
+  }
+
   const ld = [...html.matchAll(/application\/ld\+json/g)].length
-  ld ? ok(`JSON-LD：${ld} 段`) : bad('缺少 JSON-LD')
-  /hreflang="zh-CN"/.test(html) ? ok('hreflang 中文备用存在') : bad('首页缺少 hreflang')
-  /<html[^>]*lang="en/.test(html) ? ok('<html lang="en…">') : note('未识别到 <html lang>')
+  if (ld > 0) {
+    ok(`JSON-LD：${ld} 段`)
+  } else {
+    bad('缺少 JSON-LD')
+  }
+
+  if (/hreflang="zh-CN"/.test(html)) {
+    ok('hreflang 中文备用存在')
+  } else {
+    bad('首页缺少 hreflang')
+  }
+
+  if (/<html[^>]*lang="en/.test(html)) {
+    ok('<html lang="en…">')
+  } else {
+    note('未识别到 <html lang>')
+  }
 } catch (err) {
   bad(`读取失败：${err.message}`)
 }
@@ -128,9 +151,11 @@ try {
 console.log('\n[5] robots.txt')
 try {
   const robots = (await get('/robots.txt')).body
-  /sitemap:\s*https:\/\/dotwellknown\.io\/sitemap\.xml/i.test(robots)
-    ? ok('Sitemap 指令指向本域 sitemap')
-    : bad('robots.txt 里没有正确的 Sitemap 指令')
+  if (/sitemap:\s*https:\/\/dotwellknown\.io\/sitemap\.xml/i.test(robots)) {
+    ok('Sitemap 指令指向本域 sitemap')
+  } else {
+    bad('robots.txt 里没有正确的 Sitemap 指令')
+  }
   const agents = [...robots.matchAll(/^user-agent:\s*(\S+)/gim)].map((m) => m[1])
   ok(`共 ${agents.length} 条 User-agent 段`)
 } catch (err) {
