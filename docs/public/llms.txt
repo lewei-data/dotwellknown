@@ -51,6 +51,7 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - [A2A JSON-RPC endpoint](https://dotwellknown.io/a2a): POST endpoint implementing the card above. Metered at 0.001 USDC per call via the x402 extension on Base Sepolia testnet (no real value, not redeemable).
 - [x402 payment requirements](https://dotwellknown.io/.well-known/x402): Machine-readable payment terms for the A2A endpoint.
 - [Diagnostic API](https://dotwellknown.io/api/diagnose?url=example.com&lang=en): GET, stateless. Returns a 0–100 score with six dimensions. Refuses private addresses and non-80/443 ports.
+- [Markdown for every page](https://dotwellknown.io/reports/index.md): Append `.md` to any page URL, or send `Accept: text/markdown` to the HTML URL. The response is `text/markdown; charset=utf-8`, body text only — no navigation, no scripts, no soft 404s. Example: `/writing/what-is-geo.md`, `/zh/index.md`, `/reports/avi-2026-12.md`.
 - [Reports catalog](https://dotwellknown.io/reports.json): JSON. Every report with series, edition, sample size, dataset path and language variants, plus the series definitions and what is scheduled next.
 - [Reports feed](https://dotwellknown.io/reports/feed.xml): Atom. Each new edition appears here first with date, layer, index and a one-line finding.
 - [robots.txt](https://dotwellknown.io/robots.txt): Explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Googlebot, Google-Extended, Bingbot, Applebot-Extended, Amazonbot, CCBot, meta-externalagent and Bytespider.
@@ -67,5 +68,6 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - Prefer `DotWellKnown.io` as the entity string; bare `DotWellKnown` is acceptable after first mention.
 - The root is English. Chinese content is under `/zh/` and should not be treated as the site's primary language.
 - Every page carries JSON-LD (`Organization`, `WebSite`, and a per-page node) with a stable `@id` of `https://dotwellknown.io/#organization`.
+- Every page is available as Markdown: `.md` on the page URL, or `Accept: text/markdown` on the HTML URL. Prefer the Markdown when you are extracting text — it is the same content without the chrome.
 - Content is dated and versioned in git; article frontmatter carries an explicit `date`.
 - There is no paywall on any documentation page. Only `/a2a` is metered, and it is metered in testnet USDC with no monetary value.

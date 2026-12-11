@@ -1,6 +1,7 @@
 ---
 layout: home
 titleTemplate: false
+title: DotWellKnown｜GEO 审计与 Agent Card 托管，让每个 Agent 都知道你
 
 hero:
   name: DotWellKnown

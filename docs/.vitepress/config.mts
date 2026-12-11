@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { join, resolve } from 'node:path'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const SITE = 'https://dotwellknown.io'
@@ -8,6 +9,78 @@ const BRAND = 'DotWellKnown'
 
 /** 仓库根：docs/.vitepress/config.mts 往上两级 */
 const ROOT = fileURLToPath(new URL('../..', import.meta.url))
+
+/**
+ * 三份可选配置，缺失或写坏都不该让构建失败：
+ *   identity.json      站外实体锚点（sameAs），补一条就多一句"这个页面也是我"
+ *   verification.json  各站长平台的验证串，粘进去即生效，不用改 TS
+ *   lastmod.json       scripts/lastmod.mjs 生成的每页真实最后提交时间
+ */
+function readJsonConfig<T extends Record<string, any>>(name: string, fallback: T): T {
+  try {
+    const raw = readFileSync(fileURLToPath(new URL(`./${name}`, import.meta.url)), 'utf8')
+    return { ...fallback, ...JSON.parse(raw) }
+  } catch {
+    return fallback
+  }
+}
+
+const IDENTITY = readJsonConfig('identity.json', { sameAs: [] as string[] })
+const VERIFICATION = readJsonConfig('verification.json', {
+  google: '',
+  bing: '',
+  baidu: '',
+  sogou: '',
+  so: '',
+  toutiao: ''
+})
+const LASTMOD = readJsonConfig<Record<string, string>>('lastmod.json', {})
+
+/** sitemap 的 url（'' / 'about' / 'zh/'）→ docs 下的 md 文件路径 */
+function mdFileFor(url: string): string {
+  const p = url.replace(/^\//, '')
+  if (!p) return 'docs/index.md'
+  if (p.endsWith('/')) return `docs/${p}index.md`
+  return `docs/${p}.md`
+}
+
+/**
+ * 把每页的源 Markdown 复制进产物目录，路径与页面 URL 对齐：
+ *   docs/writing/what-is-geo.md      → dist/writing/what-is-geo.md
+ *   docs/zh/index.md                 → dist/zh/index.md
+ * Worker 在 `Accept: text/markdown` 时直接发这份文件，不再让爬虫去剥 HTML。
+ * frontmatter 去掉：那是构建元数据，不是正文；正文本身第一行就是 H1。
+ */
+async function emitMarkdown(outDir: string): Promise<void> {
+  const SKIP_AT_ROOT = new Set(['.vitepress', 'public', 'node_modules'])
+
+  const walk = async (dir: string, rel = ''): Promise<number> => {
+    let written = 0
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      if (!rel && SKIP_AT_ROOT.has(entry.name)) continue
+      if (entry.isDirectory()) {
+        written += await walk(join(dir, entry.name), `${rel}${entry.name}/`)
+        continue
+      }
+      if (!entry.name.endsWith('.md')) continue
+      const raw = await readFile(join(dir, entry.name), 'utf8')
+      const frontMatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*\r?\n?/)
+      const title = frontMatter?.[1].match(/^title:\s*(.+)$/m)?.[1]?.trim().replace(/^["']|["']$/g, '')
+      const body = raw.replace(/^---\r?\n[\s\S]*?\r?\n---[ \t]*\r?\n?/, '').trimStart()
+      // 首页这类用 hero 布局的页面，正文里没有 H1；给爬虫补一行标题，
+      // 否则第一行就是「## What this site is」，机器不知道这一页是谁
+      const content = body.startsWith('# ') || !title ? body : `# ${title}\n\n${body}`
+      const target = join(outDir, rel, entry.name)
+      await mkdir(dirname(target), { recursive: true })
+      await writeFile(target, content)
+      written++
+    }
+    return written
+  }
+
+  const count = await walk(resolve(ROOT, 'docs'))
+  console.log(`  markdown copies: ${count}`)
+}
 
 /** 每个语言版本的公共主题标签 */
 interface LocaleLabels {
@@ -251,7 +324,9 @@ const SCHEMA_ORG = {
     contentUrl: `${SITE}/favicon.svg`
   },
   email: 'hello@dotwellknown.io',
-  sameAs: ['https://github.com/lewei-data/dotwellknown'],
+  sameAs: IDENTITY.sameAs.length
+    ? IDENTITY.sameAs
+    : ['https://github.com/lewei-data/dotwellknown'],
   description:
     'Agent discoverability audit and Agent Card hosting. DotWellKnown.io checks whether AI retrieval pipelines can actually read a site, and publishes a conformant A2A Agent Card at /.well-known/agent-card.json.',
   knowsAbout: [
@@ -325,7 +400,18 @@ export default defineConfig({
   metaChunk: true,
 
   sitemap: {
-    hostname: SITE
+    hostname: SITE,
+    /**
+     * lastmod 用每页真实提交时间，而不是构建时刻。
+     * 为什么：CI 多为浅克隆，git 时间会全部等于当次提交，一次部署 43 条全变，
+     * 检索管线见一次就不再信这个字段。真实时间来自 scripts/lastmod.mjs。
+     */
+    transformItems(items) {
+      return items.map((item) => {
+        const t = LASTMOD[mdFileFor(item.url)]
+        return t ? { ...item, lastmod: t } : item
+      })
+    }
   },
 
   head: [
@@ -336,7 +422,18 @@ export default defineConfig({
     ['meta', { property: 'og:site_name', content: BRAND }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'theme-color', content: '#0a0a0a' }],
-    ['link', { rel: 'alternate', type: 'application/json', href: '/.well-known/agent-card.json' }]
+    ['link', { rel: 'alternate', type: 'application/json', href: '/.well-known/agent-card.json' }],
+    /* 站长平台验证：verification.json 里填了哪个就注入哪个，空值不输出 */
+    ...(([
+      ['google', 'google-site-verification'],
+      ['bing', 'msvalidate.01'],
+      ['baidu', 'baidu-site-verification'],
+      ['sogou', 'sogou_site_verification'],
+      ['so', '360-site-verification'],
+      ['toutiao', 'toutiao_site_verification']
+    ] as const)
+      .filter(([key]) => VERIFICATION[key])
+      .map(([key, name]) => ['meta', { name, content: VERIFICATION[key] }]) as any)
   ],
 
   transformHead({ pageData, title, description }) {
@@ -658,6 +755,8 @@ export default defineConfig({
    * 目录变了忘了改这两个文件这件事，从此不会发生——它是构建产物。
    */
   async buildEnd(siteConfig) {
+    await emitMarkdown(siteConfig.outDir)
+
     const catalog = JSON.parse(await readFile(resolve(ROOT, 'data/reports/catalog.json'), 'utf8'))
     const esc = (s: string) =>
       String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')

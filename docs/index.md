@@ -1,6 +1,7 @@
 ---
 layout: home
 titleTemplate: false
+title: DotWellKnown — GEO audit and Agent Card hosting for AI agents
 
 hero:
   name: DotWellKnown

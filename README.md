@@ -142,6 +142,25 @@ date: 2026-12-09
 | `/reports/avi-2026-12` | 指数报告第一版，旧 `/report` 由 Worker 301 到此 |
 | `/reports.json` | 报告目录，构建时从 `data/reports/catalog.json` 生成 |
 | `/reports/feed.xml` | Atom 订阅源，同上，构建产物 |
+| `/writing/what-is-geo.md` | 任何页面的 Markdown 版本，构建时从源文件复制 |
+| 任意 HTML URL + `Accept: text/markdown` | Worker 直接回 Markdown，不回 HTML |
+
+## 内容协商：给爬虫的 Markdown
+
+页面默认是 HTML（22–35 KB，带导航、目录、脚本）。同一页的 Markdown 通常只有几 KB：
+
+```bash
+curl -H "Accept: text/markdown" https://dotwellknown.io/reports/avi-2026-12
+curl https://dotwellknown.io/reports/avi-2026-12.md
+# 两条都返回 text/markdown; charset=utf-8
+```
+
+实现分两半，都在构建与 Worker 里，不靠 CDN：
+
+- `config.mts` 的 `emitMarkdown()` 把 `docs/**/*.md` 去掉 frontmatter 后按 URL 路径写进 `dist/`；正文没有 H1 的（首页这种 hero 布局）用 frontmatter 的 `title` 补一行。
+- `src/index.ts` 的 `acceptsMarkdown()` / `serveMarkdown()`：只在 GET/HEAD、且 `Accept` 里 `text/markdown` 的权重不低于 `text/html` 时生效；找不到对应 `.md` 就原样回落 HTML。响应带 `Vary: Accept` 与 `x-content-negotiated: markdown`。
+
+注意：Markdown 响应是 `cache-control: no-store`，避免边缘缓存把 Markdown 发给浏览器；`.md` 文件本身照常走静态资源缓存。
 
 ## 结构化数据（JSON-LD）
 

@@ -12,6 +12,62 @@
 
 import { diagnose, normalizeTarget } from './diagnose.mjs'
 
+/**
+ * 内容协商：`Accept: text/markdown` 直接拿 Markdown，不拿 HTML。
+ *
+ * 为什么值得单独做一层：一个不执行 JS 的检索管线拿到 33 KB 的 HTML，
+ * 要先剥导航、目录、脚本，才能碰到正文；同一页的 Markdown 通常只有几 KB，
+ * 没有噪声，也没有标签边界问题。这不是「优化排名」，是少一步解析。
+ *
+ * 规则只有三条：只在 GET/HEAD 上生效；只认 Accept 里明确写了 text/markdown
+ * 且不比 text/html 更不想要的情况；找不到对应 .md 就原样回落 HTML。
+ */
+function acceptsMarkdown(accept: string | null): boolean {
+  if (!accept) return false
+  const q = (type: string): number => {
+    for (const part of accept.split(',')) {
+      const [rawType, ...params] = part.trim().split(';')
+      if (rawType.trim().toLowerCase() !== type) continue
+      let weight = 1
+      for (const p of params) {
+        const [k, v] = p.split('=').map((s) => s.trim())
+        if (k.toLowerCase() === 'q') weight = Number(v)
+      }
+      return Number.isFinite(weight) ? weight : 1
+    }
+    return 0
+  }
+  const md = q('text/markdown')
+  if (md <= 0) return false
+  return md >= q('text/html')
+}
+
+/** `/a/b` → `/a/b.md`；`/a/` 与 `/a` 都先试 `/a/index.md`，再试 `/a.md` */
+function markdownCandidates(pathname: string): string[] {
+  if (pathname.endsWith('/')) return [`${pathname}index.md`]
+  const last = pathname.slice(pathname.lastIndexOf('/') + 1)
+  if (last.includes('.')) return []
+  return [`${pathname}/index.md`, `${pathname}.md`]
+}
+
+async function serveMarkdown(request: Request, env: Env, url: URL): Promise<Response | null> {
+  for (const candidate of markdownCandidates(url.pathname)) {
+    const probe = new URL(candidate, url)
+    const res = await env.ASSETS.fetch(new Request(probe.toString(), request))
+    if (!res.ok) continue
+    return new Response(res.body, {
+      status: 200,
+      headers: {
+        'content-type': 'text/markdown; charset=utf-8',
+        'vary': 'Accept',
+        'cache-control': 'no-store',
+        'x-content-negotiated': 'markdown'
+      }
+    })
+  }
+  return null
+}
+
 interface D1Result {
   success: boolean;
   meta?: { changes?: number };
@@ -107,6 +163,14 @@ export default {
       }
       if (url.pathname === '/zh/report' || url.pathname === '/zh/report/') {
         return Response.redirect(`${url.origin}/zh/reports/avi-2026-12`, 301);
+      }
+      // 机器优先：请求头要 Markdown 就发 Markdown，不要就照旧发 HTML
+      if (
+        (request.method === 'GET' || request.method === 'HEAD') &&
+        acceptsMarkdown(request.headers.get('Accept'))
+      ) {
+        const md = await serveMarkdown(request, env, url);
+        if (md) return md;
       }
     } catch (err) {
       return json(

@@ -7,8 +7,10 @@
   "homepage": "https://dotwellknown.io",
   "scripts": {
     "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:build": "node scripts/lastmod.mjs && vitepress build docs",
     "docs:preview": "vitepress preview docs",
+    "deploy": "npm run docs:build && npx wrangler deploy",
+    "crawl-check": "node scripts/crawl-check.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "verify:schema": "node scripts/verify-schema.mjs",
     "serve:diagnose": "node src/server.mjs",
