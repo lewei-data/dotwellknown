@@ -90,11 +90,14 @@ npm run docs:preview    # 预览构建产物
 ├── scripts/
 │   ├── indexnow.mjs              # 主动推送
 │   ├── verify-schema.mjs         # JSON-LD / llms.txt 校验
+│   ├── verify-mcp.mjs            # MCP 协议与工具校验
 │   └── benchmark/collect.mjs     # 基准采集与计分
 ├── src/
-│   ├── index.ts                  # Cloudflare Worker 入口（A2A + 诊断）
+│   ├── index.ts                  # Cloudflare Worker 入口（MCP + A2A + 诊断）
+│   ├── mcp.mjs                   # MCP Streamable HTTP 端点与工具
 │   ├── diagnose.mjs              # 诊断核心，Worker 与 Node 共用
 │   └── server.mjs                # 31.208 兜底服务
+├── server.json                   # MCP 官方 Registry 的发布清单
 ├── package.json
 └── README.md
 ```
@@ -138,6 +141,7 @@ date: 2026-12-09
 | `/agent-card` | 卡片的人类可读说明页 |
 | `/diagnostic` | 诊断页，中英各一份（`/zh/diagnostic`） |
 | `/api/diagnose` | 诊断接口，`GET ?url=&lang=zh\|en` |
+| `/mcp` | MCP Streamable HTTP 端点，工具：`diagnose_site` / `get_agent_card` |
 | `/reports/` | 报告中心（多报告入口），中英各一份（`/zh/reports/`） |
 | `/reports/avi-2026-12` | 指数报告第一版，旧 `/report` 由 Worker 301 到此 |
 | `/reports.json` | 报告目录，构建时从 `data/reports/catalog.json` 生成 |
@@ -253,6 +257,53 @@ Restart=always
 [Install]
 WantedBy=multi-user.target
 ```
+
+## MCP 端点
+
+`POST /mcp` 是一个远程 MCP server（Streamable HTTP），Claude、ChatGPT、Cursor、MCP Inspector 这类客户端可以直接连。只读、无鉴权、无 session；工具背后的判定逻辑和 `/api/diagnose` 是同一份 `src/diagnose.mjs`，两个入口不会给出两套结论。
+
+| 工具 | 作用 |
+| --- | --- |
+| `diagnose_site` | 输入 `url`（可选 `lang=zh\|en`），返回 0–100 分、等级、六个维度、证据和修复顺序 |
+| `get_agent_card` | 返回本站 `/.well-known/agent-card.json`，作为 A2A 服务契约的可用样例 |
+
+协议层同时兼容两代 MCP：`initialize` 握手（2025-11-25 及更早）和 `_meta` 无状态请求（2026-07-28）。`server/discover`、`tools/list`、`tools/call` 都已实现；`GET` / `DELETE` 返回 405，因为没有 SSE 流和 session 可终止。CORS 只回显白名单内的 Origin（本站、主流 MCP 客户端、localhost），其余 403。
+
+本地验证：
+
+```bash
+npm run verify:mcp             # 协议 + Agent Card，不发真实网络请求
+npm run verify:mcp -- --live   # 再跑一次真实的 example.com 诊断
+```
+
+线上冒烟：
+
+```bash
+curl -s https://dotwellknown.io/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | jq '.result.tools[].name'
+```
+
+### 发布到 MCP 官方 Registry
+
+`server.json` 已按官方 schema 写好，命名空间用 `io.dotwellknown/diagnose`。这是 remote-only server，不需要 npm 包，也不需要 `packages` 字段：
+
+```bash
+# 1. 装 CLI（macOS 用 brew；Windows 从官方 registry 的 Releases 页下载 mcp-publisher_windows_*.tar.gz）
+brew install mcp-publisher
+
+# 2. 生成 Ed25519 密钥和 DNS TXT 记录（需要 OpenSSL 3）
+openssl genpkey -algorithm Ed25519 -out key.pem
+openssl pkey -in key.pem -pubout -outform DER | tail -c 32 | base64
+# 把 v=MCPv1; k=ed25519; p=<上面的 base64> 加到 dotwellknown.io 的 apex TXT
+
+# 3. 登录并发布
+mcp-publisher login dns --domain dotwellknown.io --private-key "$(openssl pkey -in key.pem -noout -text | grep -A3 'priv:' | tail -n +2 | tr -d ' :\n')"
+mcp-publisher validate
+mcp-publisher publish
+```
+
+发布后，官方 Registry 的 `https://registry.modelcontextprotocol.io/v0/servers?search=io.dotwellknown` 会出现这条记录；GitHub MCP Registry、PulseMCP 等下游目录会从它同步。`key.pem` 是私钥，不要提交到仓库。
 
 ## 报告订阅（登记接口）
 

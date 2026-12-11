@@ -50,6 +50,7 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - [Agent Card](https://dotwellknown.io/.well-known/agent-card.json): A2A service contract, JSON. One skill, `geo_readiness_check`.
 - [A2A JSON-RPC endpoint](https://dotwellknown.io/a2a): POST endpoint implementing the card above. Metered at 0.001 USDC per call via the x402 extension on Base Sepolia testnet (no real value, not redeemable).
 - [x402 payment requirements](https://dotwellknown.io/.well-known/x402): Machine-readable payment terms for the A2A endpoint.
+- [MCP endpoint](https://dotwellknown.io/mcp): Streamable HTTP, JSON-RPC. Two tools — `diagnose_site` (score a URL on six dimensions) and `get_agent_card` (return the A2A service contract). Read-only, stateless, no auth.
 - [Diagnostic API](https://dotwellknown.io/api/diagnose?url=example.com&lang=en): GET, stateless. Returns a 0–100 score with six dimensions. Refuses private addresses and non-80/443 ports.
 - [Markdown for every page](https://dotwellknown.io/reports/index.md): Append `.md` to any page URL, or send `Accept: text/markdown` to the HTML URL. The response is `text/markdown; charset=utf-8`, body text only — no navigation, no scripts, no soft 404s. Example: `/writing/what-is-geo.md`, `/zh/index.md`, `/reports/avi-2026-12.md`.
 - [Reports catalog](https://dotwellknown.io/reports.json): JSON. Every report with series, edition, sample size, dataset path and language variants, plus the series definitions and what is scheduled next.

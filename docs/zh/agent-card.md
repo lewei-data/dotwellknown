@@ -98,3 +98,5 @@ VitePress 构建时会把 `public/` 下的内容原样复制到输出目录，�
 `skills` 先留空数组也没关系。**先有身份，再有能力。**
 
 更详细的字段说明在[《Agent Card 是什么》](/zh/writing/agent-card)。
+
+同一张卡也挂在 MCP 端点上：`POST /mcp` 的 `get_agent_card` 工具。MCP 客户端不用再单独抓一次。

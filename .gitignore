@@ -29,6 +29,7 @@ Thumbs.db
 
 # secrets — 测试钱包私钥等，永不入库
 .secrets/
+key.pem
 
 # cloudflare
 .wrangler/

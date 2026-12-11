@@ -98,3 +98,5 @@ Shortest path:
 Leaving `skills` as an empty array is fine. **Identity first, capability second.**
 
 For the detailed field-by-field explanation, read [What is an Agent Card](/writing/agent-card).
+
+The same card is also exposed as an MCP tool: `get_agent_card` on `POST /mcp`. An MCP client can read it without a separate fetch.

@@ -7,6 +7,7 @@
   "compatibility_date": "2026-12-07",
 
   // 静态资源照旧由 VitePress 产物提供，src/index.ts 只接管动态路由：
+  //   POST /mcp                MCP Streamable HTTP 端点（diagnose_site / get_agent_card）
   //   POST /a2a                A2A JSON-RPC 端点（x402 付费墙）
   //   GET  /.well-known/x402   x402 支付要求发现
   //   GET  /api/diagnose       一次性就绪度诊断

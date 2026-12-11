@@ -1,16 +1,21 @@
 /**
  * DotWellKnown — Cloudflare Worker 入口
  *
- * 静态站（VitePress）照旧由 ASSETS 提供。本文件只接管两条动态路由：
+ * 静态站（VitePress）照旧由 ASSETS 提供。本文件接管以下动态路由：
  *
+ *   POST /mcp                MCP Streamable HTTP 端点（diagnose_site / get_agent_card）
  *   POST /a2a                A2A JSON-RPC 端点，x402 付费墙
  *   GET  /.well-known/x402   x402 支付要求发现
+ *   GET  /api/diagnose       一次性就绪度诊断
+ *   POST /api/subscribe      定期报告登记
+ *   GET  /api/unsubscribe    退订
  *
  * 网络固定为 base-sepolia（测试网 USDC，无真实价值，不可兑换）。
  * 验证与结算交给外部 facilitator，Worker 自身不接触链、不持有私钥。
  */
 
 import { diagnose, normalizeTarget } from './diagnose.mjs'
+import { handleMcp } from './mcp.mjs'
 
 /**
  * 内容协商：`Accept: text/markdown` 直接拿 Markdown，不拿 HTML。
@@ -141,6 +146,9 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     try {
+      if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
+        return await handleMcp(request, env);
+      }
       if (url.pathname === '/a2a' || url.pathname === '/a2a/') {
         return await handleA2A(request, env);
       }

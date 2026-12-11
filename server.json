@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.dotwellknown/diagnose",
+  "title": "DotWellKnown GEO Diagnose",
+  "description": "Audit whether a public site is readable by AI crawlers and callable by A2A agents.",
+  "version": "1.0.0",
+  "websiteUrl": "https://dotwellknown.io/diagnostic",
+  "repository": {
+    "url": "https://github.com/lewei-data/dotwellknown",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://dotwellknown.io/mcp"
+    }
+  ]
+}

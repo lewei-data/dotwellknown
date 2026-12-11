@@ -13,6 +13,7 @@
     "crawl-check": "node scripts/crawl-check.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "verify:schema": "node scripts/verify-schema.mjs",
+    "verify:mcp": "node scripts/verify-mcp.mjs",
     "serve:diagnose": "node src/server.mjs",
     "benchmark": "node scripts/benchmark/collect.mjs",
     "readiness": "node scripts/benchmark/readiness.mjs"
