@@ -18,7 +18,14 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
 
-    // 关键项：没有它，请求不存在的路径会返回空 404，
+    // 关键项 1：默认行为是「命中静态文件就直接返回、Worker 根本不运行」。
+    // 那样 Accept: text/markdown 这套内容协商永远没机会执行——请求 /about
+    // 会拿到 HTML，而 Worker 里那段代码一次都不会跑。所以必须把请求先交给
+    // Worker，再由它决定发 Markdown 还是回落 ASSETS。代价是每个请求多一次
+    // Worker 调用（免费额度 10 万次/天，本站量级远低于此）。
+    "run_worker_first": true,
+
+    // 关键项 2：没有它，请求不存在的路径会返回空 404，
     // 站点自带的 404.html 永远不会被用上。
     "not_found_handling": "404-page"
   },
