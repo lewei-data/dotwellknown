@@ -13,6 +13,12 @@ What goes here is the practical part: definitions, mechanisms, checklists, measu
 
 The definition of GEO, three ways it differs from SEO, and one commonly overlooked technical fact: mainstream AI crawlers do not execute JavaScript. Ends with a checklist you can work through, split by ADO, APO and ATO.
 
+## On measurement
+
+**2026-12-13 · [GA4's Generative AI Report Is a Citation Counter](/writing/ga4-generative-ai-report)**
+
+What the new `Generative AI` report actually counts, the seven things it cannot tell you, three ways to get its arithmetic wrong, and how to wire it into a citation index. Includes the first public benchmark across 143 sites and a runnable Search Analytics API call.
+
 ## On identity
 
 **2026-12-09 · [What is an Agent Card](/writing/agent-card)**

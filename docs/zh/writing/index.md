@@ -13,6 +13,12 @@ description: 关于 GEO、Agent Card、A2A 协议与 Agent 可发现性的技术
 
 GEO 的定义、与 SEO 的三个分野、以及一个常被忽略的技术事实：主流 AI 爬虫不执行 JavaScript。文末给出一份可以直接照着做的检查清单，按 ADO、APO、ATO 三层分开。
 
+## 关于度量
+
+**2026-12-13 · [GA4 生成式 AI 报告是引用计数器](/zh/writing/ga4-generative-ai-report)**
+
+GA4 新增的这份报告到底在数什么、七件它答不了的事、三种算错的方式，以及怎么把它接进一套引用指数。附 143 站的公开基准，和一段可以直接跑的 Search Analytics API 调用。
+
 ## 关于身份
 
 **2026-12-09 · [Agent Card 是什么](/zh/writing/agent-card)**

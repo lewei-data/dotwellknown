@@ -270,6 +270,7 @@ const PAGE_ALT: Record<string, Record<string, string>> = {
   'writing/acp': { en: '/writing/acp', 'zh-CN': '/zh/writing/acp' },
   'writing/agent-payment-stack': { en: '/writing/agent-payment-stack', 'zh-CN': '/zh/writing/agent-payment-stack' },
   'writing/agent-payment-security-report': { en: '/writing/agent-payment-security-report', 'zh-CN': '/zh/writing/agent-payment-security-report' },
+  'writing/ga4-generative-ai-report': { en: '/writing/ga4-generative-ai-report', 'zh-CN': '/zh/writing/ga4-generative-ai-report' },
   'agent-card': { en: '/agent-card', 'zh-CN': '/zh/agent-card' },
   about: { en: '/about', 'zh-CN': '/zh/about' },
   'a2a-channel': { en: '/a2a-channel', 'zh-CN': '/zh/a2a-channel' },
@@ -567,7 +568,8 @@ export default defineConfig({
                 { text: 'What is AP2', link: '/writing/ap2' },
                 { text: 'What is ACP', link: '/writing/acp' },
                 { text: 'The agent payment stack', link: '/writing/agent-payment-stack' },
-                { text: 'Agent payments and security', link: '/writing/agent-payment-security-report' }
+                { text: 'Agent payments and security', link: '/writing/agent-payment-security-report' },
+                { text: 'GA4 generative AI report', link: '/writing/ga4-generative-ai-report' }
               ]
             }
           ]
@@ -605,7 +607,8 @@ export default defineConfig({
                 { text: 'AP2 是什么', link: '/zh/writing/ap2' },
                 { text: 'ACP 是什么', link: '/zh/writing/acp' },
                 { text: '智能体支付栈', link: '/zh/writing/agent-payment-stack' },
-                { text: '智能体支付与安全', link: '/zh/writing/agent-payment-security-report' }
+                { text: '智能体支付与安全', link: '/zh/writing/agent-payment-security-report' },
+                { text: 'GA4 生成式 AI 报告', link: '/zh/writing/ga4-generative-ai-report' }
               ]
             }
           ]
