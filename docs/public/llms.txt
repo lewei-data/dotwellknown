@@ -30,6 +30,7 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - [Agent payments and security, in practice](https://dotwellknown.io/writing/agent-payment-security-report): A dated research report on deployed agent payments in China and abroad: volumes and how they are overstated, the two control models, Chinese and Western rules, threat evidence, loss estimates, liability gaps and a 90-day action list.
 - [GA4's Generative AI Report Is a Citation Counter](https://dotwellknown.io/writing/ga4-generative-ai-report): What GA4's Generative AI report counts (linked citations from AI Overviews and AI Mode, by page, country and device, from 18 May 2026), the seven limits, three arithmetic errors, a runnable Search Analytics API call, and the 143-site benchmark.
 - [BM25: The Formula That Still Runs Search](https://dotwellknown.io/writing/bm25-lexical-search): BM25 turns term rarity, term-frequency saturation and document length into one score. Thirty-two years after TREC-3 it is still the default first stage of search and RAG. How the formula works, which parameters matter, and where the engineering wins really are.
+- [What Is a Rank Model? Three Taxonomies, One Funnel, and a Ceiling](https://dotwellknown.io/writing/what-is-a-rank-model): Rank model names at least five different things. Sorting them along three axes — learning signal, architecture and position in the funnel — explains why a bigger model can lose to a smaller one, why recall sets the ceiling, and where LLM rerankers pay off.
 
 ## 中文页面
 
@@ -48,6 +49,7 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - [GA4 生成式 AI 报告是引用计数器](https://dotwellknown.io/zh/writing/ga4-generative-ai-report): GA4 这份报告在数什么（AI Overviews 与 AI Mode 的带链接引用，按页面、国家、设备，自 2026-05-18 起）、七条限制、三种算错的方式、可直接运行的 Search Analytics API 调用，以及 143 站基准。
 - [关于](https://dotwellknown.io/zh/about): 谁在做、为什么做、技术栈。
 - [BM25：一个公式，活了三十二年](https://dotwellknown.io/zh/writing/bm25-lexical-search): BM25 把词项稀有度、词频饱和与文档长度三件事乘成一个分数。TREC-3 过去三十二年，它仍是搜索与 RAG 的默认第一级。公式怎么读、参数值不值调、工程上的胜负手到底在哪。
+- [排序模型：三套分类法，一个漏斗，一条天花板](https://dotwellknown.io/zh/writing/what-is-a-rank-model): 「排序模型」至少指名五样不同的东西。沿学习信号、架构、漏斗位置三条正交轴拆开，才能解释为什么更大的模型会输给更小的、为什么召回决定天花板、LLM 重排的钱花在哪。
 
 ## Machine endpoints
 

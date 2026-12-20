@@ -272,6 +272,7 @@ const PAGE_ALT: Record<string, Record<string, string>> = {
   'writing/agent-payment-security-report': { en: '/writing/agent-payment-security-report', 'zh-CN': '/zh/writing/agent-payment-security-report' },
   'writing/ga4-generative-ai-report': { en: '/writing/ga4-generative-ai-report', 'zh-CN': '/zh/writing/ga4-generative-ai-report' },
   'writing/bm25-lexical-search': { en: '/writing/bm25-lexical-search', 'zh-CN': '/zh/writing/bm25-lexical-search' },
+  'writing/what-is-a-rank-model': { en: '/writing/what-is-a-rank-model', 'zh-CN': '/zh/writing/what-is-a-rank-model' },
   'agent-card': { en: '/agent-card', 'zh-CN': '/zh/agent-card' },
   about: { en: '/about', 'zh-CN': '/zh/about' },
   'a2a-channel': { en: '/a2a-channel', 'zh-CN': '/zh/a2a-channel' },
@@ -571,7 +572,8 @@ export default defineConfig({
                 { text: 'The agent payment stack', link: '/writing/agent-payment-stack' },
                 { text: 'Agent payments and security', link: '/writing/agent-payment-security-report' },
                 { text: 'GA4 generative AI report', link: '/writing/ga4-generative-ai-report' },
-                { text: 'BM25: The Formula That Still Runs Search', link: '/writing/bm25-lexical-search' }
+                { text: 'BM25: The Formula That Still Runs Search', link: '/writing/bm25-lexical-search' },
+                { text: 'What Is a Rank Model? Three Taxonomies, One Funnel, and a Ceiling', link: '/writing/what-is-a-rank-model' }
               ]
             }
           ]
@@ -611,7 +613,8 @@ export default defineConfig({
                 { text: '智能体支付栈', link: '/zh/writing/agent-payment-stack' },
                 { text: '智能体支付与安全', link: '/zh/writing/agent-payment-security-report' },
                 { text: 'GA4 生成式 AI 报告', link: '/zh/writing/ga4-generative-ai-report' },
-                { text: 'BM25：一个公式，活了三十二年', link: '/zh/writing/bm25-lexical-search' }
+                { text: 'BM25：一个公式，活了三十二年', link: '/zh/writing/bm25-lexical-search' },
+                { text: '排序模型：三套分类法，一个漏斗，一条天花板', link: '/zh/writing/what-is-a-rank-model' }
               ]
             }
           ]
