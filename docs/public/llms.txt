@@ -31,6 +31,7 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - [GA4's Generative AI Report Is a Citation Counter](https://dotwellknown.io/writing/ga4-generative-ai-report): What GA4's Generative AI report counts (linked citations from AI Overviews and AI Mode, by page, country and device, from 18 May 2026), the seven limits, three arithmetic errors, a runnable Search Analytics API call, and the 143-site benchmark.
 - [BM25: The Formula That Still Runs Search](https://dotwellknown.io/writing/bm25-lexical-search): BM25 turns term rarity, term-frequency saturation and document length into one score. Thirty-two years after TREC-3 it is still the default first stage of search and RAG. How the formula works, which parameters matter, and where the engineering wins really are.
 - [What Is a Rank Model? Three Taxonomies, One Funnel, and a Ceiling](https://dotwellknown.io/writing/what-is-a-rank-model): Rank model names at least five different things. Sorting them along three axes — learning signal, architecture and position in the funnel — explains why a bigger model can lose to a smaller one, why recall sets the ceiling, and where LLM rerankers pay off.
+- [Rerank: The Silent 512-Token Wall](https://dotwellknown.io/writing/rerank-512-token-wall): A reranker is the one place where query and document meet at token level — and the one place where a truncation warning never appears. Why cross-encoders cut your passages at 512 tokens, three ways to get around it, and the three failure modes of LLM listwise reranking.
 
 ## 中文页面
 
@@ -50,6 +51,7 @@ Language structure: the root is English. Simplified Chinese lives under `/zh/`. 
 - [关于](https://dotwellknown.io/zh/about): 谁在做、为什么做、技术栈。
 - [BM25：一个公式，活了三十二年](https://dotwellknown.io/zh/writing/bm25-lexical-search): BM25 把词项稀有度、词频饱和与文档长度三件事乘成一个分数。TREC-3 过去三十二年，它仍是搜索与 RAG 的默认第一级。公式怎么读、参数值不值调、工程上的胜负手到底在哪。
 - [排序模型：三套分类法，一个漏斗，一条天花板](https://dotwellknown.io/zh/writing/what-is-a-rank-model): 「排序模型」至少指名五样不同的东西。沿学习信号、架构、漏斗位置三条正交轴拆开，才能解释为什么更大的模型会输给更小的、为什么召回决定天花板、LLM 重排的钱花在哪。
+- [Rerank：那道静默的 512 token 墙](https://dotwellknown.io/zh/writing/rerank-512-token-wall): 重排是查询和文档唯一在 token 级见面的环节，也是唯一一个截断告警永远不会出现的环节。为什么 cross-encoder 会在 512 token 处悄悄削掉你的段落，三种绕法，以及 LLM 列表重排的三个新病。
 
 ## Machine endpoints
 
