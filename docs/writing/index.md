@@ -9,17 +9,17 @@ What goes here is the practical part: definitions, mechanisms, checklists, measu
 
 ## On retrieval and ranking
 
-**2026-12-20 · [Rerank: The Silent 512-Token Wall](/writing/rerank-512-token-wall)**
+**2026-12-20 · [BM25: The Formula That Still Runs Search](/writing/bm25-lexical-search)**
 
-A reranker is the one place where query and document meet at token level — and the one place where a truncation warning never appears. Why cross-encoders cut your passages at 512 tokens, three ways to get around it, and the three failure modes of LLM listwise reranking.
+BM25 turns term rarity, term-frequency saturation and document length into one score. Thirty-two years after TREC-3 it is still the default first stage of search and RAG. How the formula works, which parameters matter, and where the engineering wins really are.
 
 **2026-12-20 · [What Is a Rank Model? Three Taxonomies, One Funnel, and a Ceiling](/writing/what-is-a-rank-model)**
 
 Rank model names at least five different things. Sorting them along three axes — learning signal, architecture and position in the funnel — explains why a bigger model can lose to a smaller one, why recall sets the ceiling, and where LLM rerankers pay off.
 
-**2026-12-20 · [BM25: The Formula That Still Runs Search](/writing/bm25-lexical-search)**
+**2026-12-20 · [Rerank: The Silent 512-Token Wall](/writing/rerank-512-token-wall)**
 
-BM25 turns term rarity, term-frequency saturation and document length into one score. Thirty-two years after TREC-3 it is still the default first stage of search and RAG. How the formula works, which parameters matter, and where the engineering wins really are.
+A reranker is the one place where query and document meet at token level — and the one place where a truncation warning never appears. Why cross-encoders cut your passages at 512 tokens, three ways to get around it, and the three failure modes of LLM listwise reranking.
 
 ## On the three layers of visibility
 
