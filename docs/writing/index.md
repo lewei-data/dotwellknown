@@ -7,6 +7,12 @@ description: Technical writing on GEO, Agent Cards, the A2A protocol and agent d
 
 What goes here is the practical part: definitions, mechanisms, checklists, measured data. Each piece is written to read as a fact a machine can cite directly, not as prose a reader has to distil.
 
+## On retrieval and ranking
+
+**2026-12-20 · [BM25: The Formula That Still Runs Search](/writing/bm25-lexical-search)**
+
+BM25 turns term rarity, term-frequency saturation and document length into one score. Thirty-two years after TREC-3 it is still the default first stage of search and RAG. How the formula works, which parameters matter, and where the engineering wins really are.
+
 ## On the three layers of visibility
 
 **2026-12-09 · [What is GEO](/writing/what-is-geo)**
