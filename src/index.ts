@@ -9,6 +9,7 @@
  *   GET  /api/diagnose       一次性就绪度诊断
  *   POST /api/subscribe      定期报告登记
  *   GET  /api/unsubscribe    退订
+ *   /agent/*                  WellKnown Agent：静态走 ASSETS（dist/agent/），API/文件/MCP/healthz 反代到 ai.boraydata.com
  *
  * 网络固定为 base-sepolia（测试网 USDC，无真实价值，不可兑换）。
  * 验证与结算交给外部 facilitator，Worker 自身不接触链、不持有私钥。
@@ -146,6 +147,18 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     try {
+      // WellKnown Agent：静态资源来自 ASSETS（构建时由 scripts/sync-agent-dist.mjs 拷进 dist/agent/），
+      // /agent/api、/agent/files、/agent/r、/agent/mcp、/agent/healthz 透传到 ai.boraydata.com。
+      if (url.pathname === '/agent' || url.pathname.startsWith('/agent/')) {
+        return await handleAgent(request, env, url);
+      }
+      // Agent 文档站（dist/agent/docs）在构建时以 /docs/ 为资源前缀（与 ai.boraydata.com/docs/ 对齐）。
+      // dotwellknown.io 没有独立的 /docs/，把它映射到 /agent/docs/，文档页的样式与脚本才能加载。
+      if (url.pathname === '/docs' || url.pathname.startsWith('/docs/')) {
+        const mapped = new URL(`/agent${url.pathname}${url.search}`, url.origin);
+        const res = await env.ASSETS.fetch(new Request(mapped.toString(), request));
+        if (res.ok) return res;
+      }
       if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
         return await handleMcp(request, env);
       }
@@ -190,6 +203,263 @@ export default {
     return env.ASSETS.fetch(request);
   },
 };
+
+/* ------------------------------------------------------- WellKnown Agent (/agent) */
+
+/**
+ * WellKnown Agent（原 https://ai.boraydata.com/agent/）同源挂到 dotwellknown.io/agent/。
+ *
+ * - 静态：Vue SPA 构建产物 + 文档站，构建时由 scripts/sync-agent-dist.mjs 拷进 dist/agent/，由 ASSETS 直接发；
+ * - 动态：/agent/api/*、/agent/files、/agent/r/*、/agent/mcp/*、/agent/healthz 原路径透传到
+ *   https://ai.boraydata.com（208 nginx → 206 Go 后端 / server.py），流式转发不缓冲（SSE / 上传都可用）；
+ * - 语言：?lang=xx 写 localStorage.locale 再 replace 到去掉参数的同一路径（server.py login_page 的等价物）；
+ * - 发现文件：/agent/.well-known/agent-card.json、/agent/llms.txt 等直接用 /agent/ 下的同名文件应答。
+ */
+
+const AGENT_UPSTREAM = 'https://ai.boraydata.com';
+const AGENT_LOCALE_KEY = 'locale';
+const AGENT_LOCALES = [
+  'zh-CN', 'zh-TW', 'en-US', 'ru-RU', 'ko-KR', 'ja-JP', 'fr-FR', 'de-DE', 'es-ES', 'pt-BR', 'ar-SA',
+];
+const AGENT_LANG_PARAMS = ['lang', 'language', 'locale'];
+
+/** 与 wellknown-agent/server.py 的 normalize_locale 保持一致 */
+function normalizeAgentLocale(raw: string): string | null {
+  const value = raw.trim().replace(/_/g, '-');
+  if (!value) return null;
+  if (AGENT_LOCALES.includes(value)) return value;
+  const low = value.toLowerCase();
+  if (['zh-tw', 'zh-hk', 'zh-mo'].includes(low) || low.startsWith('zh-hant')) return 'zh-TW';
+  if (low.startsWith('zh')) return 'zh-CN';
+  if (low.startsWith('en')) return 'en-US';
+  if (low.startsWith('ru')) return 'ru-RU';
+  if (low.startsWith('ko')) return 'ko-KR';
+  if (low.startsWith('ja')) return 'ja-JP';
+  if (low.startsWith('fr')) return 'fr-FR';
+  if (low.startsWith('de')) return 'de-DE';
+  if (low.startsWith('es')) return 'es-ES';
+  if (low.startsWith('pt')) return 'pt-BR';
+  if (low.startsWith('ar')) return 'ar-SA';
+  return null;
+}
+
+/** 支持 lang / language / locale 三种键名，键名不区分大小写 */
+function resolveAgentLocale(params: URLSearchParams): string | null {
+  const lowered = new Map<string, string>();
+  for (const [k, v] of params) {
+    const key = k.toLowerCase();
+    if (!lowered.has(key)) lowered.set(key, v);
+  }
+  for (const key of AGENT_LANG_PARAMS) {
+    const raw = lowered.get(key);
+    if (!raw) continue;
+    const locale = normalizeAgentLocale(raw);
+    if (locale) return locale;
+  }
+  return null;
+}
+
+function stripAgentLangParams(params: URLSearchParams): string {
+  const rest = new URLSearchParams();
+  for (const [k, v] of params) {
+    if (!AGENT_LANG_PARAMS.includes(k.toLowerCase())) rest.append(k, v);
+  }
+  return rest.toString();
+}
+
+function jsStringLiteral(value: string): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** 同源写入 locale 偏好后打开目标路径（对应 server.py 的 login_page） */
+function agentLocalePage(locale: string, target: string): Response {
+  const html = `<!doctype html>
+<html lang="${escapeHtml(locale)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>正在打开页面…</title>
+</head>
+<body>
+<p>正在以 <strong>${escapeHtml(locale)}</strong> 打开页面…</p>
+<p><a href="${escapeHtml(target)}">如果没有自动跳转，请点击这里</a></p>
+<script>
+try { localStorage.setItem(${jsStringLiteral(AGENT_LOCALE_KEY)}, ${jsStringLiteral(locale)}); } catch (e) {}
+location.replace(${jsStringLiteral(target)});
+</script>
+</body>
+</html>`;
+  return new Response(html, {
+    status: 200,
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', vary: 'Accept' },
+  });
+}
+
+/** Worker 不处理、必须落到 ai.boraydata.com 的路径（与 208 网关的 location 规则对齐） */
+function isAgentProxyPath(pathname: string): boolean {
+  return (
+    pathname === '/agent/api' || pathname.startsWith('/agent/api/') ||
+    pathname === '/agent/files' || pathname.startsWith('/agent/files/') ||
+    pathname === '/agent/r' || pathname.startsWith('/agent/r/') ||
+    pathname === '/agent/mcp' || pathname.startsWith('/agent/mcp/') ||
+    pathname === '/agent/healthz'
+  );
+}
+
+/** 发现文件：对外路径 → dist/agent/ 下的实际文件与 Content-Type */
+const AGENT_DISCOVERY: Record<string, { file: string; type: string }> = {
+  '/agent/.well-known/agent-card.json': { file: '/agent/agent-card.json', type: 'application/json; charset=utf-8' },
+  '/agent/.well-known/agent.json': { file: '/agent/agent-card.json', type: 'application/json; charset=utf-8' },
+  '/agent/agent-card.json': { file: '/agent/agent-card.json', type: 'application/json; charset=utf-8' },
+  '/agent/.well-known/llms.txt': { file: '/agent/llms.txt', type: 'text/plain; charset=utf-8' },
+  '/agent/llms.txt': { file: '/agent/llms.txt', type: 'text/plain; charset=utf-8' },
+  '/agent/robots.txt': { file: '/agent/robots.txt', type: 'text/plain; charset=utf-8' },
+  '/agent/sitemap.xml': { file: '/agent/sitemap.xml', type: 'application/xml; charset=utf-8' },
+};
+
+async function handleAgent(request: Request, env: Env, url: URL): Promise<Response> {
+  const p = url.pathname;
+
+  // /agent → /agent/，必须保留 query（否则 ?lang= 丢失）
+  if (p === '/agent') {
+    return Response.redirect(`${url.origin}/agent/${url.search}`, 301);
+  }
+
+  // 1) 后端 API / 文件 / MCP / 健康检查：原路径原 method 流式透传
+  if (isAgentProxyPath(p)) {
+    return await proxyAgent(request, url);
+  }
+
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return json({ ok: false, error: 'method_not_allowed' }, 405);
+  }
+
+  // 2) 发现文件
+  const discovery = AGENT_DISCOVERY[p];
+  if (discovery) {
+    const res = await env.ASSETS.fetch(new Request(new URL(discovery.file, url).toString()));
+    if (!res.ok) return json({ ok: false, error: 'asset missing' }, 503);
+    return new Response(request.method === 'HEAD' ? null : res.body, {
+      status: 200,
+      headers: {
+        'content-type': discovery.type,
+        'cache-control': 'no-cache',
+        'access-control-allow-origin': '*',
+      },
+    });
+  }
+
+  const accept = request.headers.get('Accept') || '';
+  const wantsHtml = accept.toLowerCase().includes('text/html');
+  const lastSegment = p.replace(/\/+$/, '').split('/').pop() ?? '';
+
+  // 3) ?lang= 写同源 localStorage 后回到同一路径（只处理无扩展名的页面路径）
+  if (wantsHtml && !lastSegment.includes('.')) {
+    const locale = resolveAgentLocale(url.searchParams);
+    if (locale) {
+      const qs = stripAgentLangParams(url.searchParams);
+      return agentLocalePage(locale, p + (qs ? `?${qs}` : ''));
+    }
+  }
+
+  // 4) 根路径：Accept 不含 text/html 时回服务索引 JSON（对应 server.py 的 INDEX）
+  if (p === '/agent/' && !wantsHtml) {
+    return json({
+      service: 'wellknown-agent',
+      status: 'live',
+      subject: 'WellKnown',
+      public_base: 'https://dotwellknown.io/agent',
+      upstream_entry: 'https://ai.boraydata.com/agent/',
+      documents: {
+        '/agent/.well-known/agent-card.json': 'agent-card.json',
+        '/agent/llms.txt': 'llms.txt',
+        '/agent/robots.txt': 'robots.txt',
+        '/agent/sitemap.xml': 'sitemap.xml',
+      },
+      health: '/agent/healthz',
+    });
+  }
+
+  // 5) 静态文件（/agent/index.html、/agent/assets/*、/agent/docs/*、/agent/config.js 等）
+  const assetRes = await env.ASSETS.fetch(request);
+  if (assetRes.ok) return assetRes;
+
+  // 6) SPA fallback：无扩展名的前端路由统一回 /agent/index.html
+  if (!lastSegment.includes('.')) {
+    const indexRes = await env.ASSETS.fetch(new Request(new URL('/agent/index.html', url).toString()));
+    if (indexRes.ok) {
+      return new Response(request.method === 'HEAD' ? null : indexRes.body, {
+        status: 200,
+        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' },
+      });
+    }
+  }
+
+  return json({ ok: false, error: 'not found', path: p }, 404);
+}
+
+/**
+ * 透传到 ai.boraydata.com：请求体与响应体都不整包缓冲（Worker 内存 128 MB，上传/SSE 必须流式）。
+ * - WebSocket 升级请求（沙箱终端/桌面）直接返回上游 101 响应；
+ * - Location 里的上游绝对地址改回同源相对路径；
+ * - Set-Cookie 去掉 Domain 属性（域是 dotwellknown.io，ai.boraydata.com 的 Domain 会被浏览器拒绝）。
+ */
+async function proxyAgent(request: Request, url: URL): Promise<Response> {
+  const target = new URL(url.pathname + url.search, AGENT_UPSTREAM).toString();
+  const headers = new Headers(request.headers);
+  headers.delete('host');
+  headers.delete('connection');
+  headers.delete('content-length');
+  headers.delete('accept-encoding');
+
+  const upgrade = request.headers.get('Upgrade');
+  if (upgrade && upgrade.toLowerCase() === 'websocket') {
+    return await fetch(target, { method: 'GET', headers, redirect: 'manual' });
+  }
+
+  const init: RequestInit & { duplex?: 'half' } = {
+    method: request.method,
+    headers,
+    redirect: 'manual',
+  };
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    init.body = request.body;
+    init.duplex = 'half';
+  }
+
+  const res = await fetch(target, init);
+  const out = new Headers(res.headers);
+
+  const location = out.get('Location');
+  if (location && (location === AGENT_UPSTREAM || location.startsWith(`${AGENT_UPSTREAM}/`))) {
+    out.set('Location', location.slice(AGENT_UPSTREAM.length) || '/agent/');
+  }
+
+  const getSetCookie = (out as unknown as { getSetCookie?: () => string[] }).getSetCookie;
+  if (typeof getSetCookie === 'function') {
+    const cookies = getSetCookie.call(out);
+    if (cookies.length) {
+      out.delete('Set-Cookie');
+      for (const cookie of cookies) out.append('Set-Cookie', cookie.replace(/;\s*Domain=[^;]+/i, ''));
+    }
+  }
+
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: out });
+}
 
 /* ---------------------------------------------------------------- 发现端点 */
 

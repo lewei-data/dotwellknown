@@ -528,18 +528,18 @@ export default defineConfig({
    *
    * 为什么要补：跨域跳转时 Referer 只带域名，不带 `/zh/` 这类路径，目标服务
    * 无法从来源判断页面语言，只能退化成浏览器语言。这里在构建时读本页的
-   * `<html lang>`，给 ai.boraydata.com/agent 统一加上 `?lang=`，导航栏一份
+   * `<html lang>`，给同源 `/agent` 导航入口统一加上 `?lang=`，导航栏一份
    * 配置就能在 11 个语种下各自正确，不用在每个 locale 里手写一遍。
+   * （Agent 已同源挂在 dotwellknown.io/agent/，Worker 读 ?lang= 写 localStorage.locale 后跳登录页。）
    */
   transformHtml(code) {
     const lang = (code.match(/<html[^>]*\slang="([^"]+)"/)?.[1] ?? 'en').toLowerCase()
     const serviceLang =
       lang === 'en' ? 'en' : lang.startsWith('zh-tw') ? 'zh-TW' : lang.startsWith('zh') ? 'zh-CN' : lang
 
-    return code.replace(
-      /(https:\/\/ai\.boraydata\.com\/agent)(?!\?)/g,
-      `$1?lang=${serviceLang}`
-    )
+    return code
+      .replace(/(https:\/\/ai\.boraydata\.com\/agent)(?!\?)/g, `$1?lang=${serviceLang}`)
+      .replace(/href="\/agent"/g, `href="/agent?lang=${serviceLang}"`)
   },
 
   locales: {
@@ -551,7 +551,7 @@ export default defineConfig({
       themeConfig: themeFor(
         'root',
         [
-          { text: 'Agents', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+          { text: 'Agents', link: '/agent' },
           { text: 'Articles', link: '/writing/', activeMatch: '/writing/' },
           { text: 'Diagnose', link: '/diagnostic', activeMatch: '/diagnostic' },
           { text: 'Reports', link: '/reports/', activeMatch: '/reports/' },
@@ -592,7 +592,7 @@ export default defineConfig({
       themeConfig: themeFor(
         'zh',
         [
-          { text: '智能体', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+          { text: '智能体', link: '/agent' },
           { text: '文章', link: '/zh/writing/', activeMatch: '/zh/writing/' },
           { text: '诊断', link: '/zh/diagnostic', activeMatch: '/zh/diagnostic' },
           { text: '报告', link: '/zh/reports/', activeMatch: '/zh/reports/' },
@@ -632,7 +632,7 @@ export default defineConfig({
       title: BRAND,
       description: 'Agent 可發現性稽核與 Agent Card 託管。讓每一個 Agent 都認識你。',
       themeConfig: themeFor('zh-tw', [
-        { text: '智能體', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+        { text: '智能體', link: '/agent' },
         { text: '首頁', link: '/zh-tw/' },
         { text: '文章（簡體）', link: '/zh/writing/' },
         { text: 'Agent Card', link: '/zh/agent-card' }
@@ -647,7 +647,7 @@ export default defineConfig({
       description:
         'エージェント可視性の監査と Agent Card のホスティング。すべてのエージェントにあなたを知らせる。',
       themeConfig: themeFor('ja', [
-        { text: 'エージェント', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+        { text: 'エージェント', link: '/agent' },
         { text: 'ホーム', link: '/ja/' },
         { text: '記事（英語）', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -662,7 +662,7 @@ export default defineConfig({
       description:
         '에이전트 가시성 감사와 Agent Card 호스팅. 모든 에이전트가 당신을 알도록.',
       themeConfig: themeFor('ko', [
-        { text: '에이전트', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+        { text: '에이전트', link: '/agent' },
         { text: '홈', link: '/ko/' },
         { text: '글 (영문)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -677,7 +677,7 @@ export default defineConfig({
       description:
         'Agent-Sichtbarkeitsprüfung und Agent-Card-Hosting. Damit jeder Agent Sie kennt.',
       themeConfig: themeFor('de', [
-        { text: 'Agenten', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+        { text: 'Agenten', link: '/agent' },
         { text: 'Start', link: '/de/' },
         { text: 'Artikel (Englisch)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -692,7 +692,7 @@ export default defineConfig({
       description:
         "Audit de visibilité des agents et hébergement d'Agent Card. Pour que chaque agent vous connaisse.",
       themeConfig: themeFor('fr', [
-        { text: 'Agents', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+        { text: 'Agents', link: '/agent' },
         { text: 'Accueil', link: '/fr/' },
         { text: 'Articles (anglais)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -707,7 +707,7 @@ export default defineConfig({
       description:
         'Auditoría de visibilidad para agentes y alojamiento de Agent Card. Para que cada agente te conozca.',
       themeConfig: themeFor('es', [
-        { text: 'Agentes', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+        { text: 'Agentes', link: '/agent' },
         { text: 'Inicio', link: '/es/' },
         { text: 'Artículos (inglés)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -722,7 +722,7 @@ export default defineConfig({
       description:
         'Auditoria de visibilidade para agentes e hospedagem de Agent Card. Para que todo agente conheça você.',
       themeConfig: themeFor('pt', [
-        { text: 'Agentes', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+        { text: 'Agentes', link: '/agent' },
         { text: 'Início', link: '/pt/' },
         { text: 'Artigos (inglês)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -737,7 +737,7 @@ export default defineConfig({
       description:
         'Аудит видимости для агентов и хостинг Agent Card. Чтобы каждый агент знал о вас.',
       themeConfig: themeFor('ru', [
-        { text: 'Агенты', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+        { text: 'Агенты', link: '/agent' },
         { text: 'Главная', link: '/ru/' },
         { text: 'Статьи (англ.)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }
@@ -752,7 +752,7 @@ export default defineConfig({
       description:
         'تدقيق ظهور الوكلاء واستضافة Agent Card. ليعرفك كل وكيل.',
       themeConfig: themeFor('ar', [
-        { text: 'وكلاء', link: 'https://ai.boraydata.com/agent', target: '_blank', rel: 'noopener' },
+        { text: 'وكلاء', link: '/agent' },
         { text: 'الرئيسية', link: '/ar/' },
         { text: 'المقالات (بالإنجليزية)', link: '/writing/' },
         { text: 'Agent Card', link: '/agent-card' }

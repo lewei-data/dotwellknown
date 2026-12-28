@@ -48,7 +48,31 @@ npm run docs:preview    # 预览构建产物
 
 每次 push 到 `main` 会触发一次自动构建与部署。
 
+> 线上 `https://dotwellknown.io` 的自定义域现在绑定的是 Worker `dotwellknown`（`npx wrangler deploy`，见下方「Agent 同源入口」的 `npm run deploy`）；上面的 Pages 项目仍可访问 `dotwellknown.pages.dev`，但自定义域不指向它，且 Pages 的构建里没有 `/agent/`。
+
 **不要关闭 Bot Fight Mode 之外的 AI 爬虫访问。** 具体说：Cloudflare 的 Bot Fight Mode 必须保持关闭，否则 GPTBot、ClaudeBot、PerplexityBot 会被一并拦截，整站的 GEO 目标失效。
+
+---
+
+## Agent 同源入口（/agent/）
+
+WellKnown Agent（Vue SPA + 后端 API，源仓库 `wellknown-agent`）同源挂在 `https://dotwellknown.io/agent/`，与 `https://ai.boraydata.com/agent/` 等价，导航栏各语种的「Agents / 智能体」入口直接指向它（`config.mts` 的 `transformHtml` 自动补 `?lang=`）。
+
+- **静态**：`wellknown-agent/frontend/dist` 在构建时由 `scripts/sync-agent-dist.mjs` 拷进 `docs/.vitepress/dist/agent/`（产物目录，已在 `.gitignore`，不进仓库）；`wellknown-agent/assets` 的 4 个发现文件拷到 `dist/agent/` 根，由 Worker 应答 `/agent/.well-known/agent-card.json`、`/agent/.well-known/agent.json`、`/agent/agent-card.json`、`/agent/llms.txt`、`/agent/.well-known/llms.txt`、`/agent/robots.txt`、`/agent/sitemap.xml`。
+- **动态**：`/agent/api/*`、`/agent/files`、`/agent/r/*`、`/agent/mcp/*`、`/agent/healthz` 由 Worker 原路径、原方法流式透传到 `https://ai.boraydata.com`（208 nginx → 206 后端），SSE 与上传不缓冲；沙箱终端/桌面的 WebSocket 升级请求同样透传；上游 `Location` 改回同源相对路径，`Set-Cookie` 去掉 `Domain` 属性。
+- **SPA 兜底**：`/agent/*` 下无扩展名且不是静态文件的路径回 `dist/agent/index.html`；`/agent`（无斜杠）301 到 `/agent/` 并保留 query；`?lang=` 写 `localStorage.locale` 后 `replace` 回同一路径（`server.py` 的 `login_page` 等价物）；`/agent/` 在 `Accept` 不含 `text/html` 时回服务索引 JSON。
+- **文档站**：`dist/agent/docs/` 的页面以 `/docs/` 为资源前缀（与 `ai.boraydata.com/docs/` 对齐），Worker 把 `/docs/*` 映射到 `/agent/docs/*`，所以 `/agent/docs/` 的样式与脚本在 dotwellknown.io 上也能加载。
+- **静态路由排除**：`wrangler.jsonc` 的 `run_worker_first` 用负向模式排除 `!/assets/*`、`!/agent/assets/*`、`!/agent/docs/*`、`!/agent/pdfjs/*`、`!/agent/tdesign-icons/*`，这些请求由 ASSETS 直接发，不消耗 Workers 免费额度（10 万次/天）。
+- **发布**：`npm run deploy` = `docs:build` → `sync:agent` → `wrangler deploy`。本机需有同级 `wellknown-agent` 仓库（`WELLKNOWN_AGENT_DIR` / `AGENT_DIST` 可覆盖路径）。
+
+已知限制：
+
+| 项 | 说明 |
+| --- | --- |
+| 请求体上限 | Cloudflare Free 代理上限 100 MB；经 `/agent/` 上传超过 100 MB 的文件会被 Cloudflare 拒绝（后端上限 500 MB），大文件仍走 `https://ai.boraydata.com/agent/` |
+| 回源延迟 | Worker 到中国源站跨境回源：`/agent/healthz` 实测 1.1–2.8 s，直连 `ai.boraydata.com` 约 0.07 s；静态页走 CF 边缘缓存不受影响，API 调用会多这 1–3 秒 |
+| 客户端 IP | 后端看到的是 Cloudflare 出口 IP，按 IP 的公共限流桶（如邀请查询 30 次/分）对所有经 dotwellknown.io 的访客共享 |
+| 维护耦合 | 前端改版要先在 `wellknown-agent` 构建 `frontend/dist`，再在本仓库 `npm run deploy` |
 
 ---
 
@@ -89,6 +113,7 @@ npm run docs:preview    # 预览构建产物
 │   └── queries.json              # 20 条商业发现型 query
 ├── scripts/
 │   ├── indexnow.mjs              # 主动推送
+│   ├── sync-agent-dist.mjs       # 把 wellknown-agent 的 dist/assets 拷进 dist/agent/（/agent/ 入口）
 │   ├── verify-schema.mjs         # JSON-LD / llms.txt 校验
 │   ├── verify-mcp.mjs            # MCP 协议与工具校验
 │   └── benchmark/collect.mjs     # 基准采集与计分
@@ -148,6 +173,9 @@ date: 2026-12-09
 | `/reports/feed.xml` | Atom 订阅源，同上，构建产物 |
 | `/writing/what-is-geo.md` | 任何页面的 Markdown 版本，构建时从源文件复制 |
 | 任意 HTML URL + `Accept: text/markdown` | Worker 直接回 Markdown，不回 HTML |
+| `/agent/` | WellKnown Agent 前端（同源入口，见「Agent 同源入口」） |
+| `/agent/api/*`、`/agent/files`、`/agent/r/*`、`/agent/mcp/*`、`/agent/healthz` | Worker 透传到 `https://ai.boraydata.com` |
+| `/agent/.well-known/agent-card.json`、`/agent/llms.txt` 等 | WellKnown Agent 的发现文件（与根路径 DotWellKnown 自己的卡片互不覆盖） |
 
 ## 内容协商：给爬虫的 Markdown
 
