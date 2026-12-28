@@ -42,11 +42,26 @@
   },
 
   // 订阅登记表：诊断页留下的邮箱/域名都落在这里，后台扫描任务按 status 取队列。
+  // EDGE_DB：Edge API v2 的轻后台库（leads / diagnose_cache / catalog），主库选在 APAC。
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "dotwellknown-leads",
       "database_id": "000e7a9a-4dce-455c-ba21-a9df91dfb377"
+    },
+    {
+      "binding": "EDGE_DB",
+      "database_name": "wellknown-edge",
+      "database_id": "cc730516-9c9b-4458-a8f8-8c73192a6997",
+      "migrations_dir": "migrations/edge"
+    }
+  ],
+
+  // Edge API v2 的分钟级粗限流计数（/api/v2/leads、/api/v2/diagnose、/api/v2/catalog 写入）
+  "kv_namespaces": [
+    {
+      "binding": "EDGE_RATE_LIMIT",
+      "id": "1cab0583bcec4c449c11c0bd7e11da15"
     }
   ],
 

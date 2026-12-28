@@ -15,6 +15,7 @@
     "indexnow": "node scripts/indexnow.mjs",
     "verify:schema": "node scripts/verify-schema.mjs",
     "verify:mcp": "node scripts/verify-mcp.mjs",
+    "verify:v2": "node scripts/verify-edge-api.mjs",
     "serve:diagnose": "node src/server.mjs",
     "benchmark": "node scripts/benchmark/collect.mjs",
     "readiness": "node scripts/benchmark/readiness.mjs"

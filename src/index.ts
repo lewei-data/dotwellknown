@@ -9,6 +9,7 @@
  *   GET  /api/diagnose       一次性就绪度诊断
  *   POST /api/subscribe      定期报告登记
  *   GET  /api/unsubscribe    退订
+ *   /api/v2/*                Edge API v2（Cloudflare 原生轻后台 PoC：D1 + KV + Workers）
  *   /agent/*                  WellKnown Agent：静态走 ASSETS（dist/agent/），API/文件/MCP/healthz 反代到 ai.boraydata.com
  *
  * 网络固定为 base-sepolia（测试网 USDC，无真实价值，不可兑换）。
@@ -17,6 +18,7 @@
 
 import { diagnose, normalizeTarget } from './diagnose.mjs'
 import { handleMcp } from './mcp.mjs'
+import { handleApiV2 } from './edge-api.mjs'
 
 /**
  * 内容协商：`Accept: text/markdown` 直接拿 Markdown，不拿 HTML。
@@ -90,6 +92,10 @@ interface Env {
       };
     };
   };
+  /* Edge API v2：D1 wellknown-edge（leads / diagnose_cache / catalog） */
+  EDGE_DB?: unknown;
+  EDGE_RATE_LIMIT?: unknown;
+  EDGE_ADMIN_TOKEN?: string;
   PAY_TO: string;
   NETWORK: string;
   PRICE_ATOMIC: string;
@@ -147,6 +153,11 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     try {
+      // Edge API v2（Cloudflare 原生轻后台 PoC）：/api/v2/*
+      if (url.pathname === '/api/v2' || url.pathname.startsWith('/api/v2/')) {
+        const res = await handleApiV2(request, env, url);
+        if (res) return res;
+      }
       // WellKnown Agent：静态资源来自 ASSETS（构建时由 scripts/sync-agent-dist.mjs 拷进 dist/agent/），
       // /agent/api、/agent/files、/agent/r、/agent/mcp、/agent/healthz 透传到 ai.boraydata.com。
       if (url.pathname === '/agent' || url.pathname.startsWith('/agent/')) {

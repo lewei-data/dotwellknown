@@ -76,6 +76,43 @@ WellKnown Agent（Vue SPA + 后端 API，源仓库 `wellknown-agent`）同源挂
 
 ---
 
+## Edge API v2（/api/v2/，Cloudflare 原生轻后台 PoC）
+
+站点自有轻数据（订阅 leads、诊断结果缓存、公开目录、KV 限流）放在 Cloudflare D1 + KV + Worker 上，不经过国内源站。wellknown-agent 的重业务后台（账号/租户/知识库/文档解析/向量检索/聊天）仍在 206 Go 后端，不在此范围。
+
+**绑定**（`wrangler.jsonc`）：
+
+| 绑定 | 类型 | 资源 | 说明 |
+| --- | --- | --- | --- |
+| `EDGE_DB` | D1 | `wellknown-edge`（`cc730516-9c9b-4458-a8f8-8c73192a6997`，APAC 主库） | 表 `leads` / `diagnose_cache` / `catalog`，迁移在 `migrations/edge/0001_init.sql` |
+| `EDGE_RATE_LIMIT` | KV | `EDGE_RATE_LIMIT`（`1cab0583bcec4c449c11c0bd7e11da15`） | 分钟级粗限流计数（`rl:<bucket>:<window>:<ip_hash>`，非原子） |
+| `EDGE_ADMIN_TOKEN` | Secret（可选） | — | 配置后才允许 `POST /api/v2/catalog`；未配置返回 503 |
+
+**接口**（入口 `src/edge-api.mjs`，`src/index.ts` 在 `/agent`、`/mcp` 之前分发）：
+
+| 方法与路径 | 作用 |
+| --- | --- |
+| `GET /api/v2` | 服务索引与端点清单 |
+| `GET /api/v2/health` | D1（`SELECT 1`）与 KV 连通性 |
+| `POST /api/v2/leads` | 订阅登记写 `leads`（与 `/api/subscribe` 同构：邮箱+域名去重、退订令牌沿用；带 `hp` 蜜罐字段；10 次/分/IP） |
+| `GET\|POST /api/v2/unsubscribe?t=<token>` | 退订（把 `leads.status` 置 `unsubscribed`） |
+| `GET\|POST /api/v2/diagnose?url=example.com&lang=zh` | 先查 `diagnose_cache`（24h TTL，按域名+语言），未命中再调 `diagnose()` 并回写 D1；20 次/分/IP |
+| `GET /api/v2/diagnose-cache?domain=example.com&lang=en` | 只读缓存 |
+| `GET /api/v2/catalog?kind=agent&limit=20` | 公开目录（种子 3 条） |
+| `POST /api/v2/catalog` | 目录 upsert（`Authorization: Bearer <EDGE_ADMIN_TOKEN>`） |
+| `GET /api/v2/stats` | 各表行数（leads / pendingLeads / cachedDomains / catalog） |
+
+**迁移与校验**：
+
+```bash
+npx wrangler d1 migrations apply EDGE_DB --remote   # 执行 migrations/edge/*.sql
+npm run verify:v2                                    # 只读冒烟，9 项
+```
+
+E2E 实测（2026-12-29，线上 `https://dotwellknown.io`）：leads 写入/去重/退订、蜜罐、非法输入 400、限流 429、诊断缓存 miss→hit、`diagnose-cache` 读取、无 token 的 catalog 写入 503、未知路径 JSON 404、CORS 预检 204 全部通过；既有 `/api/unsubscribe`、`/api/diagnose`、`/.well-known/x402`、`/agent/healthz` 与首页回归通过。
+
+---
+
 ## 目录结构
 
 ```
