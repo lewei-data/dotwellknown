@@ -169,6 +169,12 @@ export default {
         const mapped = new URL(`/agent${url.pathname}${url.search}`, url.origin);
         const res = await env.ASSETS.fetch(new Request(mapped.toString(), request));
         if (res.ok) return res;
+        // ASSETS 缺 /agent/docs 产物时回落源站
+        try {
+          return await proxyAgent(request, mapped);
+        } catch {
+          /* 继续走后续路由 */
+        }
       }
       if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
         return await handleMcp(request, env);
@@ -363,15 +369,19 @@ async function handleAgent(request: Request, env: Env, url: URL): Promise<Respon
   const discovery = AGENT_DISCOVERY[p];
   if (discovery) {
     const res = await env.ASSETS.fetch(new Request(new URL(discovery.file, url).toString()));
-    if (!res.ok) return json({ ok: false, error: 'asset missing' }, 503);
-    return new Response(request.method === 'HEAD' ? null : res.body, {
-      status: 200,
-      headers: {
-        'content-type': discovery.type,
-        'cache-control': 'no-cache',
-        'access-control-allow-origin': '*',
-      },
-    });
+    if (res.ok) {
+      return new Response(request.method === 'HEAD' ? null : res.body, {
+        status: 200,
+        headers: {
+          'content-type': discovery.type,
+          'cache-control': 'no-cache',
+          'access-control-allow-origin': '*',
+        },
+      });
+    }
+    // 静态资源缺失（例如仓库连了 Workers Builds 自动部署，构建机没有 wellknown-agent 产物）：
+    // 回落源站同路径，保证 /agent/* 始终可用。
+    return await proxyAgent(request, url);
   }
 
   const accept = request.headers.get('Accept') || '';
@@ -420,7 +430,13 @@ async function handleAgent(request: Request, env: Env, url: URL): Promise<Respon
     }
   }
 
-  return json({ ok: false, error: 'not found', path: p }, 404);
+  // 7) 兜底：ASSETS 里没有 /agent 静态产物时，回落源站同路径（保证路由不 404）。
+  // 典型场景：仓库启用了 Workers Builds，推送后构建机重新部署，但没有 wellknown-agent 构建产物。
+  try {
+    return await proxyAgent(request, url);
+  } catch {
+    return json({ ok: false, error: 'not found', path: p }, 404);
+  }
 }
 
 /**

@@ -62,8 +62,9 @@ WellKnown Agent（Vue SPA + 后端 API，源仓库 `wellknown-agent`）同源挂
 - **动态**：`/agent/api/*`、`/agent/files`、`/agent/r/*`、`/agent/mcp/*`、`/agent/healthz` 由 Worker 原路径、原方法流式透传到 `https://ai.boraydata.com`（208 nginx → 206 后端），SSE 与上传不缓冲；沙箱终端/桌面的 WebSocket 升级请求同样透传；上游 `Location` 改回同源相对路径，`Set-Cookie` 去掉 `Domain` 属性。
 - **SPA 兜底**：`/agent/*` 下无扩展名且不是静态文件的路径回 `dist/agent/index.html`；`/agent`（无斜杠）301 到 `/agent/` 并保留 query；`?lang=` 写 `localStorage.locale` 后 `replace` 回同一路径（`server.py` 的 `login_page` 等价物）；`/agent/` 在 `Accept` 不含 `text/html` 时回服务索引 JSON。
 - **文档站**：`dist/agent/docs/` 的页面以 `/docs/` 为资源前缀（与 `ai.boraydata.com/docs/` 对齐），Worker 把 `/docs/*` 映射到 `/agent/docs/*`，所以 `/agent/docs/` 的样式与脚本在 dotwellknown.io 上也能加载。
-- **静态路由排除**：`wrangler.jsonc` 的 `run_worker_first` 用负向模式排除 `!/assets/*`、`!/agent/assets/*`、`!/agent/docs/*`、`!/agent/pdfjs/*`、`!/agent/tdesign-icons/*`，这些请求由 ASSETS 直接发，不消耗 Workers 免费额度（10 万次/天）。
-- **发布**：`npm run deploy` = `docs:build` → `sync:agent` → `wrangler deploy`。本机需有同级 `wellknown-agent` 仓库（`WELLKNOWN_AGENT_DIR` / `AGENT_DIST` 可覆盖路径）。
+- **静态路由排除**：`wrangler.jsonc` 的 `run_worker_first` 只排除站点自身的 `!/assets/*`（由 ASSETS 直接发）；`/agent/*` 全部先经 Worker，这样 ASSETS 缺 `/agent` 产物时（见下条）还能回落源站。
+- **兜底**：`ASSETS` 里找不到 `/agent` 静态文件（含 `config.js`、chunk、`docs/`、发现文件）时，Worker 把同一路径透传到 `https://ai.boraydata.com`，`/agent/*` 不会出现 404。
+- **发布**：`npm run deploy` = `docs:build` → `sync:agent` → `wrangler deploy`。本机需有同级 `wellknown-agent` 仓库（`WELLKNOWN_AGENT_DIR` / `AGENT_DIST` 可覆盖路径）。⚠️ 仓库已连 **Cloudflare Workers Builds**：推送 `main` 后自动构建只跑站点构建、不带 wellknown-agent 产物，会把本地部署的 `/agent` 静态文件覆盖掉（此时 `/agent` 走源站兜底，功能可用但变慢）。要么在 Dashboard → Workers & Pages → dotwellknown → Settings → Builds 关闭自动部署（推荐，保持本地 `npm run deploy`），要么让构建机也产出 agent 产物。
 
 已知限制：
 
@@ -71,6 +72,7 @@ WellKnown Agent（Vue SPA + 后端 API，源仓库 `wellknown-agent`）同源挂
 | --- | --- |
 | 请求体上限 | Cloudflare Free 代理上限 100 MB；经 `/agent/` 上传超过 100 MB 的文件会被 Cloudflare 拒绝（后端上限 500 MB），大文件仍走 `https://ai.boraydata.com/agent/` |
 | 回源延迟 | Worker 到中国源站跨境回源：`/agent/healthz` 实测 1.1–2.8 s，直连 `ai.boraydata.com` 约 0.07 s；静态页走 CF 边缘缓存不受影响，API 调用会多这 1–3 秒 |
+| 自动部署覆盖 | Workers Builds 推送 `main` 自动部署不含 `/agent` 静态产物；Worker 兜底回落源站保证可用，但静态资源会变慢。校验命令：`npm run verify:agent`（13 项） |
 | 客户端 IP | 后端看到的是 Cloudflare 出口 IP，按 IP 的公共限流桶（如邀请查询 30 次/分）对所有经 dotwellknown.io 的访客共享 |
 | 维护耦合 | 前端改版要先在 `wellknown-agent` 构建 `frontend/dist`，再在本仓库 `npm run deploy` |
 

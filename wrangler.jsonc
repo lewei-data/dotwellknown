@@ -25,15 +25,12 @@
     // 那样 Accept: text/markdown 这套内容协商永远没机会执行——请求 /about
     // 会拿到 HTML，而 Worker 里那段代码一次都不会跑。所以把请求先交给
     // Worker，再由它决定发 Markdown、反代 /agent/api 还是回落 ASSETS。
-    // 负向模式把哈希静态资源目录排除在外：这些请求由 ASSETS 直接发，不消耗
-    // Worker 调用次数（免费额度 10 万次/天），也不经过 Worker 内存。
+    // 只有站点自身的哈希资源目录 /assets/* 排除在外（由 ASSETS 直接发）。
+    // /agent/* 不排除：Worker 必须有机会在 ASSETS 缺 /agent 产物时回落源站
+    // （仓库的 Workers Builds 自动部署不带 wellknown-agent 构建产物）。
     "run_worker_first": [
       "/*",
-      "!/assets/*",
-      "!/agent/assets/*",
-      "!/agent/docs/*",
-      "!/agent/pdfjs/*",
-      "!/agent/tdesign-icons/*"
+      "!/assets/*"
     ],
 
     // 关键项 2：没有它，请求不存在的路径会返回空 404，
