@@ -50,9 +50,11 @@ await check('GET /agent/ (Accept html) serves the SPA HTML', async () => {
   const res = await req('/agent/', { headers: { Accept: 'text/html' } })
   assert(res.status === 200, `status=${res.status}`)
   assert((res.headers.get('content-type') || '').includes('text/html'), `ct=${res.headers.get('content-type')}`)
+  assert((res.headers.get('cache-control') || '').includes('no-store'), `cache-control=${res.headers.get('cache-control')}`)
   pageHtml = await res.text()
   assert(/<div id="app"/i.test(pageHtml) || pageHtml.includes('/agent/assets/'), 'not a SPA html')
   assert(pageHtml.includes('/agent/assets/'), 'asset prefix /agent/assets/ missing')
+  assert(/\/agent\/assets\/main-[^"']+\.js\?v=/.test(pageHtml), 'asset cache-busting version missing')
 })
 
 await check('GET /agent/ (no html Accept) serves JSON service index', async () => {
@@ -159,9 +161,10 @@ await check('OPTIONS /agent/api/* returns CORS headers', async () => {
   assert(res.headers.get('access-control-allow-origin'), 'missing access-control-allow-origin')
 })
 
-await check('Unknown asset returns 404 (not 200)', async () => {
+await check('Unknown asset returns 404 (not 200) and is not cacheable', async () => {
   const res = await req('/agent/nonexistent-xyz.js')
   assert(res.status === 404, `status=${res.status}`)
+  assert((res.headers.get('cache-control') || '').includes('no-store'), `cache-control=${res.headers.get('cache-control')}`)
 })
 
 await check('Site nav Agents links force full-page navigation (target=_self)', async () => {

@@ -417,38 +417,65 @@ async function handleAgent(request: Request, env: Env, url: URL): Promise<Respon
 
   // 5) 静态文件（/agent/index.html、/agent/assets/*、/agent/docs/*、/agent/config.js 等）
   const assetRes = await env.ASSETS.fetch(request);
-  if (assetRes.ok) return assetRes;
+  if (assetRes.ok) {
+    const ct = assetRes.headers.get('content-type') || '';
+    return ct.includes('text/html') ? await respondAgentHtml(assetRes, request) : assetRes;
+  }
 
   // 5b) ASSETS 的 html_handling=auto-trailing-slash 对显式 /agent/index.html 可能返回重定向/404，
   // 直接改取目录入口 /agent/，否则会回落到源站旧构建，出现 index 与 assets 版本不一致。
   if (p === '/agent/index.html') {
     const dirRes = await env.ASSETS.fetch(new Request(new URL('/agent/', url).toString()));
-    if (dirRes.ok) {
-      return new Response(request.method === 'HEAD' ? null : dirRes.body, {
-        status: 200,
-        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' },
-      });
-    }
+    if (dirRes.ok) return await respondAgentHtml(dirRes, request);
   }
 
   // 6) SPA fallback：无扩展名的前端路由统一回 /agent/index.html
   if (!lastSegment.includes('.')) {
     const indexRes = await env.ASSETS.fetch(new Request(new URL('/agent/', url).toString()));
-    if (indexRes.ok) {
-      return new Response(request.method === 'HEAD' ? null : indexRes.body, {
-        status: 200,
-        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' },
-      });
-    }
+    if (indexRes.ok) return await respondAgentHtml(indexRes, request);
   }
 
   // 7) 兜底：ASSETS 里没有 /agent 静态产物时，回落源站同路径（保证路由不 404）。
   // 典型场景：仓库启用了 Workers Builds，推送后构建机重新部署，但没有 wellknown-agent 构建产物。
   try {
-    return await proxyAgent(request, url);
+    const proxied = await proxyAgent(request, url);
+    if (proxied.status >= 400) {
+      // 历史故障：源站缺新哈希资源返回 404，被边缘/浏览器按 4 小时缓存，恢复部署后仍持续 404。
+      // 对 /agent 的兜底错误响应一律 no-store，禁止负缓存。
+      const headers = new Headers(proxied.headers);
+      headers.set('cache-control', 'no-store');
+      headers.set('cdn-cache-control', 'no-store');
+      headers.set('cloudflare-cdn-cache-control', 'no-store');
+      return new Response(proxied.body, { status: proxied.status, statusText: proxied.statusText, headers });
+    }
+    return proxied;
   } catch {
     return json({ ok: false, error: 'not found', path: p }, 404);
   }
+}
+
+/** 当前 agent 构建资源版本号：拼到 index HTML 的 /agent/assets/* 后，绕开此前缓存下来的 404 */
+const AGENT_ASSET_VERSION = '20261229a';
+
+function withAgentAssetVersion(html: string): string {
+  return html.replace(/\/agent\/assets\/[^"'\s>]+/g, (m) => (m.includes('?') ? m : `${m}?v=${AGENT_ASSET_VERSION}`));
+}
+
+/** Agent HTML 统一 no-store（禁止边缘/浏览器缓存旧 index），并给入口资源加版本参数 */
+async function respondAgentHtml(res: Response, request: Request): Promise<Response> {
+  const headers = new Headers(res.headers);
+  headers.set('content-type', 'text/html; charset=utf-8');
+  headers.set('cache-control', 'no-store');
+  headers.set('cdn-cache-control', 'no-store');
+  headers.set('cloudflare-cdn-cache-control', 'no-store');
+  headers.delete('content-length');
+  headers.delete('content-encoding');
+  headers.delete('etag');
+  if (request.method === 'HEAD') {
+    return new Response(null, { status: res.status, statusText: res.statusText, headers });
+  }
+  const html = withAgentAssetVersion(await res.text());
+  return new Response(html, { status: res.status, statusText: res.statusText, headers });
 }
 
 /**
