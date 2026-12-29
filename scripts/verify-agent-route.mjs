@@ -152,6 +152,17 @@ await check('Unknown asset returns 404 (not 200)', async () => {
   assert(res.status === 404, `status=${res.status}`)
 })
 
+await check('Site nav Agents links force full-page navigation (target=_self)', async () => {
+  for (const [path, lang] of [['/', 'en'], ['/zh/', 'zh-CN']]) {
+    const res = await req(path, { headers: { Accept: 'text/html' } })
+    assert(res.status === 200, `${path} status=${res.status}`)
+    const html = await res.text()
+    const anchors = html.match(new RegExp(`<a[^>]*href="/agent\\?lang=${lang.replace('-', '\\-')}"[^>]*>`, 'g')) || []
+    assert(anchors.length > 0, `${path} missing Agents nav link with ?lang=${lang}`)
+    assert(anchors.some((a) => a.includes('target="_self"')), `${path} Agents nav link missing target="_self" (VitePress router would intercept it)`)
+  }
+})
+
 let failed = 0
 for (const r of results) {
   if (!r.ok) failed++
