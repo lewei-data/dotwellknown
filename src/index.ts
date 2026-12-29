@@ -419,9 +419,21 @@ async function handleAgent(request: Request, env: Env, url: URL): Promise<Respon
   const assetRes = await env.ASSETS.fetch(request);
   if (assetRes.ok) return assetRes;
 
+  // 5b) ASSETS 的 html_handling=auto-trailing-slash 对显式 /agent/index.html 可能返回重定向/404，
+  // 直接改取目录入口 /agent/，否则会回落到源站旧构建，出现 index 与 assets 版本不一致。
+  if (p === '/agent/index.html') {
+    const dirRes = await env.ASSETS.fetch(new Request(new URL('/agent/', url).toString()));
+    if (dirRes.ok) {
+      return new Response(request.method === 'HEAD' ? null : dirRes.body, {
+        status: 200,
+        headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' },
+      });
+    }
+  }
+
   // 6) SPA fallback：无扩展名的前端路由统一回 /agent/index.html
   if (!lastSegment.includes('.')) {
-    const indexRes = await env.ASSETS.fetch(new Request(new URL('/agent/index.html', url).toString()));
+    const indexRes = await env.ASSETS.fetch(new Request(new URL('/agent/', url).toString()));
     if (indexRes.ok) {
       return new Response(request.method === 'HEAD' ? null : indexRes.body, {
         status: 200,

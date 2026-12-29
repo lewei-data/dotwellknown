@@ -72,6 +72,18 @@ await check('SPA routes (/agent/login, /agent/chat) fall back to HTML', async ()
   }
 })
 
+await check('HTML entry variants serve the same frontend build as /agent/', async () => {
+  const main = pageHtml.match(/\/agent\/assets\/main-[^"']+\.js/)?.[0]
+  assert(main, 'no main bundle found in /agent/ HTML')
+  for (const p of ['/agent/index.html', '/agent/login', '/agent/chat']) {
+    const res = await req(p, { headers: { Accept: 'text/html' } })
+    assert(res.status === 200, `${p} status=${res.status}`)
+    const html = await res.text()
+    const got = html.match(/\/agent\/assets\/main-[^"']+\.js/)?.[0]
+    assert(got === main, `${p} serves different build: ${got} != ${main}`)
+  }
+})
+
 await check('GET /agent/config.js is served', async () => {
   const res = await req('/agent/config.js')
   assert(res.status === 200, `status=${res.status}`)
