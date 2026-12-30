@@ -33,3 +33,6 @@ key.pem
 
 # cloudflare
 .wrangler/
+
+# CI 构建时克隆的 wellknown-agent 源码缓存（不提交）
+.cache/
