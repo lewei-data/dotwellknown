@@ -454,11 +454,19 @@ async function handleAgent(request: Request, env: Env, url: URL): Promise<Respon
   }
 }
 
-/** 当前 agent 构建资源版本号：拼到 index HTML 的 /agent/assets/* 后，绕开此前缓存下来的 404 */
-const AGENT_ASSET_VERSION = '20261229a';
+/** 当前 agent 构建资源版本号：只拼到 index HTML 的 CSS <link href> 后，绕开此前缓存下来的 404 */
+const AGENT_ASSET_VERSION = '20261230a';
 
+/**
+ * 仅给样式表加版本参数，绝不能改写 JS 模块（<script type="module"> / <link rel="modulepreload">）：
+ * HTML 里带 ?v= 的模块 URL 与 chunk 内部相对 import 解析出的无参 URL 不是同一个模块实例，
+ * 会把 Vue 运行时加载两份，首屏渲染直接抛 "Cannot read properties of null (reading 'nextSibling')"。
+ */
 function withAgentAssetVersion(html: string): string {
-  return html.replace(/\/agent\/assets\/[^"'\s>]+/g, (m) => (m.includes('?') ? m : `${m}?v=${AGENT_ASSET_VERSION}`));
+  return html.replace(/href="([^"]*\/agent\/assets\/[^"]+\.css)(\?[^"]*)?"/g, (_m, p1, p2) => {
+    const v = p2 && p2.includes('v=') ? p2 : `?v=${AGENT_ASSET_VERSION}`;
+    return `href="${p1}${v}"`;
+  });
 }
 
 /** Agent HTML 统一 no-store（禁止边缘/浏览器缓存旧 index），并给入口资源加版本参数 */
