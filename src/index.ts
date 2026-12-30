@@ -175,9 +175,9 @@ export default {
         const mapped = new URL(`/agent${url.pathname}${url.search}`, url.origin);
         const res = await env.ASSETS.fetch(new Request(mapped.toString(), request));
         if (res.ok) return res;
-        // ASSETS 缺 /agent/docs 产物时回落源站
+        // ASSETS 缺 /agent/docs 产物时回落源站（静态内容固定走 origin，不走 VPC 网关）
         try {
-          return await proxyAgent(request, mapped);
+          return await proxyAgent(request, env, mapped, true);
         } catch {
           /* 继续走后续路由 */
         }
@@ -418,8 +418,8 @@ async function handleAgent(request: Request, env: Env, url: URL): Promise<Respon
       });
     }
     // 静态资源缺失（例如仓库连了 Workers Builds 自动部署，构建机没有 wellknown-agent 产物）：
-    // 回落源站同路径，保证 /agent/* 始终可用。
-    return await proxyAgent(request, url);
+    // 回落源站同路径，保证 /agent/* 始终可用。固定走 origin：VPC 网关只承接后端 API 路径，不提供静态发现文件。
+    return await proxyAgent(request, env, url, true);
   }
 
   const accept = request.headers.get('Accept') || '';
@@ -476,7 +476,9 @@ async function handleAgent(request: Request, env: Env, url: URL): Promise<Respon
   // 7) 兜底：ASSETS 里没有 /agent 静态产物时，回落源站同路径（保证路由不 404）。
   // 典型场景：仓库启用了 Workers Builds，推送后构建机重新部署，但没有 wellknown-agent 构建产物。
   try {
-    const proxied = await proxyAgent(request, url);
+    // 固定走 origin（ai.boraydata.com/nginx）：VPC 网关只承接后端 API 路径（/agent/api、healthz 等），
+    // 静态页面与资源（/agent/、config.js、assets/*）需要由源站 nginx 提供，不能走 VPC。
+    const proxied = await proxyAgent(request, env, url, true);
     if (proxied.status >= 400) {
       // 历史故障：源站缺新哈希资源返回 404，被边缘/浏览器按 4 小时缓存，恢复部署后仍持续 404。
       // 对 /agent 的兜底错误响应一律 no-store，禁止负缓存。
@@ -532,8 +534,8 @@ async function respondAgentHtml(res: Response, request: Request): Promise<Respon
  * - Location 里的上游绝对地址改回同源相对路径；
  * - Set-Cookie 去掉 Domain 属性（域是 dotwellknown.io，ai.boraydata.com 的 Domain 会被浏览器拒绝）。
  */
-async function proxyAgent(request: Request, env: Env, url: URL): Promise<Response> {
-  const useVpc = Boolean(env.AGENT_VPC) && (env.AGENT_PROXY ?? 'vpc') !== 'origin';
+async function proxyAgent(request: Request, env: Env, url: URL, forceOrigin = false): Promise<Response> {
+  const useVpc = !forceOrigin && Boolean(env.AGENT_VPC) && (env.AGENT_PROXY ?? 'vpc') !== 'origin';
   const pathAndQuery = url.pathname + url.search;
   const target = useVpc
     ? new URL(pathAndQuery, AGENT_VPC_ORIGIN).toString()
