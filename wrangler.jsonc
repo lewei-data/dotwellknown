@@ -74,6 +74,17 @@
     "PAY_TO": "0x14dbD5685255B3c8a14F077F33247D0Af01aa7a5",
     "PRICE_ATOMIC": "1000",
     "ASSET_ADDRESS": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
-    "FACILITATOR_URL": "https://x402.org/facilitator"
-  }
+    "FACILITATOR_URL": "https://x402.org/facilitator",
+    // 形态 A：Agent 后端反代目标。"vpc" = 走家里 WSL 隧道（需下方 vpc_services 绑定）；"origin" = 旧上游 ai.boraydata.com
+    "AGENT_PROXY": "vpc"
+  },
+
+  // 形态 A：Workers VPC service（HTTP），指向 cloudflared 隧道 wellknown-home 后的本机网关 127.0.0.1:18082
+  "vpc_services": [
+    {
+      "binding": "AGENT_VPC",
+      "service_id": "01a2c59c-75cc-79b2-b4ec-2250f3ac260e",
+      "remote": true
+    }
+  ]
 }

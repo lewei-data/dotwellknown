@@ -101,6 +101,12 @@ interface Env {
   PRICE_ATOMIC: string;
   ASSET_ADDRESS: string;
   FACILITATOR_URL: string;
+  /* 形态 A：Workers VPC service binding（指向家里隧道的 WellKnown 网关）。缺省时保持旧行为。 */
+  AGENT_VPC?: {
+    fetch(input: RequestInfo | URL, init?: RequestInit): Promise<Response>;
+  };
+  AGENT_PROXY?: string;
+  AGENT_VPC_WS?: string;
 }
 
 const CORS: Record<string, string> = {
@@ -234,6 +240,8 @@ export default {
  */
 
 const AGENT_UPSTREAM = 'https://ai.boraydata.com';
+/* 形态 A：VPC service 的私有 origin（host 与 VPC service 的 --hostname 一致） */
+const AGENT_VPC_ORIGIN = 'http://wk-agent.home.internal';
 const AGENT_LOCALE_KEY = 'locale';
 const AGENT_LOCALES = [
   'zh-CN', 'zh-TW', 'en-US', 'ru-RU', 'ko-KR', 'ja-JP', 'fr-FR', 'de-DE', 'es-ES', 'pt-BR', 'ar-SA',
@@ -356,9 +364,39 @@ async function handleAgent(request: Request, env: Env, url: URL): Promise<Respon
     return Response.redirect(`${url.origin}/agent/${url.search}`, 301);
   }
 
+  // 0) 带版本前缀的静态资源：/agent/r20261230/assets/* → ASSETS 的 /agent/assets/* 等
+  if (p.startsWith(AGENT_ASSET_PREFIX)) {
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return json({ ok: false, error: 'method_not_allowed' }, 405);
+    }
+    const rest = p.slice(AGENT_ASSET_PREFIX.length);
+    if (!rest || rest.includes('..')) return json({ ok: false, error: 'not_found' }, 404);
+    const assetUrl = new URL(`/agent/${rest}${url.search}`, url);
+    let res = await env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+    // 静态资源刚发布时个别边缘节点可能短暂 404，重试一次
+    if (!res.ok) {
+      await new Promise((r) => setTimeout(r, 150));
+      res = await env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+    }
+    if (res.ok) {
+      const ct = res.headers.get('content-type') || '';
+      return ct.includes('text/html') ? await respondAgentHtml(res, request) : res;
+    }
+    // 禁止边缘/浏览器缓存 404（此前负缓存导致部分用户长时间白屏）
+    return new Response(JSON.stringify({ ok: false, error: 'not_found', path: p }), {
+      status: 404,
+      headers: {
+        'content-type': 'application/json; charset=utf-8',
+        'cache-control': 'no-store',
+        'cdn-cache-control': 'no-store',
+        'cloudflare-cdn-cache-control': 'no-store',
+      },
+    });
+  }
+
   // 1) 后端 API / 文件 / MCP / 健康检查：原路径原 method 流式透传
   if (isAgentProxyPath(p)) {
-    return await proxyAgent(request, url);
+    return await proxyAgent(request, env, url);
   }
 
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -454,19 +492,21 @@ async function handleAgent(request: Request, env: Env, url: URL): Promise<Respon
   }
 }
 
-/** 当前 agent 构建资源版本号：只拼到 index HTML 的 CSS <link href> 后，绕开此前缓存下来的 404 */
-const AGENT_ASSET_VERSION = '20261230a';
-
 /**
- * 仅给样式表加版本参数，绝不能改写 JS 模块（<script type="module"> / <link rel="modulepreload">）：
- * HTML 里带 ?v= 的模块 URL 与 chunk 内部相对 import 解析出的无参 URL 不是同一个模块实例，
- * 会把 Vue 运行时加载两份，首屏渲染直接抛 "Cannot read properties of null (reading 'nextSibling')"。
+ * 静态资源路径版本前缀：对外用 /agent/r20261230/<原 /agent/ 下的路径>，
+ * Worker 内部再映射回 ASSETS 里真实的 /agent/<路径>。
+ * 目的：旧 /agent/assets/* 等 URL 可能在部分边缘节点/浏览器留下过 404 负缓存，
+ * 换一个从没被请求过的路径前缀可确保缓存未命中；JS 模块的相对 import 也会自动落在新前缀下。
  */
+const AGENT_ASSET_BASE = '/agent/r20261230b';
+const AGENT_ASSET_PREFIX = `${AGENT_ASSET_BASE}/`;
+
+/** 把 HTML 里入口静态资源的 /agent/ 前缀改写到带版本的路径（只改 src/href，不动接口与导航链接） */
 function withAgentAssetVersion(html: string): string {
-  return html.replace(/href="([^"]*\/agent\/assets\/[^"]+\.css)(\?[^"]*)?"/g, (_m, p1, p2) => {
-    const v = p2 && p2.includes('v=') ? p2 : `?v=${AGENT_ASSET_VERSION}`;
-    return `href="${p1}${v}"`;
-  });
+  return html.replace(
+    /(\s(?:src|href)=")\/agent\/(assets\/|config\.js|wx-theme\.(?:js|css)|tdesign-icons\/|favicon\.ico)/g,
+    (_m, attr: string, rest: string) => `${attr}${AGENT_ASSET_BASE}/${rest}`,
+  );
 }
 
 /** Agent HTML 统一 no-store（禁止边缘/浏览器缓存旧 index），并给入口资源加版本参数 */
@@ -492,8 +532,12 @@ async function respondAgentHtml(res: Response, request: Request): Promise<Respon
  * - Location 里的上游绝对地址改回同源相对路径；
  * - Set-Cookie 去掉 Domain 属性（域是 dotwellknown.io，ai.boraydata.com 的 Domain 会被浏览器拒绝）。
  */
-async function proxyAgent(request: Request, url: URL): Promise<Response> {
-  const target = new URL(url.pathname + url.search, AGENT_UPSTREAM).toString();
+async function proxyAgent(request: Request, env: Env, url: URL): Promise<Response> {
+  const useVpc = Boolean(env.AGENT_VPC) && (env.AGENT_PROXY ?? 'vpc') !== 'origin';
+  const pathAndQuery = url.pathname + url.search;
+  const target = useVpc
+    ? new URL(pathAndQuery, AGENT_VPC_ORIGIN).toString()
+    : new URL(pathAndQuery, AGENT_UPSTREAM).toString();
   const headers = new Headers(request.headers);
   headers.delete('host');
   headers.delete('connection');
@@ -502,7 +546,15 @@ async function proxyAgent(request: Request, url: URL): Promise<Response> {
 
   const upgrade = request.headers.get('Upgrade');
   if (upgrade && upgrade.toLowerCase() === 'websocket') {
-    return await fetch(target, { method: 'GET', headers, redirect: 'manual' });
+    // Workers VPC (beta) 对 WebSocket Upgrade 的支持未验证：默认仍走旧上游；设 vars.AGENT_VPC_WS="1" 才切 VPC
+    const wsViaVpc = useVpc && env.AGENT_VPC_WS === '1';
+    const wsTarget = wsViaVpc
+      ? new URL(pathAndQuery, AGENT_VPC_ORIGIN).toString()
+      : new URL(pathAndQuery, AGENT_UPSTREAM).toString();
+    const wsInit: RequestInit = { method: 'GET', headers, redirect: 'manual' };
+    return wsViaVpc
+      ? await env.AGENT_VPC!.fetch(new Request(wsTarget, wsInit))
+      : await fetch(wsTarget, wsInit);
   }
 
   const init: RequestInit & { duplex?: 'half' } = {
@@ -515,12 +567,19 @@ async function proxyAgent(request: Request, url: URL): Promise<Response> {
     init.duplex = 'half';
   }
 
-  const res = await fetch(target, init);
+  const res = useVpc
+    ? await env.AGENT_VPC!.fetch(new Request(target, init))
+    : await fetch(target, init);
   const out = new Headers(res.headers);
 
   const location = out.get('Location');
-  if (location && (location === AGENT_UPSTREAM || location.startsWith(`${AGENT_UPSTREAM}/`))) {
-    out.set('Location', location.slice(AGENT_UPSTREAM.length) || '/agent/');
+  if (location) {
+    for (const origin of [AGENT_UPSTREAM, AGENT_VPC_ORIGIN]) {
+      if (location === origin || location.startsWith(`${origin}/`)) {
+        out.set('Location', location.slice(origin.length) || '/agent/');
+        break;
+      }
+    }
   }
 
   const getSetCookie = (out as unknown as { getSetCookie?: () => string[] }).getSetCookie;
