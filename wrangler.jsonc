@@ -76,7 +76,9 @@
     "ASSET_ADDRESS": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
     "FACILITATOR_URL": "https://x402.org/facilitator",
     // 形态 A：Agent 后端反代目标。"vpc" = 走家里 WSL 隧道（需下方 vpc_services 绑定）；"origin" = 旧上游 ai.boraydata.com
-    "AGENT_PROXY": "vpc"
+    // 2026-12-30：VPC 服务当前返回 ProxyError: destination_not_found（家里隧道/服务不可达），先切回 origin 恢复线上；
+    // 隧道恢复后可改回 "vpc" 再 npm run deploy 验证。
+    "AGENT_PROXY": "origin"
   },
 
   // 形态 A：Workers VPC service（HTTP），指向 cloudflared 隧道 wellknown-home 后的本机网关 127.0.0.1:18082

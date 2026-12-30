@@ -30,6 +30,12 @@ async function req(path, init = {}) {
 
 let pageHtml = ''
 
+// 入口静态资源可以是旧版 /agent/assets/…，也可以是带版本前缀的 /agent/r20261230b/assets/…
+const ASSET_PREFIX_RE = /\/agent\/(?:r\d+[a-z]?\/)?assets\//
+const MAIN_BUNDLE_RE = /\/agent\/(?:r\d+[a-z]?\/)?assets\/main-[^"']+\.js/
+const CACHE_BUST_RE = /\/agent\/r\d+[a-z]?\/assets\/main-[^"']+\.js|\/agent\/assets\/main-[^"']+\.js\?v=/
+const ANY_ASSET_RE = /\/agent\/(?:r\d+[a-z]?\/)?assets\/[^"'\\s>]+\.(?:js|css)/
+
 await check('GET /agent redirects 301 to /agent/', async () => {
   const res = await req('/agent')
   assert(res.status === 301 || res.status === 308, `status=${res.status}`)
@@ -52,9 +58,9 @@ await check('GET /agent/ (Accept html) serves the SPA HTML', async () => {
   assert((res.headers.get('content-type') || '').includes('text/html'), `ct=${res.headers.get('content-type')}`)
   assert((res.headers.get('cache-control') || '').includes('no-store'), `cache-control=${res.headers.get('cache-control')}`)
   pageHtml = await res.text()
-  assert(/<div id="app"/i.test(pageHtml) || pageHtml.includes('/agent/assets/'), 'not a SPA html')
-  assert(pageHtml.includes('/agent/assets/'), 'asset prefix /agent/assets/ missing')
-  assert(/\/agent\/assets\/main-[^"']+\.js\?v=/.test(pageHtml), 'asset cache-busting version missing')
+  assert(/<div id="app"/i.test(pageHtml) || ASSET_PREFIX_RE.test(pageHtml), 'not a SPA html')
+  assert(ASSET_PREFIX_RE.test(pageHtml), 'asset prefix /agent/[rXXXX/assets/] missing')
+  assert(CACHE_BUST_RE.test(pageHtml), 'asset cache-busting version missing')
 })
 
 await check('GET /agent/ (no html Accept) serves JSON service index', async () => {
@@ -75,13 +81,13 @@ await check('SPA routes (/agent/login, /agent/chat) fall back to HTML', async ()
 })
 
 await check('HTML entry variants serve the same frontend build as /agent/', async () => {
-  const main = pageHtml.match(/\/agent\/assets\/main-[^"']+\.js/)?.[0]
+  const main = pageHtml.match(MAIN_BUNDLE_RE)?.[0]
   assert(main, 'no main bundle found in /agent/ HTML')
   for (const p of ['/agent/index.html', '/agent/login', '/agent/chat']) {
     const res = await req(p, { headers: { Accept: 'text/html' } })
     assert(res.status === 200, `${p} status=${res.status}`)
     const html = await res.text()
-    const got = html.match(/\/agent\/assets\/main-[^"']+\.js/)?.[0]
+    const got = html.match(MAIN_BUNDLE_RE)?.[0]
     assert(got === main, `${p} serves different build: ${got} != ${main}`)
   }
 })
@@ -96,7 +102,7 @@ await check('GET /agent/config.js is served', async () => {
 })
 
 await check('A chunk referenced by /agent/ index HTML resolves', async () => {
-  const m = pageHtml.match(/\/agent\/assets\/[^"'\\s>]+\.(?:js|css)/)
+  const m = pageHtml.match(ANY_ASSET_RE)
   if (!m) {
     // index.html 可能只引了 module script；退而验证 assets 目录是否可直接取到任意 css
     const res = await req('/agent/index.html')
